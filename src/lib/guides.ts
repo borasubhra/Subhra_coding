@@ -119,6 +119,392 @@ export const GUIDES: Guide[] = [
     tools: ["meeting-minutes", "voice-recorder", "dpdp-sanitizer"],
   },
   {
+    slug: "home-loan-emi-pay-less-interest",
+    title: "How to Calculate Your Home Loan EMI - and Pay Lakhs Less Interest",
+    description:
+      "Work out your exact EMI in seconds, see how much of it is interest, and learn the two levers - shorter tenure and a lower rate - that save lakhs over a home loan.",
+    icon: "\u{1F3E0}",
+    updated: "2026-12-31",
+    minutes: 5,
+    intro: [
+      "A \u20B925 lakh home loan at 8.5% for 20 years costs about \u20B927 lakh in interest - more than the loan itself. Most borrowers never see that number; they only see the EMI and ask \"can I afford the month?\" The right question is \"what does the whole loan cost, and how do I shrink it?\"",
+      "This guide shows how to compute your EMI properly, read the interest split, and use two simple levers that routinely save lakhs.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Get your real EMI and the interest split",
+        paras: [
+          "Open the EMI calculator, enter the loan amount, the yearly interest rate from your sanction letter, and the tenure. You get three numbers: the monthly EMI, the total interest, and the total you will repay.",
+          "Look at the donut chart, not just the EMI. On long tenures the interest share is routinely 40-55% of everything you pay - that share is what the next two steps attack. The Smart insights box below the chart does this arithmetic for you in plain words.",
+        ],
+        tools: ["emi-calculator"],
+      },
+      {
+        h2: "Lever 1: Shorten the tenure - the brutal but honest lever",
+        paras: [
+          "EMI falls as tenure grows, which is why banks suggest 20-25 years. But interest grows with every extra year. Re-run the calculator at 15 years instead of 20: the EMI rises some thousands, and the total interest falls by lakhs.",
+        ],
+        list: [
+          "Rule of thumb: if you can absorb a 10-15% higher EMI, pick the shorter tenure - the savings are disproportionate.",
+          "Same effect, more flexible: keep the long tenure but prepay one extra EMI a year; most floating-rate home loans in India allow prepayment without penalty.",
+          "Every prepayment in the early years kills far more interest than the same amount later - front-load them.",
+        ],
+        tip: "Before signing, ask the bank to quote total interest for both 15 and 20 years in writing. Seeing both numbers side by side changes most decisions.",
+      },
+      {
+        h2: "Lever 2: Negotiate the rate - 0.5% is worth a phone call",
+        paras: [
+          "Rates are not fixed in stone. Existing borrowers can ask their bank for a rate review (often a small conversion fee), or refinance to another lender. Run the calculator at your current rate and at 0.5% lower - on a \u20B925 lakh / 20 year loan that half percent is roughly \u20B91.8 lakh.",
+          "If you invest the EMI difference instead, the SIP calculator shows what that monthly amount compounds to over the same 20 years - often a bigger number than people expect.",
+        ],
+        tools: ["emi-calculator", "sip-calculator"],
+      },
+      {
+        h2: "Reading the numbers like a banker",
+        list: [
+          "EMI is flat, but its composition changes: early EMIs are mostly interest, late EMIs mostly principal.",
+          "The advertised \"flat rate\" on some loans is not the same as the reducing-balance rate banks use for home loans - a 9% flat rate is roughly a 16-17% reducing rate.",
+          "Processing fees, insurance add-ons and conversion fees belong in your comparison, not just the rate.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is this EMI figure what my bank will charge?",
+        a: "It uses the standard reducing-balance formula every Indian bank uses, so it matches to within a few rupees. Small differences come from fees, disbursal dates and rounding.",
+      },
+      {
+        q: "Should I pick a lower EMI or a shorter tenure?",
+        a: "If the higher EMI fits your budget with room to spare, the shorter tenure almost always wins - the interest saved is disproportionate. Keep an emergency buffer first.",
+      },
+      {
+        q: "Does prepaying a home loan have penalties?",
+        a: "Floating-rate home loans to individuals in India cannot carry prepayment penalties per RBI rules. Fixed-rate loans can - check your sanction letter.",
+      },
+      {
+        q: "Is my loan data uploaded?",
+        a: "No. The calculator runs entirely in your browser - nothing you type is sent anywhere.",
+      },
+    ],
+    tools: ["emi-calculator", "sip-calculator"],
+  },
+  {
+    slug: "gst-invoice-free",
+    title: "How to Make a GST Invoice for Free (With the Right CGST/SGST Split)",
+    description:
+      "Create a professional GST invoice in your browser - correct CGST/SGST or IGST split, invoice numbering rules, and a ready PDF - free, with nothing uploaded.",
+    icon: "\u{1F9FE}",
+    updated: "2026-12-31",
+    minutes: 5,
+    intro: [
+      "Every registered business in India has to issue GST-compliant invoices, and small businesses often pay monthly subscriptions for what is essentially a form with arithmetic. The arithmetic - and the form - are free here, and your client data never leaves your device.",
+      "This guide covers making the invoice, getting the tax split right, and the numbering rules that keep your CA happy.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Fill the invoice and let the totals compute themselves",
+        paras: [
+          "Open the Invoice Generator, enter your business details, the client's details with their GSTIN, and the line items. Taxes, totals and amount-in-words are computed as you type, and the Smart Assist button writes the notes and payment terms for you.",
+          "Download the PDF and send it - no watermark, no account, no upload.",
+        ],
+        tools: ["invoice-generator"],
+      },
+      {
+        h2: "Step 2: Get the CGST/SGST vs IGST split right",
+        paras: [
+          "The split depends on the place of supply, not where the money comes from. Selling within your own state: split the GST equally as CGST + SGST. Selling to another state: one combined IGST at the full rate.",
+          "Use the GST calculator to check any amount both ways - it shows the exact split and what share of the final price is tax.",
+        ],
+        list: [
+          "Intra-state, 18% on \u20B910,000: CGST \u20B9900 + SGST \u20B9900.",
+          "Inter-state, same sale: IGST \u20B91,800.",
+          "Price quoted \"inclusive of GST\"? Use the calculator's Remove GST mode to back out the base amount.",
+        ],
+        tools: ["gst-calculator"],
+      },
+      {
+        h2: "The rules that trip people up",
+        list: [
+          "Invoice numbers must be consecutive, unique within a financial year, and at most 16 characters - a simple INV-2025-001 series works.",
+          "B2B invoices must show the client's GSTIN and the place of supply; B2C above \u20B950,000 needs address details too.",
+          "Keep issued invoices for at least 72 months (6 years) from the annual return due date.",
+          "Services need the SAC code, goods the HSN code - 4 digits is enough below \u20B95 crore turnover.",
+        ],
+        tip: "Before mailing an invoice to a new client, run it through the DPDP sanitizer if it contains personal data beyond business details - takes seconds and builds the habit.",
+        tools: ["dpdp-sanitizer"],
+      },
+    ],
+    faq: [
+      {
+        q: "Is this invoice legally GST-compliant?",
+        a: "It carries all mandatory fields - supplier and recipient details with GSTIN, consecutive invoice number, date, line items with amounts, tax split and totals. For e-invoicing mandates (above \u20B95 crore turnover) you additionally need IRN generation on the government portal.",
+      },
+      {
+        q: "Is my client data uploaded anywhere?",
+        a: "No - the invoice is built and turned into a PDF entirely in your browser. FatafatTools never sees it.",
+      },
+      {
+        q: "When do I charge IGST instead of CGST+SGST?",
+        a: "When the place of supply is a different state from your GST registration - one combined IGST at the full rate. Within your own state, split equally as CGST + SGST.",
+      },
+      {
+        q: "Can I use this without GST registration?",
+        a: "Yes - leave the GST fields empty and you get a regular invoice (a \"bill of supply\" style document). You must not charge GST without a GSTIN.",
+      },
+    ],
+    tools: ["invoice-generator", "gst-calculator"],
+  },
+  {
+    slug: "compress-video-for-whatsapp",
+    title: "How to Compress a Video for WhatsApp Without Losing Quality",
+    description:
+      "Shrink any video under WhatsApp's limits in your browser - free, no watermark, nothing uploaded. Plus trimming, muting and GIF tricks that cut size further.",
+    icon: "\u{1F3AC}",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "WhatsApp caps media at 16MB for many devices and compresses anything you send into mush. A one-minute phone video is often 100MB+ - so the trick is compressing it yourself, on your terms, before WhatsApp touches it.",
+      "Everything below runs in your browser with no upload - the video never leaves your phone or laptop - and works for status videos, family clips and business demos alike.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Compress the video",
+        paras: [
+          "Open Compress Video, drop the file in, and pick a target quality. The tool re-encodes the video on your device using the same engine (FFmpeg) that professional software uses. For WhatsApp, medium quality at 720p is the sweet spot - the picture stays sharp on a phone screen while the size drops 70-90%.",
+        ],
+        list: [
+          "1080p \u2192 720p alone roughly halves the size with little visible difference on mobile.",
+          "The first compression pass is the big one; compressing an already-compressed video again gains little and looks worse.",
+          "Processing happens locally, so a long video takes a few minutes on a modest laptop - leave the tab open.",
+        ],
+        tools: ["compress-video"],
+      },
+      {
+        h2: "Step 2: Trim first - the cheapest megabytes you will ever save",
+        paras: [
+          "Ten seconds of fumbling at the start of a clip can be a quarter of its size. Trim the video to just the part that matters before compressing; the two tools chain naturally.",
+        ],
+        tools: ["trim-video"],
+      },
+      {
+        h2: "Step 3: Situational tricks",
+        list: [
+          "Talking video where only the visuals matter? Mute it - the audio track can be 10-20% of the file.",
+          "Short reaction clip? Convert to GIF for instant autoplay in chats (good for under ~10 seconds; longer GIFs get big fast).",
+          "Need a different format for another app? Convert Video handles MP4/WebM and friends.",
+        ],
+        tools: ["mute-video", "video-to-gif", "convert-video"],
+      },
+    ],
+    faq: [
+      {
+        q: "Is the video uploaded to a server?",
+        a: "No. The FFmpeg engine runs inside your browser - the file never leaves your device, which also means no upload wait and no privacy risk.",
+      },
+      {
+        q: "Why does WhatsApp still compress my video?",
+        a: "WhatsApp always re-encodes media, but it degrades a pre-compressed 720p video far less than a raw 100MB file. Sending as a document (attachment) skips WhatsApp's compression entirely.",
+      },
+      {
+        q: "What settings for WhatsApp Status?",
+        a: "Status clips are capped at 30 seconds per segment - trim to 30s, compress at 720p medium, and the result posts clean.",
+      },
+      {
+        q: "Does this add a watermark?",
+        a: "Never. Free means free.",
+      },
+    ],
+    tools: ["compress-video", "trim-video"],
+  },
+  {
+    slug: "free-qr-code-upi-wifi-link",
+    title: "How to Create a Free QR Code for UPI, WiFi or Any Link",
+    description:
+      "Generate permanent, never-expiring QR codes for payments, WiFi sharing and links in your browser - free, no sign-up, no tracking, downloadable as PNG.",
+    icon: "\u{1F4F1}",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "QR codes are free technology - yet half the generators online want a subscription, and their \"free\" codes quietly route through tracking redirects that expire when you stop paying. A QR code is just text drawn as squares; it should cost nothing and last forever.",
+      "This guide makes permanent codes for the three things people actually need: taking payments, sharing WiFi, and linking to anything.",
+    ],
+    sections: [
+      {
+        h2: "UPI payment QR for your shop or stall",
+        paras: [
+          "Build a UPI string in this format: upi://pay?pa=YOURID@bank&pn=YourName - replace with your real UPI ID and name. Paste it into the QR generator, download the PNG, and print it. Any UPI app (GPay, PhonePe, Paytm, BHIM) scans it and opens a payment to you.",
+          "Add &am=199 to fix the amount (for a product with one price), or leave it out so customers type the amount.",
+        ],
+        list: [
+          "Test the printed code with two different UPI apps before laminating it.",
+          "This is a static QR - payments go directly through UPI; no middleman, no fees, and it never expires.",
+        ],
+        tools: ["qr-code-generator"],
+      },
+      {
+        h2: "WiFi QR for guests",
+        paras: [
+          "Format: WIFI:T:WPA;S:YourNetworkName;P:YourPassword;; - paste, generate, print, stick it near the door. Guests point their camera and join without anyone spelling out the password.",
+        ],
+        tip: "Change the WiFi password? Just regenerate - takes ten seconds and the old sticker is the only casualty.",
+      },
+      {
+        h2: "Link QR for menus, catalogs and visiting cards",
+        paras: [
+          "Paste any URL - your menu PDF hosted anywhere, a Google Maps pin, your website - and download the PNG at a large size for print. Scanning a code you received instead? The QR Scanner reads codes from your camera or a photo, entirely on-device.",
+        ],
+        list: [
+          "Print at least 2\u00D72 cm for arm's-length scanning; bigger for posters.",
+          "Dark code on light background scans best - avoid inverting colors.",
+          "Our codes are direct: the URL is in the squares themselves, with no redirect service that can expire or track scans.",
+        ],
+        tools: ["qr-code-generator", "qr-scanner"],
+      },
+    ],
+    faq: [
+      {
+        q: "Do these QR codes expire?",
+        a: "Never. The data is encoded directly in the image - there is no server or redirect behind it, so it works as long as the destination (your UPI ID, WiFi network or URL) exists.",
+      },
+      {
+        q: "Is a UPI QR made this way safe?",
+        a: "Yes - it encodes only your public UPI ID and name, the same information on any payment sticker. Money can only be sent to you, never taken.",
+      },
+      {
+        q: "Is anything tracked when someone scans?",
+        a: "No. Unlike \"free\" QR services that route through their servers to count scans, these codes go straight to the destination.",
+      },
+      {
+        q: "Can I scan a code from a screenshot?",
+        a: "Yes - the QR Scanner tool reads codes from uploaded images as well as the camera, all on your device.",
+      },
+    ],
+    tools: ["qr-code-generator", "qr-scanner"],
+  },
+  {
+    slug: "record-screen-free-no-watermark",
+    title: "How to Record Your Screen for Free - No Watermark, No Time Limit App",
+    description:
+      "Record your screen, a window or a tab with optional mic narration, right from the browser - free, no installation, no watermark, and the video stays on your device.",
+    icon: "\u{1F534}",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "Screen recording is built into your browser - most people just never find the door. You do not need to install anything, watch ads, or accept a watermark for a simple demo, bug report or tutorial.",
+      "This guide records a clean screen video with narration, then tidies it for sharing.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Record the screen",
+        paras: [
+          "Open the Screen Recorder, choose whether to capture the whole screen, one window or one browser tab, and whether to include your microphone. Press record; a browser prompt confirms what is shared - nothing is captured until you approve it.",
+          "When you stop, the video is ready to download immediately as WebM - it never left your machine.",
+        ],
+        list: [
+          "Recording one window beats the whole screen: notifications and other apps stay private.",
+          "Tab capture includes the tab's audio - ideal for recording a video call or a web app with sound.",
+          "Speak while you record to narrate; the mic track is mixed in automatically.",
+        ],
+        tools: ["screen-recorder"],
+      },
+      {
+        h2: "Step 2: Tidy the recording",
+        paras: [
+          "Nobody needs the three seconds of you finding the stop button. Trim the start and end, and compress the result if you are mailing it or posting to WhatsApp - screen content compresses beautifully because most of the frame barely changes.",
+        ],
+        tools: ["trim-video", "compress-video", "convert-video"],
+      },
+      {
+        h2: "Recording a voiceover separately?",
+        paras: [
+          "For a narrated demo where you want to script the audio after recording the visuals, record the screen silently, then record your narration with the Voice Recorder while watching the playback - or go further and let Meeting Notes turn a spoken walkthrough into written documentation.",
+        ],
+        tools: ["voice-recorder", "meeting-minutes"],
+      },
+    ],
+    faq: [
+      {
+        q: "Is there a watermark or time limit?",
+        a: "No watermark, ever. Practical length is bounded by your device's memory - long recordings make large files, so trim and compress afterwards.",
+      },
+      {
+        q: "Where does the video go?",
+        a: "Straight to your downloads as a WebM file. Nothing is uploaded; FatafatTools never sees a frame of it.",
+      },
+      {
+        q: "Can I record a video call?",
+        a: "Technically yes via tab or screen capture with audio - but recording people without their consent may be illegal where you live. Tell participants first.",
+      },
+      {
+        q: "WebM will not open in my editor - what now?",
+        a: "Run it through Convert Video to get an MP4 - same quality, universal compatibility.",
+      },
+    ],
+    tools: ["screen-recorder", "trim-video"],
+  },
+  {
+    slug: "sign-pdf-without-printing",
+    title: "How to Sign a PDF Without Printing It (Free & Private)",
+    description:
+      "Draw or type your signature straight onto any PDF in your browser - no printing, scanning, accounts or uploads. Plus how to protect the signed file before sending.",
+    icon: "\u{270D}\u{FE0F}",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "The print-sign-scan ritual wastes paper, time and image quality - and uploading a rental agreement or offer letter to a random \"free e-sign\" site is worse. Signing a PDF is a 60-second job your browser can do locally.",
+      "Here is the clean way to sign, date and send a PDF - and keep control of it afterwards.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Sign it",
+        paras: [
+          "Open Sign PDF, load the document, and add your signature - draw it with mouse or finger, or type it in a script font. Drag it over the signature line, resize to fit, add the date as a text box, and download the signed PDF.",
+          "Because it runs on your device, the agreement's contents - salary, rent, bank details - are never uploaded anywhere.",
+        ],
+        list: [
+          "Sign on a phone if your mouse signature looks shaky - finger-drawn signatures come out far more natural.",
+          "Add initials on every page when the other side asks for it - duplicate the signature element.",
+          "Need to fill form fields too? The PDF Editor handles text boxes anywhere on the page.",
+        ],
+        tools: ["sign-pdf", "pdf-editor"],
+      },
+      {
+        h2: "Step 2: Send only what they need",
+        paras: [
+          "Before mailing, strip pages that are not required (nobody needs 40 pages back when they asked for the signature page) and compress if the scan is heavy. If the portal caps upload size, compress to the exact KB target.",
+        ],
+        tools: ["extract-pdf-pages", "compress-pdf", "compress-image-to-kb"],
+      },
+      {
+        h2: "Step 3: Protect the signed file",
+        paras: [
+          "A signed PDF is an artifact worth guarding. Password-protect it before sending over email or WhatsApp, and share the password on a different channel (tell them on a call). The recipient opens it with any PDF reader.",
+        ],
+        tip: "Is a drawn signature legally valid? In India, electronic signatures are recognized under the IT Act for most private contracts - rental agreements, offers, invoices. Certain documents (property sale deeds, wills, negotiable instruments) still require wet ink or registered signatures.",
+        tools: ["protect-pdf"],
+      },
+    ],
+    faq: [
+      {
+        q: "Is my document uploaded while signing?",
+        a: "No - the PDF is opened, signed and saved entirely in your browser. It never touches a server.",
+      },
+      {
+        q: "Is a drawn signature legally binding?",
+        a: "For most private contracts in India, yes - the IT Act recognizes electronic execution, and courts look at intent. Property deeds, wills and cheques still need traditional signatures. When the stakes are high, ask for confirmation of acceptance by reply email.",
+      },
+      {
+        q: "Can I sign on my phone?",
+        a: "Yes, and finger-drawn signatures usually look better than mouse-drawn ones. The tool works in any modern mobile browser.",
+      },
+      {
+        q: "How do I sign on a specific line?",
+        a: "Drag the signature anywhere and resize it - it is a floating element until you download, so you can position it precisely on the line.",
+      },
+    ],
+    tools: ["sign-pdf", "protect-pdf", "pdf-editor"],
+  },
+  {
     slug: "compress-pdf-to-100kb",
     title: "How to Compress a PDF to 100KB or Less (Free, No Upload)",
     description:
