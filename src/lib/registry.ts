@@ -5,6 +5,7 @@ export type CategoryId =
   | "developer"
   | "text"
   | "data"
+  | "business"
   | "security";
 
 export interface Category {
@@ -67,6 +68,12 @@ export const CATEGORIES: Category[] = [
     name: "Data Tools",
     icon: "📊",
     blurb: "Convert between CSV, JSON and other data formats locally.",
+  },
+  {
+    id: "business",
+    name: "Business Tools",
+    icon: "🧾",
+    blurb: "Invoices and business documents, created privately on your device.",
   },
   {
     id: "security",
@@ -191,6 +198,79 @@ export const TOOLS: Tool[] = [
   },
 
   // ---------------- PDF ----------------
+  {
+    slug: "compress-pdf",
+    name: "Compress PDF",
+    short: "Shrink a PDF's file size with quality presets.",
+    description:
+      "Compress PDF files to a fraction of their size with three quality presets. Great for scanned documents and email attachments — processed entirely in your browser, no uploads.",
+    category: "pdf",
+    keywords: ["compress pdf", "reduce pdf size", "shrink pdf", "pdf compressor free"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Pick a compression level (high quality, balanced or smallest).",
+      "Compare before/after sizes and download.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "How much smaller will my PDF get?",
+        a: "Scanned and image-heavy PDFs typically shrink 50–90%. The tool re-encodes each page as an optimized image; if your PDF is already small and text-only, compression may not help and the tool will tell you.",
+      },
+      {
+        q: "Will the text still be selectable?",
+        a: "No — pages are re-encoded as images, which is how the big savings are achieved. If you need selectable text afterwards, run the result through our free PDF OCR tool.",
+      },
+    ],
+  },
+  {
+    slug: "unlock-pdf",
+    name: "Unlock PDF",
+    short: "Remove a PDF password or restrictions.",
+    description:
+      "Remove password protection and restrictions from a PDF you own. The password is used only on your device — the file is never uploaded.",
+    category: "pdf",
+    keywords: ["unlock pdf", "remove pdf password", "decrypt pdf", "pdf password remover"],
+    steps: [
+      "Drop the locked PDF. If it needs a password to open, enter it.",
+      "The PDF is decrypted and rebuilt on your device.",
+      "Download the unlocked copy — no password, no restrictions.",
+    ],
+    faq: [
+      {
+        q: "Is my password or file sent anywhere?",
+        a: "No. The PDF is decrypted by your own browser; the password never leaves your device. You can verify in DevTools that nothing is uploaded.",
+      },
+      {
+        q: "Can it crack a password I don't know?",
+        a: "No — you need the password for password-protected PDFs. This tool is for removing protection from documents you own or are authorized to use.",
+      },
+    ],
+  },
+  {
+    slug: "protect-pdf",
+    name: "Protect PDF",
+    short: "Add password encryption to a PDF.",
+    description:
+      "Password-protect a PDF with encryption, right in your browser. The password and file never leave your device — safer than any upload-based tool.",
+    category: "pdf",
+    keywords: ["password protect pdf", "encrypt pdf", "lock pdf", "secure pdf"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Choose a password (and keep it safe — it can't be recovered).",
+      "Download the encrypted PDF; it will require the password to open.",
+    ],
+    faq: [
+      {
+        q: "Is this safer than online PDF protectors?",
+        a: "Yes — most sites upload your document and password to their servers. Here the encryption happens in your browser, so the unprotected file and the password never exist anywhere but your device.",
+      },
+      {
+        q: "What if I forget the password?",
+        a: "It cannot be recovered — there's no server copy and the encryption is real. Keep the password somewhere safe, and keep your original unprotected file.",
+      },
+    ],
+  },
   {
     slug: "merge-pdf",
     name: "Merge PDF",
@@ -430,6 +510,32 @@ export const TOOLS: Tool[] = [
       {
         q: "Which sizes are included?",
         a: "favicon.ico (16/32/48), plus PNGs at 16, 32, 48, 180 (Apple touch), 192 and 512 pixels — everything a modern site needs.",
+      },
+    ],
+  },
+
+  {
+    slug: "heic-to-jpg",
+    name: "HEIC to JPG",
+    short: "Convert iPhone photos (HEIC) to JPG or PNG.",
+    description:
+      "Convert iPhone HEIC/HEIF photos to JPG or PNG right in your browser. Batch convert supported — your photos are never uploaded.",
+    category: "image",
+    keywords: ["heic to jpg", "heic converter", "iphone photo converter", "heif to jpeg", "open heic file"],
+    steps: [
+      "Drop one or more .heic photos (straight from your iPhone).",
+      "Pick JPG or PNG and the quality.",
+      "Download the converted photos.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Why can't my computer open HEIC files?",
+        a: "HEIC is Apple's default photo format since iOS 11, but Windows and many apps can't open it without extra codecs. Converting to JPG makes photos work everywhere.",
+      },
+      {
+        q: "Is there a limit on how many photos I can convert?",
+        a: "No — convert as many as you like. Everything runs on your device, so there's nothing to limit.",
       },
     ],
   },
@@ -737,6 +843,36 @@ export const TOOLS: Tool[] = [
       "Copy or download the CSV.",
     ],
     faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- BUSINESS ----------------
+  {
+    slug: "invoice-generator",
+    name: "Invoice Generator",
+    short: "Create a professional PDF invoice in a minute.",
+    description:
+      "Free invoice generator: add your details, line items, tax and discount, and download a clean PDF invoice. No sign-up, no watermark — and your business data stays on your device.",
+    category: "business",
+    keywords: ["invoice generator free", "invoice maker", "pdf invoice", "billing", "invoice template"],
+    steps: [
+      "Fill in your business details, the client, and your line items.",
+      "Add tax or discount — the total updates live.",
+      "Download the finished PDF invoice (no watermark, ever).",
+    ],
+    faq: [
+      {
+        q: "Is my business or client data stored anywhere?",
+        a: "Only on your own device: your 'From' details are remembered in your browser's localStorage so you don't retype them. Nothing is ever sent to a server.",
+      },
+      {
+        q: "Is it really free with no watermark?",
+        a: "Yes — unlimited invoices, no watermark, no account. The PDF is generated by your browser.",
+      },
+      {
+        q: "Which currencies are supported?",
+        a: "USD, EUR, GBP, INR and JPY symbols are built in, and the numbers work for any currency.",
+      },
+    ],
   },
 
   // ---------------- SECURITY ----------------

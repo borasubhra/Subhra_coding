@@ -13,6 +13,9 @@ const REGISTRY: Record<string, ComponentType> = {
   "pdf-ocr": dynamic(() => import("./ai/OcrPdf"), { loading }),
   "background-remover": dynamic(() => import("./ai/BackgroundRemover"), { loading }),
   // PDF
+  "compress-pdf": dynamic(() => import("./pdf/CompressPdf"), { loading }),
+  "unlock-pdf": dynamic(() => import("./pdf/UnlockPdf"), { loading }),
+  "protect-pdf": dynamic(() => import("./pdf/ProtectPdf"), { loading }),
   "merge-pdf": dynamic(() => import("./pdf/MergePdf"), { loading }),
   "split-pdf": dynamic(() => import("./pdf/SplitPdf"), { loading }),
   "extract-pdf-pages": dynamic(() => import("./pdf/ExtractPages"), { loading }),
@@ -22,6 +25,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "pdf-watermark": dynamic(() => import("./pdf/PdfWatermark"), { loading }),
   "pdf-page-numbers": dynamic(() => import("./pdf/PdfPageNumbers"), { loading }),
   // Image
+  "heic-to-jpg": dynamic(() => import("./image/HeicToJpg"), { loading }),
   "compress-image": dynamic(() => import("./image/CompressImage"), { loading }),
   "resize-image": dynamic(() => import("./image/ResizeImage"), { loading }),
   "convert-image": dynamic(() => import("./image/ConvertImage"), { loading }),
@@ -49,6 +53,8 @@ const REGISTRY: Record<string, ComponentType> = {
   // Data
   "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
   "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
+  // Business
+  "invoice-generator": dynamic(() => import("./business/InvoiceGenerator"), { loading }),
   // Security
   "password-generator": dynamic(() => import("./security/PasswordGenerator"), { loading }),
 };

@@ -2,16 +2,17 @@
 
 **Every file tool you need. Nothing ever uploaded.**
 
-A free, privacy-first web toolbox (inspired by sites like jellykit.net): 36 utilities for PDFs, images, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 41 utilities for PDFs, images, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
 ## Features
 
 - **AI (3):** Image to Text (OCR, tesseract.js), PDF OCR for scanned documents, Background Remover (@imgly/background-removal) — models self-hosted and run on-device
-- **PDF (8):** Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
-- **Image (6):** Compress, Resize, Convert (PNG/JPG/WebP), Flip & rotate, Color picker, Favicon generator
+- **PDF (11):** Compress, Unlock, Protect, Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
+- **Image (7):** HEIC to JPG, Compress, Resize, Convert (PNG/JPG/WebP), Flip & rotate, Color picker, Favicon generator
 - **Developer (10):** JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter
 - **Text (6):** Word counter, Case converter, Diff checker, Lorem ipsum, Slug generator, Markdown preview
 - **Data (2):** CSV→JSON, JSON→CSV
+- **Business (1):** Invoice generator (PDF, no watermark)
 - **Security (1):** Password generator
 
 Every tool has its own SEO-optimized landing page (meta description, how-it-works steps, FAQ with schema.org JSON-LD, related tools), generated from a single registry at `src/lib/registry.ts`.
