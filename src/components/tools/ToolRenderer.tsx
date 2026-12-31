@@ -16,6 +16,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "pdf-editor": dynamic(() => import("./pdf/PdfEditor"), { loading }),
   "sign-pdf": dynamic(() => import("./pdf/PdfEditor"), { loading }),
   "pdf-to-word": dynamic(() => import("./pdf/PdfToWord"), { loading }),
+  "word-to-pdf": dynamic(() => import("./pdf/WordToPdf"), { loading }),
   "compress-pdf": dynamic(() => import("./pdf/CompressPdf"), { loading }),
   "unlock-pdf": dynamic(() => import("./pdf/UnlockPdf"), { loading }),
   "protect-pdf": dynamic(() => import("./pdf/ProtectPdf"), { loading }),
@@ -46,6 +47,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "jwt-decoder": dynamic(() => import("./dev/JwtDecoder"), { loading }),
   "regex-tester": dynamic(() => import("./dev/RegexTester"), { loading }),
   "qr-code-generator": dynamic(() => import("./dev/QrGenerator"), { loading }),
+  "qr-scanner": dynamic(() => import("./dev/QrScanner"), { loading }),
   "timestamp-converter": dynamic(() => import("./dev/TimestampConverter"), { loading }),
   "color-converter": dynamic(() => import("./dev/ColorConverter"), { loading }),
   // Text
@@ -55,11 +57,13 @@ const REGISTRY: Record<string, ComponentType> = {
   "lorem-ipsum": dynamic(() => import("./text/LoremIpsum"), { loading }),
   "slug-generator": dynamic(() => import("./text/SlugGenerator"), { loading }),
   "markdown-preview": dynamic(() => import("./text/MarkdownPreview"), { loading }),
+  "typing-test": dynamic(() => import("./text/TypingTest"), { loading }),
   // Data
   "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
   "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
   // Media
   "screen-recorder": dynamic(() => import("./media/ScreenRecorder"), { loading }),
+  "voice-recorder": dynamic(() => import("./media/VoiceRecorder"), { loading }),
   "convert-video": dynamic(() => import("./media/ConvertVideo"), { loading }),
   "video-to-gif": dynamic(() => import("./media/VideoToGif"), { loading }),
   "trim-video": dynamic(() => import("./media/TrimVideo"), { loading }),
@@ -68,6 +72,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "extract-audio": dynamic(() => import("./media/ExtractAudio"), { loading }),
   "audio-converter": dynamic(() => import("./media/ConvertAudio"), { loading }),
   // Calculators
+  "unit-converter": dynamic(() => import("./calc/UnitConverter"), { loading }),
   "age-calculator": dynamic(() => import("./calc/AgeCalculator"), { loading }),
   "emi-calculator": dynamic(() => import("./calc/EmiCalculator"), { loading }),
   "sip-calculator": dynamic(() => import("./calc/SipCalculator"), { loading }),

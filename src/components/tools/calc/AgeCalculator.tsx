@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Label, TextInput } from "@/components/ui";
 
 function diffYmd(from: Date, to: Date) {
@@ -27,7 +27,11 @@ const Stat = ({ label, value }: { label: string; value: string }) => (
 
 export default function AgeCalculator() {
   const [dob, setDob] = useState("");
-  const [asOf, setAsOf] = useState(() => new Date().toISOString().slice(0, 10));
+  // set client-side so the prerendered HTML (built on another day) matches
+  const [asOf, setAsOf] = useState("");
+  useEffect(() => {
+    setAsOf((v) => v || new Date().toISOString().slice(0, 10));
+  }, []);
 
   const birth = dob ? new Date(dob + "T00:00:00") : null;
   const ref = asOf ? new Date(asOf + "T00:00:00") : new Date();

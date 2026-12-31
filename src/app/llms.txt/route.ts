@@ -1,5 +1,6 @@
 import { CATEGORIES, TOOLS, toolsByCategory } from "@/lib/registry";
 import { PAIRS } from "@/lib/conversions";
+import { UNIT_PAIRS, findUnit } from "@/lib/units";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -32,6 +33,16 @@ export function GET() {
   for (const x of PAIRS) {
     lines.push(
       `- [${x.from} to ${x.to}](${SITE_URL}/convert/${x.slug}/): convert ${x.from} to ${x.to} locally in the browser.`
+    );
+  }
+  lines.push("");
+
+  lines.push("## Unit conversions", "");
+  for (const x of UNIT_PAIRS) {
+    const from = findUnit(x.cat, x.from)!;
+    const to = findUnit(x.cat, x.to)!;
+    lines.push(
+      `- [${from.name} to ${to.name}](${SITE_URL}/unit/${x.slug}/): instant converter with formula and table.`
     );
   }
   lines.push("");

@@ -24,7 +24,10 @@ export default function InvoiceGenerator() {
   const [seller, setSeller] = useState("");
   const [client, setClient] = useState("");
   const [invoiceNo, setInvoiceNo] = useState("INV-001");
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState("");
+  useEffect(() => {
+    setDate((v) => v || new Date().toISOString().slice(0, 10));
+  }, []);
   const [dueDate, setDueDate] = useState("");
   const [currency, setCurrency] = useState<string>("$");
   const [items, setItems] = useState<Item[]>([{ description: "", qty: 1, rate: 0 }]);

@@ -2,18 +2,18 @@
 
 **Every file tool you need. Nothing ever uploaded.**
 
-A free, privacy-first web toolbox (inspired by sites like jellykit.net): 60 utilities for PDFs, images, video, audio, calculators, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 65 utilities for PDFs, images, video, audio, calculators, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
 ## Features
 
 - **AI (3):** Image to Text (OCR, tesseract.js), PDF OCR for scanned documents, Background Remover (@imgly/background-removal) — models self-hosted and run on-device
-- **PDF (14):** PDF to Word (.docx), Visual editor (reorder/rotate/delete pages, add text & signatures), Sign PDF, Compress, Unlock, Protect, Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
+- **PDF (15):** PDF to Word, Word to PDF (.docx), Visual editor (reorder/rotate/delete pages, add text & signatures), Sign PDF, Compress, Unlock, Protect, Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
 - **Image (9):** Passport photo maker (300 DPI, AI background change, 4×6 print sheet), Compress to exact KB (20/50/100…), HEIC to JPG, Compress, Resize, Convert (PNG/JPG/WebP), Flip & rotate, Color picker, Favicon generator
-- **Developer (10):** JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter
-- **Text (6):** Word counter, Case converter, Diff checker, Lorem ipsum, Slug generator, Markdown preview
+- **Developer (11):** QR scanner (image + camera), JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter
+- **Text (7):** Typing speed test, Word counter, Case converter, Diff checker, Lorem ipsum, Slug generator, Markdown preview
 - **Data (2):** CSV→JSON, JSON→CSV
-- **Video & Audio (8):** Screen recorder (no install, mic + tab audio), Video converter (→MP4/WebM), Video→GIF, Trim (lossless fast mode), Compress, Mute, Extract audio (MP3/WAV/M4A), Audio converter (MP3/WAV/OGG/M4A)
-- **Calculators (6):** Age, EMI, SIP/lumpsum, GST (add/remove, CGST/SGST split), Percentage, BMI
+- **Video & Audio (9):** Screen recorder, Voice recorder (no install, mic + tab audio), Video converter (→MP4/WebM), Video→GIF, Trim (lossless fast mode), Compress, Mute, Extract audio (MP3/WAV/M4A), Audio converter (MP3/WAV/OGG/M4A)
+- **Calculators (7):** Unit converter (+15 SEO pages: cm-to-inches, kg-to-lbs…), Age, EMI, SIP/lumpsum, GST (add/remove, CGST/SGST split), Percentage, BMI
 - **Business (1):** Invoice generator (PDF, no watermark)
 - **Security (1):** Password generator
 

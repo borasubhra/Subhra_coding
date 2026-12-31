@@ -297,6 +297,34 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "word-to-pdf",
+    name: "Word to PDF",
+    short: "Convert .docx documents to clean PDFs.",
+    description:
+      "Convert Word to PDF free in your browser: headings, bold/italic, lists, tables and images carried into a clean PDF — no upload, no sign-up, no watermark.",
+    category: "pdf",
+    keywords: ["word to pdf", "docx to pdf", "convert word to pdf free", "doc to pdf online"],
+    steps: [
+      "Drop a .docx file — conversion starts immediately on your device.",
+      "Headings, formatting, lists, tables and images are laid out on clean A4 pages.",
+      "The PDF downloads automatically.",
+    ],
+    faq: [
+      {
+        q: "Is my document uploaded?",
+        a: "No — the .docx is parsed and the PDF is built entirely by your browser. Confidential documents stay on your device.",
+      },
+      {
+        q: "Will the PDF match Word exactly?",
+        a: "It produces a clean, consistently typeset PDF with your headings, emphasis, lists, tables and images. It's a simplified re-layout rather than a pixel clone — fine for sharing and printing text documents.",
+      },
+      {
+        q: "Does it take old .doc files?",
+        a: "Only .docx (Word 2007 and newer). For an old .doc, open it in Word or Google Docs and save as .docx first.",
+      },
+    ],
+  },
+  {
     slug: "compress-pdf",
     name: "Compress PDF",
     short: "Shrink a PDF's file size with quality presets.",
@@ -821,6 +849,27 @@ export const TOOLS: Tool[] = [
     faq: [PRIVACY_FAQ],
   },
   {
+    slug: "qr-scanner",
+    name: "QR Code Scanner",
+    short: "Scan QR codes from photos, screenshots or your camera.",
+    description:
+      "Free QR code scanner: decode QR codes from uploaded photos and screenshots or with your camera, right in the browser — the image never leaves your device.",
+    category: "developer",
+    keywords: ["qr code scanner online", "scan qr code from image", "qr code reader", "decode qr code from screenshot"],
+    steps: [
+      "Upload a photo or screenshot containing the QR code — or start the camera.",
+      "The code is decoded instantly on your device.",
+      "Copy the result, or open it directly if it's a link.",
+    ],
+    faq: [
+      {
+        q: "Can I scan a QR code from a screenshot?",
+        a: "Yes — that's the main use case: someone sends you a QR code image and your phone camera can't scan its own screen. Upload the image here instead.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
     slug: "qr-code-generator",
     name: "QR Code Generator",
     short: "Create QR codes for URLs, text or Wi-Fi.",
@@ -1026,6 +1075,30 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "voice-recorder",
+    name: "Voice Recorder",
+    short: "Record from your microphone with a live level meter.",
+    description:
+      "Free online voice recorder: record from your microphone with pause/resume and a live level meter, then play back and download. No install — and the audio never leaves your device.",
+    category: "media",
+    keywords: ["voice recorder online", "audio recorder free", "record microphone", "online dictaphone", "record voice memo"],
+    steps: [
+      "Click Start and allow microphone access.",
+      "Watch the level meter; pause and resume as needed.",
+      "Stop, listen to the playback, and download.",
+    ],
+    faq: [
+      {
+        q: "Is my voice uploaded while recording?",
+        a: "No — the recording is captured straight to your device's memory by your browser. Nothing is streamed anywhere, so there are no time limits either.",
+      },
+      {
+        q: "What format do I get, and can I convert it?",
+        a: "WebM with the high-quality Opus codec. For MP3 or WAV, run the file through our Audio Converter — also on-device.",
+      },
+    ],
+  },
+  {
     slug: "convert-video",
     name: "Video Converter",
     short: "Convert MOV, MKV, AVI, WebM… to MP4 or WebM.",
@@ -1170,6 +1243,50 @@ export const TOOLS: Tool[] = [
   },
 
   // ---------------- CALCULATORS ----------------
+  {
+    slug: "unit-converter",
+    name: "Unit Converter",
+    short: "Length, weight, volume, area and temperature.",
+    description:
+      "Free unit converter for length, weight, volume, area and temperature — cm to inches, kg to lbs, Celsius to Fahrenheit and more, with exact conversion factors.",
+    category: "calculators",
+    keywords: ["unit converter", "cm to inches", "kg to lbs", "celsius to fahrenheit", "metric to imperial"],
+    steps: [
+      "Pick a category: length, weight, volume, area or temperature.",
+      "Choose the from/to units and type a value.",
+      "The result updates instantly; use ⇄ to swap direction.",
+    ],
+    faq: [
+      {
+        q: "How accurate are the conversions?",
+        a: "Exact — they use the internationally defined conversion factors (an inch is exactly 25.4 mm, a pound exactly 0.45359237 kg).",
+      },
+    ],
+  },
+  {
+    slug: "typing-test",
+    name: "Typing Speed Test",
+    short: "Measure your WPM and accuracy in 15, 30 or 60 seconds.",
+    description:
+      "Free typing speed test: type the words for 15, 30 or 60 seconds and get your WPM (words per minute), accuracy and correct-word count. No sign-up, nothing tracked.",
+    category: "text",
+    keywords: ["typing test", "wpm test", "typing speed test online", "words per minute test", "typing practice"],
+    steps: [
+      "Pick a duration (the timer starts on your first keystroke).",
+      "Type the highlighted words, pressing space after each.",
+      "See your WPM, accuracy and score — then try to beat it.",
+    ],
+    faq: [
+      {
+        q: "How is WPM calculated?",
+        a: "The standard way: correctly typed characters ÷ 5 per minute. Only correct words count, so mashing keys won't inflate the score.",
+      },
+      {
+        q: "What's a good typing speed?",
+        a: "The average is around 40 WPM; 60–80 WPM is considered fast, and professional typists reach 90+ with high accuracy.",
+      },
+    ],
+  },
   {
     slug: "age-calculator",
     name: "Age Calculator",
