@@ -102,3 +102,12 @@ for (const f of ["worker.js", "const.js", "utils.js", "errors.js", "types.js"]) 
 }
 
 console.log(`copy-assets: ok (imgly files copied: ${copied})`);
+
+// 4. MathJax v3 self-contained tex-svg bundle (LaTeX equation editor)
+{
+  const src = join(root, "node_modules/mathjax/es5/tex-svg.js");
+  const out = join(pub, "mathjax");
+  mkdirSync(out, { recursive: true });
+  copyFileSync(src, join(out, "tex-svg.js"));
+  console.log("copied mathjax/tex-svg.js");
+}

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { marked } from "marked";
-import { CopyButton, Textarea } from "@/components/ui";
+import { Button, CopyButton, Textarea } from "@/components/ui";
+import { downloadBlob } from "@/lib/download";
 
 const SAMPLE = `# Hello Markdown
 
@@ -35,7 +36,38 @@ export default function MarkdownPreview() {
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>
-      <CopyButton text={html} label="Copy HTML" />
+      <div className="flex flex-wrap gap-2">
+        <Button
+          onClick={() => {
+            const doc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document</title>
+<style>
+body{max-width:720px;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.6;color:#1e293b}
+code{background:#f1f5f9;padding:.1em .35em;border-radius:4px;font-size:.92em}
+pre{background:#f1f5f9;padding:1em;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid #cbd5e1;margin-left:0;padding-left:1em;color:#475569}
+img{max-width:100%}
+table{border-collapse:collapse}
+td,th{border:1px solid #cbd5e1;padding:.4em .7em}
+a{color:#4f46e5}
+</style>
+</head>
+<body>
+${html}
+</body>
+</html>`;
+            downloadBlob(new TextEncoder().encode(doc), "document.html", "text/html");
+          }}
+        >
+          Download .html
+        </Button>
+        <CopyButton text={html} label="Copy HTML" />
+      </div>
     </div>
   );
 }

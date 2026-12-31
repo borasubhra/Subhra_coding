@@ -57,9 +57,15 @@ const REGISTRY: Record<string, ComponentType> = {
   "lorem-ipsum": dynamic(() => import("./text/LoremIpsum"), { loading }),
   "slug-generator": dynamic(() => import("./text/SlugGenerator"), { loading }),
   "markdown-preview": dynamic(() => import("./text/MarkdownPreview"), { loading }),
+  "markdown-to-html": dynamic(() => import("./text/MarkdownPreview"), { loading }),
+  "latex-editor": dynamic(() => import("./text/LatexEditor"), { loading }),
   "typing-test": dynamic(() => import("./text/TypingTest"), { loading }),
   "text-to-speech": dynamic(() => import("./text/TextToSpeech"), { loading }),
   // Data
+  "excel-to-json": dynamic(() => import("./data/ExcelToJson"), { loading }),
+  "json-to-excel": dynamic(() => import("./data/JsonToExcel"), { loading }),
+  "excel-to-csv": dynamic(() => import("./data/ExcelToCsv"), { loading }),
+  "csv-to-excel": dynamic(() => import("./data/CsvToExcel"), { loading }),
   "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
   "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
   // Media

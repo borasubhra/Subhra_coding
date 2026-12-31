@@ -1015,6 +1015,93 @@ export const TOOLS: Tool[] = [
 
   // ---------------- DATA ----------------
   {
+    slug: "excel-to-json",
+    name: "Excel to JSON",
+    short: "Convert .xlsx spreadsheets to JSON, sheet by sheet.",
+    description:
+      "Convert Excel to JSON free in your browser: drop an .xlsx, .xls or .ods file and get clean JSON per sheet — no upload, no sign-up, works offline.",
+    category: "data",
+    keywords: ["excel to json", "xlsx to json converter", "convert excel to json online free", "spreadsheet to json"],
+    steps: [
+      "Drop an Excel file (.xlsx, .xls or .ods).",
+      "Pick a sheet — each row becomes a JSON object keyed by the header row.",
+      "Copy the JSON or download it as a .json file.",
+    ],
+    faq: [
+      {
+        q: "Is my spreadsheet uploaded?",
+        a: "No — the file is parsed entirely by your browser, so financial and business data stays on your device.",
+      },
+      {
+        q: "How are the JSON keys chosen?",
+        a: "The first row of the sheet is used as the header: each following row becomes an object with those column names as keys. Empty cells become null.",
+      },
+    ],
+  },
+  {
+    slug: "json-to-excel",
+    name: "JSON to Excel",
+    short: "Turn a JSON array into a downloadable .xlsx file.",
+    description:
+      "Convert JSON to Excel free: paste a JSON array of objects and download a real .xlsx spreadsheet — generated in your browser with nothing sent to a server.",
+    category: "data",
+    keywords: ["json to excel", "json to xlsx converter", "convert json to excel online free", "json to spreadsheet"],
+    steps: [
+      "Paste a JSON array of objects (or an array of arrays for raw rows).",
+      "Click Download — the keys become column headers.",
+      "Open the .xlsx in Excel, Google Sheets or LibreOffice.",
+    ],
+    faq: [
+      {
+        q: "What JSON shapes are supported?",
+        a: "An array of objects (keys become columns) or an array of arrays (each inner array is a row). A single object is treated as one row.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
+    slug: "excel-to-csv",
+    name: "Excel to CSV",
+    short: "Convert .xlsx sheets to plain CSV files.",
+    description:
+      "Convert Excel to CSV free in your browser: drop an .xlsx, .xls or .ods file and download each sheet as a clean CSV — no upload, no sign-up.",
+    category: "data",
+    keywords: ["excel to csv", "xlsx to csv converter", "convert excel to csv online free"],
+    steps: [
+      "Drop an Excel file.",
+      "Pick a sheet and preview the CSV.",
+      "Copy it or download the .csv file.",
+    ],
+    faq: [
+      {
+        q: "Will formulas be converted?",
+        a: "The CSV contains each cell's last calculated value, which is what Excel stores in the file — formulas themselves aren't carried into CSV since the format doesn't support them.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
+    slug: "csv-to-excel",
+    name: "CSV to Excel",
+    short: "Turn CSV data into a real .xlsx spreadsheet.",
+    description:
+      "Convert CSV to Excel free: paste CSV or drop a .csv file and download a proper .xlsx spreadsheet — generated entirely in your browser.",
+    category: "data",
+    keywords: ["csv to excel", "csv to xlsx converter", "convert csv to excel online free", "open csv in excel"],
+    steps: [
+      "Drop a .csv file or paste CSV text.",
+      "Click Download Excel.",
+      "Open the .xlsx anywhere — columns arrive properly separated, no import wizard needed.",
+    ],
+    faq: [
+      {
+        q: "Why convert CSV to Excel at all?",
+        a: "Opening CSV directly in Excel often mangles columns, dates and leading zeros depending on your locale. Converting to .xlsx first gives everyone the same clean columns.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
     slug: "csv-to-json",
     name: "CSV to JSON",
     short: "Convert CSV (paste or file) into JSON.",
@@ -1289,6 +1376,52 @@ export const TOOLS: Tool[] = [
         q: "Can I download the speech as an MP3?",
         a: "Not yet — browsers can play built-in voices but don't let pages capture them as a file. A downloadable, on-device AI voice is on our roadmap.",
       },
+    ],
+  },
+  {
+    slug: "latex-editor",
+    name: "LaTeX Equation Editor",
+    short: "Type LaTeX, see the equation live, export PNG or SVG.",
+    description:
+      "Free online LaTeX equation editor: type LaTeX, preview the rendered equation instantly, and download it as a high-resolution PNG or sharp SVG — rendered in your browser by MathJax, nothing uploaded.",
+    category: "text",
+    keywords: ["latex equation editor", "latex to image", "latex to png", "equation editor online free", "math equation maker"],
+    steps: [
+      "Type or paste a LaTeX expression — the preview updates as you type.",
+      "Use the snippet chips for fractions, roots, sums, integrals and matrices.",
+      "Download the equation as PNG (4× resolution, white or transparent) or SVG.",
+    ],
+    faq: [
+      {
+        q: "Which LaTeX commands are supported?",
+        a: "Everything MathJax supports — effectively all standard math-mode LaTeX plus AMS extensions: fractions, roots, sums, integrals, Greek letters, matrices, cases, aligned environments and more.",
+      },
+      {
+        q: "Can I paste the equation into Word or Google Docs?",
+        a: "Yes — download the PNG and insert it as an image. The 4× export looks crisp in documents and slides; use the transparent version over colored backgrounds.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
+    slug: "markdown-to-html",
+    name: "Markdown to HTML",
+    short: "Convert Markdown to clean HTML — copy or download.",
+    description:
+      "Convert Markdown to HTML free in your browser: live preview, copy the HTML fragment, or download a complete styled .html page. No upload, no sign-up.",
+    category: "text",
+    keywords: ["markdown to html", "md to html converter", "convert markdown to html online free", "markdown converter"],
+    steps: [
+      "Paste or write Markdown on the left — the preview renders live on the right.",
+      "Copy the HTML fragment for pasting into an existing page or CMS.",
+      "Or download a complete, cleanly styled .html file ready to open or host.",
+    ],
+    faq: [
+      {
+        q: "What's the difference between Copy HTML and Download .html?",
+        a: "Copy gives you just the converted fragment (for pasting into an existing site or editor). Download wraps it in a complete standalone page with clean typography, ready to open in any browser.",
+      },
+      PRIVACY_FAQ,
     ],
   },
   {
