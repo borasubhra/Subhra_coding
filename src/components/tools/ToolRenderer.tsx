@@ -14,6 +14,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "background-remover": dynamic(() => import("./ai/BackgroundRemover"), { loading }),
   // PDF
   "pdf-editor": dynamic(() => import("./pdf/PdfEditor"), { loading }),
+  "sign-pdf": dynamic(() => import("./pdf/PdfEditor"), { loading }),
   "compress-pdf": dynamic(() => import("./pdf/CompressPdf"), { loading }),
   "unlock-pdf": dynamic(() => import("./pdf/UnlockPdf"), { loading }),
   "protect-pdf": dynamic(() => import("./pdf/ProtectPdf"), { loading }),
@@ -27,6 +28,8 @@ const REGISTRY: Record<string, ComponentType> = {
   "pdf-page-numbers": dynamic(() => import("./pdf/PdfPageNumbers"), { loading }),
   // Image
   "heic-to-jpg": dynamic(() => import("./image/HeicToJpg"), { loading }),
+  "compress-image-to-kb": dynamic(() => import("./image/CompressToKb"), { loading }),
+  "passport-photo": dynamic(() => import("./image/PassportPhoto"), { loading }),
   "compress-image": dynamic(() => import("./image/CompressImage"), { loading }),
   "resize-image": dynamic(() => import("./image/ResizeImage"), { loading }),
   "convert-image": dynamic(() => import("./image/ConvertImage"), { loading }),
@@ -62,6 +65,13 @@ const REGISTRY: Record<string, ComponentType> = {
   "mute-video": dynamic(() => import("./media/MuteVideo"), { loading }),
   "extract-audio": dynamic(() => import("./media/ExtractAudio"), { loading }),
   "audio-converter": dynamic(() => import("./media/ConvertAudio"), { loading }),
+  // Calculators
+  "age-calculator": dynamic(() => import("./calc/AgeCalculator"), { loading }),
+  "emi-calculator": dynamic(() => import("./calc/EmiCalculator"), { loading }),
+  "sip-calculator": dynamic(() => import("./calc/SipCalculator"), { loading }),
+  "gst-calculator": dynamic(() => import("./calc/GstCalculator"), { loading }),
+  "percentage-calculator": dynamic(() => import("./calc/PercentageCalculator"), { loading }),
+  "bmi-calculator": dynamic(() => import("./calc/BmiCalculator"), { loading }),
   // Business
   "invoice-generator": dynamic(() => import("./business/InvoiceGenerator"), { loading }),
   // Security

@@ -6,6 +6,7 @@ export type CategoryId =
   | "text"
   | "data"
   | "media"
+  | "calculators"
   | "business"
   | "security";
 
@@ -75,6 +76,12 @@ export const CATEGORIES: Category[] = [
     name: "Video & Audio Tools",
     icon: "🎬",
     blurb: "Convert, trim and compress video and audio — all on your device.",
+  },
+  {
+    id: "calculators",
+    name: "Calculators",
+    icon: "🧮",
+    blurb: "Everyday calculators — age, loans, investments, tax and health.",
   },
   {
     id: "business",
@@ -230,6 +237,34 @@ export const TOOLS: Tool[] = [
       {
         q: "Is the drawn signature legally valid?",
         a: "In many jurisdictions a drawn electronic signature is acceptable for everyday agreements, but requirements vary — for high-stakes documents check whether a certificate-based digital signature is required.",
+      },
+    ],
+  },
+  {
+    slug: "sign-pdf",
+    name: "Sign PDF",
+    short: "Draw your signature and place it on any PDF — private.",
+    description:
+      "Sign a PDF free: draw your signature, place and resize it on any page, add text like dates and names, and download. The document and your signature never leave your device.",
+    category: "pdf",
+    keywords: ["sign pdf", "esign pdf free", "add signature to pdf", "pdf signature online", "sign document online free"],
+    steps: [
+      "Drop the PDF and open the 'Add text & signature' tab.",
+      "Draw your signature on the pad, place it, then drag and resize it; add text for dates or names.",
+      "Download the signed PDF.",
+    ],
+    faq: [
+      {
+        q: "Is it safe to sign contracts here?",
+        a: "This is the safest way to sign online: other e-sign sites receive your contract and your signature on their servers. Here everything happens in your browser — you can even go offline after the page loads.",
+      },
+      {
+        q: "Is a drawn signature legally valid?",
+        a: "In many jurisdictions a drawn electronic signature is acceptable for everyday agreements, but requirements vary — for high-stakes documents check whether a certificate-based digital signature is required.",
+      },
+      {
+        q: "Can I also fix page order while signing?",
+        a: "Yes — the first tab lets you reorder, rotate and delete pages before you sign.",
       },
     ],
   },
@@ -549,6 +584,59 @@ export const TOOLS: Tool[] = [
     ],
   },
 
+  {
+    slug: "compress-image-to-kb",
+    name: "Compress Image to 20KB / 50KB / 100KB",
+    short: "Hit an exact file-size limit for forms and portals.",
+    description:
+      "Compress a photo to an exact size limit — 20 KB, 50 KB, 100 KB or any custom target — for government forms, exam portals and job applications. Processed on your device, never uploaded.",
+    category: "image",
+    keywords: ["compress image to 20kb", "compress image to 50kb", "compress jpg to 100kb", "reduce photo size in kb", "photo size reducer for forms"],
+    steps: [
+      "Drop your photo (JPG, PNG, WebP…).",
+      "Pick the KB limit your form demands, or type a custom one.",
+      "Download a JPG guaranteed at or under that size.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "How does it hit the exact size?",
+        a: "It searches for the best JPG quality that fits under your limit, and only shrinks the dimensions if even the lowest quality is too big — so you keep the most detail possible within the limit.",
+      },
+      {
+        q: "Why is the output always JPG?",
+        a: "JPG gives the smallest files for photos, and the portals that enforce KB limits almost always accept (or require) JPG.",
+      },
+    ],
+  },
+  {
+    slug: "passport-photo",
+    name: "Passport Size Photo Maker",
+    short: "Print-ready passport photos with background change — private.",
+    description:
+      "Make passport size photos free: crop to 35×45 mm (India/UK/EU), 2×2 in (US) or 35×35 mm at 300 DPI, change the background to white, blue or red with on-device AI, and download a single photo or a 4×6 print sheet. Your photo never leaves your device.",
+    category: "image",
+    keywords: ["passport size photo maker", "passport photo online free", "35x45 photo", "2x2 photo maker", "passport photo background white"],
+    steps: [
+      "Upload a photo and pick the size your document requires.",
+      "Drag and zoom so the face fills the frame; optionally switch the background to white, blue or red (AI runs on your device).",
+      "Download the single photo or a 4×6 inch print sheet full of copies.",
+    ],
+    faq: [
+      {
+        q: "Is this safe for an ID photo?",
+        a: "Safer than any other passport-photo site: the photo and the AI background removal run entirely on your device. Your face is never uploaded to anyone's server.",
+      },
+      {
+        q: "Will it print at the right physical size?",
+        a: "Yes — output is 300 DPI, so 35×45 mm comes out exactly 413×531 pixels. The 4×6 inch sheet prints at any photo studio or home printer with cut guides included.",
+      },
+      {
+        q: "Which size do I need?",
+        a: "India, the UK and most of Europe use 35×45 mm; the US uses 2×2 inches. Always check your specific form — then pick that preset.",
+      },
+    ],
+  },
   {
     slug: "heic-to-jpg",
     name: "HEIC to JPG",
@@ -1023,6 +1111,148 @@ export const TOOLS: Tool[] = [
       "Download the converted file.",
     ],
     faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- CALCULATORS ----------------
+  {
+    slug: "age-calculator",
+    name: "Age Calculator",
+    short: "Exact age in years, months and days from a date of birth.",
+    description:
+      "Free age calculator: find your exact age in years, months and days (plus total weeks, days and hours) from your date of birth, as of today or any date — great for forms, exams and eligibility checks.",
+    category: "calculators",
+    keywords: ["age calculator", "calculate age from date of birth", "how old am i", "age in days", "dob calculator"],
+    steps: [
+      "Pick your date of birth.",
+      "Optionally change the 'as of' date (defaults to today).",
+      "Read your exact age in years, months and days, plus totals and next birthday.",
+    ],
+    faq: [
+      {
+        q: "How is the age calculated?",
+        a: "Calendar-accurate: whole years first, then whole months, then remaining days — the same way government forms and banks count age. Leap years are handled automatically.",
+      },
+      {
+        q: "Can I calculate age on a specific date, like an exam cutoff?",
+        a: "Yes — set the 'as of' date to the cutoff date (say, 1 January) to check eligibility rules such as 'must be 18 as on…'.",
+      },
+    ],
+  },
+  {
+    slug: "emi-calculator",
+    name: "EMI Calculator",
+    short: "Monthly EMI, total interest and payment for any loan.",
+    description:
+      "Free EMI calculator for home, car and personal loans: enter amount, interest rate and tenure to get your monthly EMI, total interest and total payment instantly.",
+    category: "calculators",
+    keywords: ["emi calculator", "home loan emi calculator", "car loan emi", "personal loan calculator", "loan interest calculator"],
+    steps: [
+      "Enter the loan amount, yearly interest rate and tenure.",
+      "The EMI, total interest and total payment update instantly.",
+      "Tweak the numbers to compare offers.",
+    ],
+    faq: [
+      {
+        q: "What formula is used?",
+        a: "The standard reducing-balance formula banks use: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where r is the monthly rate and n the number of months.",
+      },
+      {
+        q: "Why does my bank's EMI differ slightly?",
+        a: "Banks may add processing fees, insurance or round differently. The interest math itself is identical.",
+      },
+    ],
+  },
+  {
+    slug: "sip-calculator",
+    name: "SIP Calculator",
+    short: "Future value of monthly SIP or lumpsum investments.",
+    description:
+      "Free SIP calculator: see what a monthly investment grows to at an expected return — invested amount, estimated returns and total value, with a lumpsum mode too.",
+    category: "calculators",
+    keywords: ["sip calculator", "mutual fund calculator", "sip return calculator", "lumpsum calculator", "investment calculator"],
+    steps: [
+      "Enter your monthly SIP amount (or switch to lumpsum).",
+      "Set the expected yearly return and time period.",
+      "See the invested amount, estimated returns and final value.",
+    ],
+    faq: [
+      {
+        q: "What return should I assume?",
+        a: "Long-term Indian equity funds have historically returned around 10–14% a year, but past performance doesn't guarantee the future — try a conservative and an optimistic number.",
+      },
+      {
+        q: "How is the SIP value calculated?",
+        a: "Standard annuity-due compounding: FV = P × ((1+i)ⁿ − 1) ÷ i × (1+i), with monthly rate i and each installment invested at the start of the month.",
+      },
+    ],
+  },
+  {
+    slug: "gst-calculator",
+    name: "GST Calculator",
+    short: "Add or remove GST at any rate, with CGST/SGST split.",
+    description:
+      "Free GST calculator: add GST to a base price or extract GST from an inclusive price at 0.25%, 3%, 5%, 12%, 18% or 28%, with the CGST/SGST split shown.",
+    category: "calculators",
+    keywords: ["gst calculator", "gst calculator india", "reverse gst calculator", "remove gst from total", "18 percent gst"],
+    steps: [
+      "Choose whether to add GST to a net price or remove it from an inclusive price.",
+      "Enter the amount and pick the GST slab.",
+      "Read the net amount, GST and gross total, with the CGST/SGST split.",
+    ],
+    faq: [
+      {
+        q: "How do I find the price before GST?",
+        a: "Use 'Remove GST': net = inclusive ÷ (1 + rate/100). For example ₹1,180 at 18% → ₹1,000 net + ₹180 GST.",
+      },
+      {
+        q: "What are CGST, SGST and IGST?",
+        a: "Within a state the GST is split half-half into Central and State GST; across states it's charged whole as Integrated GST. The total tax is the same.",
+      },
+    ],
+  },
+  {
+    slug: "percentage-calculator",
+    name: "Percentage Calculator",
+    short: "X% of Y, X as a % of Y, and % increase/decrease.",
+    description:
+      "Free percentage calculator covering the three everyday cases: what is X% of Y, X is what percent of Y, and the percentage change between two numbers.",
+    category: "calculators",
+    keywords: ["percentage calculator", "percent of a number", "percentage increase calculator", "percent change", "marks percentage"],
+    steps: [
+      "Use the row matching your question — each calculates instantly as you type.",
+      "For marks: 'X is what % of Y' with your score and the maximum.",
+      "For discounts and growth: the % change row.",
+    ],
+    faq: [
+      {
+        q: "How do I calculate my exam percentage?",
+        a: "Use the middle row: your total marks as X and the maximum marks as Y. 432 out of 500 → 86.4%.",
+      },
+    ],
+  },
+  {
+    slug: "bmi-calculator",
+    name: "BMI Calculator",
+    short: "Body-mass index with WHO category and healthy range.",
+    description:
+      "Free BMI calculator in metric or imperial units: get your body-mass index, WHO weight category and the healthy weight range for your height.",
+    category: "calculators",
+    keywords: ["bmi calculator", "body mass index", "bmi calculator kg cm", "healthy weight calculator", "am i overweight"],
+    steps: [
+      "Pick metric (cm/kg) or imperial (ft-in/lb).",
+      "Enter your height and weight.",
+      "Read your BMI, category and the healthy weight range for your height.",
+    ],
+    faq: [
+      {
+        q: "What's a healthy BMI?",
+        a: "The WHO defines 18.5–24.9 as the normal range; below is underweight, 25–29.9 overweight, 30+ obese. BMI is a screening measure — athletes with high muscle mass can read high without excess fat.",
+      },
+      {
+        q: "Is my health data stored?",
+        a: "Nothing is sent or stored anywhere — the calculation runs in your browser and is forgotten when you leave.",
+      },
+    ],
   },
 
   // ---------------- BUSINESS ----------------
