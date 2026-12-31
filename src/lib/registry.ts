@@ -86,14 +86,24 @@ export const TOOLS: Tool[] = [
   {
     slug: "image-to-text",
     name: "Image to Text (OCR)",
-    short: "Extract text from photos & scans — AI on your device.",
+    short: "Extract text from photos & scans — English, Hindi, Bengali, Assamese.",
     description:
-      "Free OCR that extracts text from images, photos and scans using AI that runs entirely in your browser. No uploads, no sign-up — your documents never leave your device.",
+      "Free OCR that extracts text from images, photos and scans in English, Hindi (हिन्दी), Bengali (বাংলা) and Assamese (অসমীয়া), using AI that runs entirely in your browser. No uploads, no sign-up — your documents never leave your device.",
     category: "ai",
-    keywords: ["ocr online", "extract text from image", "photo to text", "scan to text", "free ocr"],
+    keywords: [
+      "ocr online",
+      "extract text from image",
+      "photo to text",
+      "scan to text",
+      "free ocr",
+      "hindi ocr",
+      "bengali ocr",
+      "bangla ocr",
+      "assamese ocr",
+    ],
     steps: [
-      "Drop an image (photo, screenshot or scan) into the box.",
-      "The OCR engine loads into your browser and reads the text locally.",
+      "Choose the document language (English, Hindi, Bengali or Assamese).",
+      "Drop an image (photo, screenshot or scan) into the box — the OCR engine reads it locally.",
       "Copy or download the extracted text.",
     ],
     faq: [
@@ -103,7 +113,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "Which languages are supported?",
-        a: "English is currently supported, with more languages coming. The language model (~2 MB) is cached by your browser after first use.",
+        a: "English, Hindi (हिन्दी), Bengali (বাংলা) and Assamese (অসমীয়া) — including mixed documents (e.g. Hindi + English). Each language model (0.5–2 MB) is cached by your browser after first use. More languages are coming.",
       },
       {
         q: "How accurate is it?",

@@ -1,29 +1,41 @@
 "use client";
 
-import { useState } from "react";
-import { Button, CopyButton, ErrorBox, FileDrop, Progress, Textarea } from "@/components/ui";
+import { useRef, useState } from "react";
+import { Button, CopyButton, ErrorBox, FileDrop, Label, Progress, Textarea } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
 
+const LANGUAGES = [
+  { code: "eng", label: "English" },
+  { code: "hin", label: "Hindi — हिन्दी" },
+  { code: "ben", label: "Bengali — বাংলা" },
+  { code: "asm", label: "Assamese — অসমীয়া" },
+] as const;
+
 export default function OcrImage() {
+  const [lang, setLang] = useState<string>("eng");
+  const [withEnglish, setWithEnglish] = useState(true);
   const [fileName, setFileName] = useState("");
   const [text, setText] = useState("");
   const [status, setStatus] = useState("");
   const [progress, setProgress] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const lastFile = useRef<File | null>(null);
 
-  const run = async (files: File[]) => {
-    const file = files[0];
-    if (!file?.type.startsWith("image/")) return;
+  const run = async (file: File, langCode: string, alsoEnglish: boolean) => {
+    if (!file.type.startsWith("image/")) return;
+    lastFile.current = file;
     setBusy(true);
     setError("");
     setText("");
     setFileName(file.name);
-    setStatus("Loading OCR engine (first run downloads ~6 MB, then cached)…");
+    setStatus("Loading OCR engine (downloads once, then cached)…");
     setProgress(null);
     try {
+      const langs =
+        langCode !== "eng" && alsoEnglish ? `${langCode}+eng` : langCode;
       const { createWorker } = await import("tesseract.js");
-      const worker = await createWorker("eng", 1, {
+      const worker = await createWorker(langs, 1, {
         workerPath: "/tesseract/worker.min.js",
         corePath: "/tesseract/",
         langPath: "/tessdata",
@@ -48,11 +60,49 @@ export default function OcrImage() {
     }
   };
 
+  const changeLang = (code: string) => {
+    setLang(code);
+    if (lastFile.current && !busy) run(lastFile.current, code, withEnglish);
+  };
+
+  const changeWithEnglish = (checked: boolean) => {
+    setWithEnglish(checked);
+    if (lastFile.current && !busy && lang !== "eng") run(lastFile.current, lang, checked);
+  };
+
   return (
     <div className="space-y-4">
+      <div className="flex flex-wrap items-end gap-4">
+        <div className="space-y-1">
+          <Label>Document language</Label>
+          <select
+            value={lang}
+            onChange={(e) => changeLang(e.target.value)}
+            disabled={busy}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+          >
+            {LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        {lang !== "eng" && (
+          <label className="flex items-center gap-2 pb-2 text-sm">
+            <input
+              type="checkbox"
+              checked={withEnglish}
+              onChange={(e) => changeWithEnglish(e.target.checked)}
+              disabled={busy}
+            />
+            Document also contains English
+          </label>
+        )}
+      </div>
       <FileDrop
         accept="image/*"
-        onFiles={run}
+        onFiles={(files) => run(files[0], lang, withEnglish)}
         hint="PNG, JPG or WebP — processed by AI on your device, never uploaded"
       />
       {busy && (
