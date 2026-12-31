@@ -20,6 +20,25 @@ export interface NavGroup {
 
 export const NAV_GROUPS: NavGroup[] = [
   {
+    slug: "office-tools",
+    name: "Office & DPDP",
+    icon: "🏢",
+    cats: ["office"],
+    blurb: "Meeting minutes from a recording, and DPDP compliance checks.",
+    intro:
+      "Our flagship office services - record a meeting and get structured Minutes with action items, and check any file for Aadhaar, PAN and other personal data under India's DPDP Act. Both run entirely on your device: recordings, transcripts and documents are never uploaded.",
+    faq: [
+      {
+        q: "Why are these tools in their own section?",
+        a: "They are full services rather than single-step utilities - one turns a live meeting into Minutes of Meeting with decisions, owners and next steps; the other scans, redacts and documents personal data for DPDP compliance. Both are free and fully private.",
+      },
+      {
+        q: "Is anything from my meetings or files stored?",
+        a: "No. The meeting audio stays in your browser's memory, the minutes are generated on your device, and DPDP scans never upload your files. Close the tab and nothing remains anywhere.",
+      },
+    ],
+  },
+  {
     slug: "pdf-tools",
     name: "PDF",
     icon: "📄",
@@ -348,6 +367,12 @@ const DEFAULT_ACCENT: Accent = {
 };
 
 export const ACCENTS: Record<string, Accent> = {
+  "office-tools": {
+    chip: "bg-teal-50 dark:bg-teal-950",
+    hoverBorder: "hover:border-teal-300 dark:hover:border-teal-700",
+    hoverText: "group-hover:text-teal-600 dark:group-hover:text-teal-400",
+    badge: "bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300",
+  },
   "pdf-tools": {
     chip: "bg-rose-50 dark:bg-rose-950",
     hoverBorder: "hover:border-rose-300 dark:hover:border-rose-700",

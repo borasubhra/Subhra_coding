@@ -8,7 +8,8 @@ export type CategoryId =
   | "media"
   | "calculators"
   | "business"
-  | "security";
+  | "security"
+  | "office";
 
 export interface Category {
   id: CategoryId;
@@ -34,6 +35,13 @@ export interface Tool {
 }
 
 export const CATEGORIES: Category[] = [
+  {
+    id: "office",
+    name: "Office & Compliance",
+    icon: "🏢",
+    blurb:
+      "Meeting minutes and DPDP compliance - serious office work, done privately on your device.",
+  },
   {
     id: "ai",
     name: "AI Tools",
@@ -1674,7 +1682,7 @@ export const TOOLS: Tool[] = [
     short: "One button records your meeting; press Stop and the minutes are ready - decisions, actions, owners.",
     description:
       "Turn a meeting into professional Minutes of Meeting in your browser. Capture speech live in Indian English, Hindi or Bengali (or paste any transcript), and the on-device engine extracts key discussion points, decisions, action items with owners and next steps - then downloads a clean MoM PDF. Nothing is stored or sent to any server.",
-    category: "business",
+    category: "office",
     keywords: [
       "meeting minutes generator free",
       "voice to minutes of meeting",
@@ -1720,7 +1728,7 @@ export const TOOLS: Tool[] = [
     short: "Find and remove personal data from files before you share them — DPDP Act ready.",
     description:
       "Check documents and spreadsheets for personal data covered by India's DPDP Act, 2023 — Aadhaar, PAN, GSTIN, phone numbers, emails, dates of birth and more — then redact, mask or pseudonymize them and download an audit report. Everything runs in your browser; files never leave your device.",
-    category: "security",
+    category: "office",
     keywords: [
       "dpdp compliance checker",
       "dpdp act data sanitizer",
