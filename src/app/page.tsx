@@ -3,6 +3,7 @@ import { TOOLS, getTool } from "@/lib/registry";
 import { NAV_GROUPS, POPULAR, toolsForGroup, accentForGroup } from "@/lib/nav";
 import { GUIDES } from "@/lib/guides";
 import { RecentTools } from "@/components/RecentTools";
+import { NewToolTicker } from "@/components/NewToolTicker";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/Motion";
 import { ToolCard } from "@/components/ToolCard";
 
@@ -11,6 +12,7 @@ export default function Home() {
 
   return (
     <div className="mx-auto max-w-6xl px-4">
+      <NewToolTicker />
       {/* Hero */}
       <section className="relative py-12 text-center sm:py-16">
         <div

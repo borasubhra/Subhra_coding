@@ -124,3 +124,15 @@ a:hover > .tool-icon {
 @media (prefers-reduced-motion: reduce) {
   .group:hover .tool-icon, a:hover > .tool-icon, .anim-float { animation: none; }
 }
+
+/* --- New-tool ticker (marquee) --- */
+@keyframes ft-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ft-ticker-track { animation: ft-ticker 28s linear infinite; }
+.ft-ticker:hover .ft-ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ft-ticker-track { animation: none; }
+  .ft-ticker-row[aria-hidden] { display: none; }
+}
