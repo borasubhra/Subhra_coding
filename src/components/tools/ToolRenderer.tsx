@@ -10,6 +10,7 @@ function loading() {
 const REGISTRY: Record<string, ComponentType> = {
   // AI
   "image-to-text": dynamic(() => import("./ai/OcrImage"), { loading }),
+  "pdf-ocr": dynamic(() => import("./ai/OcrPdf"), { loading }),
   "background-remover": dynamic(() => import("./ai/BackgroundRemover"), { loading }),
   // PDF
   "merge-pdf": dynamic(() => import("./pdf/MergePdf"), { loading }),

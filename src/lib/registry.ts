@@ -122,6 +122,42 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "pdf-ocr",
+    name: "PDF OCR (Scanned PDF to Text)",
+    short: "Extract text from scanned PDFs — AI on your device.",
+    description:
+      "Free OCR for scanned PDFs: extract text from scanned or photographed PDF documents in English, Hindi (हिन्दी), Bengali (বাংলা) and Assamese (অসমীয়া). Every page is rendered and read by AI running entirely in your browser — your documents are never uploaded.",
+    category: "ai",
+    keywords: [
+      "pdf ocr",
+      "scanned pdf to text",
+      "extract text from scanned pdf",
+      "ocr pdf online free",
+      "searchable pdf",
+      "hindi pdf ocr",
+      "bengali pdf ocr",
+    ],
+    steps: [
+      "Choose the document language (English, Hindi, Bengali or Assamese).",
+      "Drop a scanned PDF — each page is rendered and read locally, with per-page progress.",
+      "Copy the extracted text or download it as a .txt file.",
+    ],
+    faq: [
+      {
+        q: "Is my PDF uploaded to a server?",
+        a: "No. The PDF is rendered page by page with PDF.js and read by the Tesseract OCR engine (WebAssembly), all inside your browser. Nothing is transmitted — you can verify in your DevTools Network tab.",
+      },
+      {
+        q: "How long does a large PDF take?",
+        a: "Roughly 2–5 seconds per page on a typical laptop, since your own device does the work. A progress bar shows which page is being read. Very large PDFs are fine — there is no page limit.",
+      },
+      {
+        q: "My PDF already has selectable text — do I need OCR?",
+        a: "No. If you can select text in the PDF, it isn't scanned. OCR is for PDFs that are images inside (scans, photos, faxes), where text can't be selected or copied.",
+      },
+    ],
+  },
+  {
     slug: "background-remover",
     name: "Background Remover",
     short: "Remove image backgrounds with on-device AI.",
