@@ -9,7 +9,13 @@ export function SiteFooter() {
         <div className="lg:col-span-1">
           <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="" className="h-6 w-6" /> {SITE_NAME}
+            <img src="/logo.png" alt="" className="h-7 w-7" />
+            <span className="flex flex-col leading-none">
+              <span>{SITE_NAME}</span>
+              <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.22em] text-amber-500">
+                Smart Work
+              </span>
+            </span>
           </div>
           <p className="mt-2 text-sm text-slate-500">
             Every job done fatafat. Free browser tools that run 100% on your

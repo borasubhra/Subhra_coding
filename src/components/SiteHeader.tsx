@@ -15,7 +15,13 @@ export function SiteHeader() {
           className="flex shrink-0 items-center gap-2 font-bold text-slate-900 dark:text-white"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" className="h-7 w-7" /> {SITE_NAME}
+          <img src="/logo.png" alt="" className="h-8 w-8" />
+          <span className="flex flex-col leading-none">
+            <span>{SITE_NAME}</span>
+            <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.22em] text-amber-500">
+              Smart Work
+            </span>
+          </span>
         </Link>
 
         {/* Desktop nav: the 6 groups */}
