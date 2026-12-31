@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 const ITEMS: { lead?: "new" | "guide"; text: string; href: string }[] = [
+  { lead: "new", text: "Attendance Sheet Maker — printable PDF & Excel register for any month", href: "/tools/attendance-sheet/" },
+  { lead: "new", text: "Offer Letter Builder — formal offer letter with CTC in words, as PDF or Word", href: "/tools/offer-letter/" },
   { lead: "new", text: "Meeting Notes — record a meeting, get Minutes with action items", href: "/tools/meeting-minutes/" },
   { text: "🎙️ One button records up to 60 minutes — decisions, owners & next steps on Stop", href: "/tools/meeting-minutes/" },
   { lead: "new", text: "DPDP Compliance Checker & Data Sanitizer", href: "/tools/dpdp-sanitizer/" },
@@ -45,7 +47,7 @@ export function NewToolTicker() {
         NEW
       </span>
       <span className="relative flex-1 overflow-hidden py-2">
-        <span className="ft-ticker-track flex w-max" style={{ animationDuration: "60s" }}>
+        <span className="ft-ticker-track flex w-max" style={{ animationDuration: "72s" }}>
           {row(false)}
           {row(true)}
         </span>
