@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { Button, ErrorBox, FileDrop, Label } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
+import { useLicense } from "@/lib/license";
+import { UnlockPanel } from "@/components/ProGate";
 import { DPDP_SEVERITY_ORDER, dpdpNarrative } from "@/lib/smart";
 import {
   Action,
@@ -50,6 +52,8 @@ const badgeColor: Record<string, string> = {
 };
 
 export default function DpdpSanitizer() {
+  const { pro, activate, checking } = useLicense();
+  const [showUnlock, setShowUnlock] = useState(false);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [spanFindings, setSpanFindings] = useState<Finding[]>([]);
   const [spanActions, setSpanActions] = useState<Action[]>([]);
@@ -472,18 +476,24 @@ export default function DpdpSanitizer() {
             <Button onClick={() => downloadBlob(result.blob, result.fileName, result.mime)}>
               ⬇ Sanitized file
             </Button>
-            <Button
-              variant="secondary"
-              onClick={() =>
-                downloadBlob(
-                  new TextEncoder().encode(JSON.stringify(result.report, null, 2)),
-                  "dpdp-audit-report.json",
-                  "application/json"
-                )
-              }
-            >
-              Audit report (JSON)
-            </Button>
+            {pro ? (
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  downloadBlob(
+                    new TextEncoder().encode(JSON.stringify(result.report, null, 2)),
+                    "dpdp-audit-report.json",
+                    "application/json"
+                  )
+                }
+              >
+                Audit report (JSON)
+              </Button>
+            ) : (
+              <Button variant="secondary" onClick={() => setShowUnlock(true)}>
+                🔐 Audit report (Pro)
+              </Button>
+            )}
             {result.mapping && (
               <Button
                 variant="secondary"
@@ -512,6 +522,18 @@ export default function DpdpSanitizer() {
               Check another file
             </Button>
           </div>
+          {!pro && showUnlock && (
+            <UnlockPanel
+              feature="DPDP audit report"
+              bullets={[
+                "Download the audit report mapping each finding to its DPDP Act provision",
+                "Evidence of your s.8(5) reasonable-safeguards work, file by file",
+                "One-time key, works in this browser for good",
+              ]}
+              activate={activate}
+              checking={checking}
+            />
+          )}
           <p className="text-xs text-slate-400">
             The audit report maps each finding to the DPDP Act provision it concerns — useful
             evidence of your s.8(5) safeguards. Automated checks are not exhaustive and this is not

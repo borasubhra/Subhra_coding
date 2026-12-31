@@ -1706,7 +1706,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: "How long can I record?",
-        a: "Up to 60 minutes per meeting, completely free. The recording lives only in your browser's memory (about 20MB an hour) and auto-stops at the limit with your minutes generated - nothing is uploaded or stored on any server.",
+        a: "Free recordings run up to 15 minutes - enough for most stand-ups and reviews. A one-time Pro key extends that to 60 minutes and adds the Word export. Audio stays on your device either way.",
       },
       {
         q: "Which languages work for voice capture?",

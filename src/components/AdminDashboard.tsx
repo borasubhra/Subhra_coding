@@ -28,6 +28,48 @@ const COUNTRY_NAMES: Record<string, string> = {
 
 const TOOL_NAMES: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.slug, t.name]));
 
+function KeyMinter({ adminKey }: { adminKey: string }) {
+  const [keys, setKeys] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const mint = async (count: number) => {
+    setBusy(true); setErr("");
+    try {
+      const res = await fetch("/api/license", {
+        method: "POST",
+        headers: { "x-admin-key": adminKey, "content-type": "application/json" },
+        body: JSON.stringify({ count }),
+      });
+      const d = await res.json();
+      if (!res.ok) { setErr(d.error || "failed"); return; }
+      setKeys((p) => [...d.keys, ...p]);
+    } catch { setErr("network error"); } finally { setBusy(false); }
+  };
+  return (
+    <div className="mt-3">
+      <div className="flex gap-2">
+        <button onClick={() => mint(1)} disabled={busy} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50">
+          {busy ? "Minting…" : "Mint 1 key"}
+        </button>
+        <button onClick={() => mint(5)} disabled={busy} className="rounded-lg bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-300 disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200">
+          Mint 5
+        </button>
+      </div>
+      {err && <p className="mt-2 text-xs text-rose-600">{err}</p>}
+      {keys.length > 0 && (
+        <ul className="mt-3 space-y-1 font-mono text-sm">
+          {keys.map((k) => (
+            <li key={k} className="flex items-center gap-2">
+              <span className="select-all rounded bg-slate-100 px-2 py-0.5 dark:bg-slate-800">{k}</span>
+              <button onClick={() => navigator.clipboard.writeText(k)} className="text-xs text-indigo-600 underline">copy</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function NoTrackToggle() {
   const [off, setOff] = useState(false);
   useEffect(() => {
@@ -212,6 +254,15 @@ export default function AdminDashboard() {
             ))}
           </div>
         )}
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <h3 className="text-sm font-bold text-slate-900 dark:text-white">🔑 Pro license keys</h3>
+        <p className="mt-1 text-xs text-slate-500">
+          Mint keys here and send one to each paying customer (email/WhatsApp). A key unlocks Pro in
+          the buyer&apos;s browser.
+        </p>
+        <KeyMinter adminKey={key} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

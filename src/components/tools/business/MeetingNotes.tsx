@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button, ErrorBox, Textarea } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
 import { MoM, generateMoM, momToText } from "@/lib/smart";
+import { useLicense } from "@/lib/license";
+import { ProBadge, UnlockPanel } from "@/components/ProGate";
 
 const LANGS = [
   { code: "en-IN", name: "English (India)" },
@@ -28,6 +30,7 @@ const fmt = (s: number) =>
 
 export default function MeetingNotes() {
   const [tab, setTab] = useState<"record" | "word">("record");
+  const { pro, activate, checking } = useLicense();
   const [date, setDate] = useState("");
   const [lang, setLang] = useState("en-IN");
   const [transcript, setTranscript] = useState("");
@@ -70,7 +73,7 @@ export default function MeetingNotes() {
     return () => clearInterval(id);
   }, [recording]);
 
-  const MAX_SECONDS = 3600;
+  const MAX_SECONDS = pro ? 3600 : 900; // Pro: 60 min, free: 15 min
   useEffect(() => {
     if (recording && seconds >= MAX_SECONDS) stopRef.current();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -320,7 +323,7 @@ export default function MeetingNotes() {
             onClick={() => setTab(m)}
             className={`rounded-full px-4 py-1.5 text-sm font-medium ${tab === m ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}
           >
-            {m === "record" ? "🎙️ Record & minutes generator" : "📄 Word document (details blank)"}
+            {m === "record" ? "🎙️ Record & minutes generator" : pro ? "📄 Word document (details blank)" : "🔐 Word document (Pro)"}
           </button>
         ))}
       </div>
@@ -339,7 +342,9 @@ export default function MeetingNotes() {
             </select>
           )}
           <Button onClick={start}>⏺ Start meeting recording</Button>
-          <span className="text-xs text-slate-400">up to 60 minutes, free — nothing leaves this device</span>
+          <span className="text-xs text-slate-400">
+            {pro ? "Pro: up to 60 minutes" : "free up to 15 minutes (Pro: 60)"} — nothing leaves this device
+          </span>
           {audio && (
             <Button variant="secondary" onClick={downloadAudio}>⬇ Download recording ({fmt(seconds)})</Button>
           )}
@@ -411,7 +416,20 @@ export default function MeetingNotes() {
         </>
       )}
 
-      {tab === "word" && (
+      {tab === "word" && !pro && (
+        <UnlockPanel
+          feature="Word export"
+          bullets={[
+            "Download the minutes as an editable Word (.docx) file with blank detail fields",
+            "Record up to 60 minutes per meeting instead of 15",
+            "One-time key, works in this browser for good",
+          ]}
+          activate={activate}
+          checking={checking}
+        />
+      )}
+
+      {tab === "word" && pro && (
         <div className="space-y-4">
           {mom ? (
             <div className="space-y-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/40">
