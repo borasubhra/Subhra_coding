@@ -1,8 +1,10 @@
-# LocalToolbox
+# ToolGhar — toolghar.com
 
-**Every file tool you need. Nothing ever uploaded.**
+**Every file tool you need. Nothing ever uploaded.** *(ToolGhar = "tools ka ghar")*
 
 A free, privacy-first web toolbox (inspired by sites like jellykit.net): 67 utilities for PDFs, images, video, audio, calculators, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+
+Navigation is organized into 6 groups, each with its own SEO landing page: `/pdf-tools/`, `/image-tools/`, `/video-audio-tools/`, `/text-tools/` (Write & Convert), `/calculators/` and `/developer-tools/` — defined in `src/lib/nav.ts` alongside per-tool icons and the popular-tools list.
 
 ## Features
 

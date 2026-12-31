@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOOLS, getTool, relatedTools, CATEGORIES } from "@/lib/registry";
+import { groupForTool, toolIcon } from "@/lib/nav";
 import { pairsForTool } from "@/lib/conversions";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
@@ -36,8 +37,34 @@ export default async function ToolPage({
   const tool = getTool(slug);
   if (!tool) notFound();
   const cat = CATEGORIES.find((c) => c.id === tool.category)!;
+  const group = groupForTool(tool);
+  const icon = toolIcon(tool, cat.icon);
   const related = relatedTools(tool);
   const pairs = pairsForTool(tool.slug);
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      ...(group
+        ? [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: `${group.name} Tools`,
+              item: `${SITE_URL}/${group.slug}/`,
+            },
+          ]
+        : []),
+      {
+        "@type": "ListItem",
+        position: group ? 3 : 2,
+        name: tool.name,
+        item: `${SITE_URL}/tools/${tool.slug}/`,
+      },
+    ],
+  };
 
   const faqJsonLd =
     tool.faq.length > 0
@@ -54,6 +81,10 @@ export default async function ToolPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {faqJsonLd && (
         <script
           type="application/ld+json"
@@ -67,8 +98,11 @@ export default async function ToolPage({
           Home
         </Link>{" "}
         /{" "}
-        <Link href="/all-tools/" className="hover:text-indigo-600">
-          {cat.name}
+        <Link
+          href={group ? `/${group.slug}/` : "/all-tools/"}
+          className="hover:text-indigo-600"
+        >
+          {group ? `${group.name} Tools` : cat.name}
         </Link>{" "}
         / <span className="text-slate-900 dark:text-white">{tool.name}</span>
       </nav>
@@ -76,7 +110,7 @@ export default async function ToolPage({
       {/* Hero */}
       <header className="mb-8">
         <h1 className="text-3xl font-bold sm:text-4xl">
-          {cat.icon} {tool.name}
+          {icon} {tool.name}
         </h1>
         <p className="mt-2 max-w-2xl text-slate-500">{tool.description}</p>
         <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">

@@ -1,6 +1,7 @@
 import { CATEGORIES, TOOLS, toolsByCategory } from "@/lib/registry";
 import { PAIRS } from "@/lib/conversions";
 import { UNIT_PAIRS, findUnit } from "@/lib/units";
+import { NAV_GROUPS } from "@/lib/nav";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -18,6 +19,12 @@ export function GET() {
     "- On-device AI: OCR (English, Hindi, Bengali, Assamese), scanned-PDF OCR with searchable-PDF export, and image background removal — the models download to the device, images never leave it.",
     "",
   ];
+
+  lines.push("## Tool categories", "");
+  for (const g of NAV_GROUPS) {
+    lines.push(`- [${g.name} Tools](${SITE_URL}/${g.slug}/): ${g.blurb}`);
+  }
+  lines.push("");
 
   for (const cat of CATEGORIES) {
     const tools = toolsByCategory(cat.id);

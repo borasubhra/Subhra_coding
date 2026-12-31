@@ -1,58 +1,102 @@
 import Link from "next/link";
-import { CATEGORIES, TOOLS, toolsByCategory } from "@/lib/registry";
+import { TOOLS, getTool, toolsByCategory } from "@/lib/registry";
+import { NAV_GROUPS, POPULAR, toolsForGroup } from "@/lib/nav";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
-import { SITE_TAGLINE } from "@/lib/site";
 
 export default function Home() {
+  const popularTools = POPULAR.map((s) => getTool(s)!).filter(Boolean);
+  const aiTools = toolsByCategory("ai");
+
   return (
     <div className="mx-auto max-w-6xl px-4">
       {/* Hero */}
       <section className="py-16 text-center">
         <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-          {SITE_TAGLINE.split(".")[0]}.
+          Every file tool you need.
           <span className="block bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
             Nothing ever uploaded.
           </span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-500">
-          {TOOLS.length} free tools for PDFs, images, data and code — running{" "}
+          {TOOLS.length} free tools for PDFs, images, video and more — running{" "}
           <strong>100% in your browser</strong>. No sign-up. No ads. No
           tracking. Your files never leave your device.
         </p>
         <div className="mx-auto mt-8 max-w-2xl">
           <ToolSearch />
         </div>
+        <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs text-slate-500">
+          <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
+            ✈️ Works offline once loaded
+          </span>
+          <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
+            🔒 {TOOLS.length} tools, 0 uploads
+          </span>
+          <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
+            💸 Free forever, no watermark
+          </span>
+        </div>
       </section>
 
-      {/* Category sections */}
-      {CATEGORIES.map((c) => {
-        const tools = toolsByCategory(c.id);
-        if (tools.length === 0) return null;
-        return (
-          <section key={c.id} className="py-8">
-            <div className="mb-4 flex items-end justify-between">
-              <div>
-                <h2 className="text-2xl font-bold">
-                  {c.icon} {c.name}
-                </h2>
-                <p className="text-sm text-slate-500">{c.blurb}</p>
-              </div>
+      {/* Popular tools */}
+      <section className="py-6">
+        <h2 className="text-2xl font-bold">🔥 Popular tools</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {popularTools.map((t) => (
+            <ToolCard key={t.slug} tool={t} compact />
+          ))}
+        </div>
+      </section>
+
+      {/* Category tiles */}
+      <section className="py-8">
+        <h2 className="text-2xl font-bold">Browse by category</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {NAV_GROUPS.map((g) => {
+            const tools = toolsForGroup(g);
+            return (
               <Link
-                href="/all-tools/"
-                className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                key={g.slug}
+                href={`/${g.slug}/`}
+                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
               >
-                View all →
+                <div className="flex items-center justify-between">
+                  <div className="text-3xl">{g.icon}</div>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800">
+                    {tools.length} tools
+                  </span>
+                </div>
+                <div className="mt-2 text-lg font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                  {g.name} Tools
+                </div>
+                <p className="mt-1 text-sm text-slate-500">{g.blurb}</p>
+                <p className="mt-3 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                  View all {tools.length} →
+                </p>
               </Link>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {tools.slice(0, 4).map((t) => (
-                <ToolCard key={t.slug} tool={t} />
-              ))}
-            </div>
-          </section>
-        );
-      })}
+            );
+          })}
+        </div>
+      </section>
+
+      {/* AI featured row */}
+      {aiTools.length > 0 && (
+        <section className="py-8">
+          <div className="mb-4">
+            <h2 className="text-2xl font-bold">✨ AI — on your device</h2>
+            <p className="text-sm text-slate-500">
+              Real AI models running in your browser. Even these never upload
+              anything.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {aiTools.map((t) => (
+              <ToolCard key={t.slug} tool={t} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Trust section */}
       <section className="my-12 rounded-2xl bg-slate-50 p-8 dark:bg-slate-900">
@@ -83,6 +127,14 @@ export default function Home() {
             </p>
           </div>
         </div>
+        <p className="mt-6 text-center">
+          <Link
+            href="/all-tools/"
+            className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+          >
+            Browse all {TOOLS.length} tools →
+          </Link>
+        </p>
       </section>
     </div>
   );
