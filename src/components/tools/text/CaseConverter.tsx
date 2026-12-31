@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button, CopyButton, Textarea } from "@/components/ui";
+import { smartTitleCase } from "@/lib/smart";
 
 const splitWords = (s: string) =>
   s
@@ -19,6 +20,7 @@ const CASES: { name: string; fn: (s: string) => string }[] = [
     fn: (s) =>
       s.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()),
   },
+  { name: "✨ Smart Title Case", fn: smartTitleCase },
   {
     name: "Sentence case",
     fn: (s) =>

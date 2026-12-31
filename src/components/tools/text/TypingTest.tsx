@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { typingTips } from "@/lib/smart";
 import { Button } from "@/components/ui";
 
 const WORDS =
@@ -136,6 +137,17 @@ export default function TypingTest() {
         autoCapitalize="off"
         spellCheck={false}
       />
+
+      {finished && (
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm dark:border-indigo-900 dark:bg-indigo-950">
+          <div className="font-semibold">💡 Typing coach</div>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
+            {typingTips(wpm, accuracy).map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {finished && (
         <div className="rounded-xl bg-indigo-50 p-5 text-center dark:bg-indigo-950">

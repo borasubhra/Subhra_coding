@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Button, ErrorBox, FileDrop, Label } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
+import { DPDP_SEVERITY_ORDER, dpdpNarrative } from "@/lib/smart";
 import {
   Action,
   ColumnFinding,
@@ -257,6 +258,35 @@ export default function DpdpSanitizer() {
 
   const totalFindings = spanFindings.length + colFindings.length;
 
+  const narrative = useMemo(() => {
+    const m = new Map<PiiType, { n: number; col: number }>();
+    spanFindings.forEach((f) => {
+      const e = m.get(f.type) ?? { n: 0, col: 0 };
+      e.n++;
+      m.set(f.type, e);
+    });
+    colFindings.forEach((c) => {
+      const e = m.get(c.type) ?? { n: 0, col: 0 };
+      e.col++;
+      m.set(c.type, e);
+    });
+    const parts: string[] = [];
+    m.forEach((v, ty) => {
+      if (v.n) parts.push(`${v.n}× ${TYPE_LABELS[ty]}`);
+      if (v.col) parts.push(`${v.col === 1 ? "a column" : v.col + " columns"} of ${TYPE_LABELS[ty]}`);
+    });
+    const sev = DPDP_SEVERITY_ORDER.find((ty) => m.has(ty as PiiType)) as PiiType | undefined;
+    const handled = [...spanActions, ...colActions].filter((a) => a !== "keep").length;
+    return dpdpNarrative({
+      parts,
+      severest: sev ? TYPE_LABELS[sev] : undefined,
+      minors: minorsDetected,
+      quasiKept: keptQuasi.map((ty) => TYPE_LABELS[ty]),
+      handled,
+      total: spanActions.length + colActions.length,
+    });
+  }, [spanFindings, colFindings, spanActions, colActions, minorsDetected, keptQuasi]);
+
   return (
     <div className="space-y-5">
       {!loaded && (
@@ -284,6 +314,10 @@ export default function DpdpSanitizer() {
             <Button variant="ghost" onClick={reset}>
               ✕ Start over
             </Button>
+          </div>
+
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-900 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-100">
+            🧠 <strong>Plain-English summary:</strong> {narrative}
           </div>
 
           {minorsDetected > 0 && (

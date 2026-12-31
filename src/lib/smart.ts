@@ -262,3 +262,182 @@ export function polishDescription(raw: string): string {
     .replace(/\bmaint\b/gi, "maintenance");
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+/* ------------------------------------------------------------------ */
+/* Text insights (word counter)                                        */
+/* ------------------------------------------------------------------ */
+
+const STOPWORDS = new Set(
+  "the a an and or but if then else for of in on at to from by with as is are was were be been being this that these those it its they them their you your we our i me my he she his her not no yes do does did done have has had will would can could should shall may might must about into over under again more most some such only own same so than too very just also there here when where why how what which who whom while after before during between because".split(
+    " ",
+  ),
+);
+
+function syllables(w: string): number {
+  const m = w.toLowerCase().replace(/e$/, "").match(/[aeiouy]+/g);
+  return Math.max(1, m ? m.length : 1);
+}
+
+export interface TextInsights {
+  ease: number;
+  grade: string;
+  avgSentenceWords: number;
+  topKeywords: { word: string; count: number }[];
+  summary: string[];
+  tips: string[];
+}
+
+/** Readability, key topics, key sentences and writing tips — needs ≥20 words. */
+export function textInsights(text: string): TextInsights | null {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length < 20) return null;
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 1);
+  const nS = Math.max(1, sentences.length);
+  const nW = words.length;
+  const syl = words.reduce((a, w) => a + syllables(w.replace(/[^a-zA-Z]/g, "") || "a"), 0);
+  const ease = Math.max(0, Math.min(100, Math.round(206.835 - 1.015 * (nW / nS) - 84.6 * (syl / nW))));
+  const grade =
+    ease >= 80
+      ? "Very easy — everyone can read this"
+      : ease >= 60
+        ? "Plain English — good for most readers"
+        : ease >= 40
+          ? "Fairly difficult — educated-reader level"
+          : "Difficult — specialist reading";
+  const freq = new Map<string, number>();
+  for (const raw of words) {
+    const w = raw.toLowerCase().replace(/[^a-z\u0900-\u09FF]/g, "");
+    if (w.length >= 4 && !STOPWORDS.has(w)) freq.set(w, (freq.get(w) ?? 0) + 1);
+  }
+  const topKeywords = [...freq.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([word, count]) => ({ word, count }));
+  const kw = new Map(topKeywords.map((k) => [k.word, k.count]));
+  const scored = sentences.map((s, i) => {
+    const ws = s.toLowerCase().split(/\s+/);
+    let sc = 0;
+    for (const w0 of ws) sc += kw.get(w0.replace(/[^a-z\u0900-\u09FF]/g, "")) ?? 0;
+    return { i, s, score: sc / Math.sqrt(ws.length + 1) };
+  });
+  const summary = scored
+    .slice()
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2)
+    .sort((a, b) => a.i - b.i)
+    .map((x) => x.s);
+  const avgSentenceWords = Math.round(nW / nS);
+  const tips: string[] = [];
+  if (avgSentenceWords > 25)
+    tips.push(`Average sentence is ${avgSentenceWords} words — aim under 20 by splitting long ones.`);
+  const longCount = sentences.filter((s) => s.split(/\s+/).length > 35).length;
+  if (longCount) tips.push(`${longCount} sentence${longCount > 1 ? "s run" : " runs"} past 35 words.`);
+  if (ease < 50) tips.push("Reading level is high — shorter words and sentences will reach more readers.");
+  if (!tips.length) tips.push("Nicely balanced — sentence length and word choice are easy to read.");
+  return { ease, grade, avgSentenceWords, topKeywords, summary, tips };
+}
+
+/* ------------------------------------------------------------------ */
+/* Smart title case (headline style)                                   */
+/* ------------------------------------------------------------------ */
+
+const MINOR_WORDS = new Set(
+  "a an the and but or nor so yet as at by in of off on per to up via vs with from into onto over for".split(" "),
+);
+
+/** Headline-style title case: minor words stay lowercase, acronyms untouched. */
+export function smartTitleCase(s: string): string {
+  const words = s.trim().split(/\s+/);
+  return words
+    .map((w, i) => {
+      if (/^[A-Z0-9.&-]{2,}$/.test(w)) return w; // acronyms / codes
+      const lower = w.toLowerCase();
+      const core = lower.replace(/[^a-z]/g, "");
+      const edge = i === 0 || i === words.length - 1 || /[:.!?—-]$/.test(words[i - 1] ?? "");
+      if (!edge && MINOR_WORDS.has(core)) return lower;
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(" ");
+}
+
+/* ------------------------------------------------------------------ */
+/* DPDP plain-English narrative                                        */
+/* ------------------------------------------------------------------ */
+
+export const DPDP_SEVERITY_ORDER = [
+  "AADHAAR",
+  "CREDIT_CARD",
+  "BANK_ACCOUNT",
+  "PASSPORT",
+  "VOTER_ID",
+  "PAN",
+  "GSTIN",
+  "DATE_OF_BIRTH",
+  "PHONE",
+  "EMAIL",
+  "ADDRESS",
+  "PERSON",
+];
+
+export function dpdpNarrative(opts: {
+  parts: string[];
+  severest?: string;
+  minors: number;
+  quasiKept: string[];
+  handled: number;
+  total: number;
+}): string {
+  const { parts, severest, minors, quasiKept, handled, total } = opts;
+  if (!total)
+    return "No personal data was detected. The file looks safe to share, but give it a quick manual glance for context-specific details.";
+  const list =
+    parts.length > 2 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts.join(" and ");
+  let out = `In plain terms: this file contains ${list}.`;
+  if (severest)
+    out += ` The most sensitive item is the ${severest} — sharing it unprotected would breach the DPDP Act's security-safeguards duty (s.8(5)).`;
+  if (minors > 0)
+    out += ` ${minors} record${minors > 1 ? "s" : ""} appear to belong to minors, which triggers the stricter children's-data rules of s.9.`;
+  if (quasiKept.length >= 2)
+    out += ` You are also keeping ${quasiKept.join(" + ")} — combined, these can re-identify a person even without a name.`;
+  out +=
+    handled === total
+      ? ` Your current settings deal with all ${total} findings before download — good to go.`
+      : ` Your current settings handle ${handled} of ${total} findings; the rest stay in the file unchanged.`;
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Typing coach                                                        */
+/* ------------------------------------------------------------------ */
+
+export function typingTips(wpm: number, accuracy: number): string[] {
+  const tips: string[] = [];
+  if (accuracy < 90)
+    tips.push(
+      `Accuracy ${accuracy}% — slow down. Every wrong word costs more time than typing it slowly once; aim for 97%+ first, speed follows.`,
+    );
+  else if (accuracy < 97)
+    tips.push(`Accuracy ${accuracy}% — solid, but the last few percent matter. Watch the words you miss; they repeat.`);
+  if (wpm < 25)
+    tips.push(
+      "Under 25 WPM: learn home-row touch typing (fingers on ASDF–JKL;) and stop looking at the keyboard — this alone doubles most people's speed in weeks.",
+    );
+  else if (wpm < 40)
+    tips.push(
+      "25–40 WPM is around the global average. Practise the 100 most common English words and keep sessions short and daily — 10 minutes beats one long weekly grind.",
+    );
+  else if (wpm < 60)
+    tips.push(
+      "40–60 WPM is office-proficient. To break 60, focus on typing common letter pairs (th, er, in, on) as single motions instead of letter by letter.",
+    );
+  else
+    tips.push(
+      `${wpm} WPM puts you in roughly the top 10% of typists. Maintain it with varied texts — numbers and punctuation are usually the last weak spot.`,
+    );
+  if (accuracy >= 97 && wpm < 50)
+    tips.push("Your accuracy is excellent — you have room to push speed without losing control.");
+  return tips;
+}
