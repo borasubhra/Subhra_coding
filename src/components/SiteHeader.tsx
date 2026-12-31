@@ -13,7 +13,7 @@ export function SiteHeader() {
           href="/"
           className="flex shrink-0 items-center gap-2 font-bold text-slate-900 dark:text-white"
         >
-          <span className="text-xl">🧰</span> {SITE_NAME}
+          <span className="text-xl">⚡</span> {SITE_NAME}
         </Link>
 
         {/* Desktop nav: the 6 groups */}

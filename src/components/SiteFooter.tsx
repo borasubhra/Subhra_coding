@@ -7,10 +7,10 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
-          <div className="font-bold text-slate-900 dark:text-white">🧰 {SITE_NAME}</div>
+          <div className="font-bold text-slate-900 dark:text-white">⚡ {SITE_NAME}</div>
           <p className="mt-2 text-sm text-slate-500">
-            Tools ka ghar. Free browser tools that run 100% on your device. No
-            uploads, no sign-up, no ads, no tracking.
+            Every job done fatafat. Free browser tools that run 100% on your
+            device. No uploads, no sign-up, no ads, no tracking.
           </p>
           <ul className="mt-4 space-y-1">
             <li>

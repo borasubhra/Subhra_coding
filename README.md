@@ -1,6 +1,6 @@
-# ToolGhar — toolghar.com
+# FatafatTools — fatafattools.com
 
-**Every file tool you need. Nothing ever uploaded.** *(ToolGhar = "tools ka ghar")*
+**Every file tool you need. Nothing ever uploaded.** *(Fatafat = "in a flash")*
 
 A free, privacy-first web toolbox (inspired by sites like jellykit.net): 73 utilities for PDFs, images, video, audio, calculators, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
