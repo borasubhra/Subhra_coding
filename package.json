@@ -9,6 +9,9 @@
     "postinstall": "node scripts/copy-assets.mjs"
   },
   "dependencies": {
+    "@ffmpeg/core": "^0.13.0",
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "@ffmpeg/util": "^0.13.0",
     "@imgly/background-removal": "^1.7.0",
     "@imgly/background-removal-data": "^1.4.5",
     "heic2any": "^0.0.4",

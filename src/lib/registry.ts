@@ -5,6 +5,7 @@ export type CategoryId =
   | "developer"
   | "text"
   | "data"
+  | "media"
   | "business"
   | "security";
 
@@ -68,6 +69,12 @@ export const CATEGORIES: Category[] = [
     name: "Data Tools",
     icon: "📊",
     blurb: "Convert between CSV, JSON and other data formats locally.",
+  },
+  {
+    id: "media",
+    name: "Video & Audio Tools",
+    icon: "🎬",
+    blurb: "Convert, trim and compress video and audio — all on your device.",
   },
   {
     id: "business",
@@ -841,6 +848,151 @@ export const TOOLS: Tool[] = [
       "Paste a JSON array of objects.",
       "Columns are detected automatically.",
       "Copy or download the CSV.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- MEDIA ----------------
+  {
+    slug: "convert-video",
+    name: "Video Converter",
+    short: "Convert MOV, MKV, AVI, WebM… to MP4 or WebM.",
+    description:
+      "Convert videos between formats (MOV, MKV, AVI, WebM, MP4 and more) right in your browser — no upload, no file size limit, no watermark.",
+    category: "media",
+    keywords: ["video converter", "mov to mp4", "mkv to mp4", "avi to mp4", "webm to mp4", "convert video online free"],
+    steps: [
+      "Drop a video file (MOV, MKV, AVI, WebM…).",
+      "Pick MP4 (plays everywhere) or WebM.",
+      "Wait while your device converts it, then download.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Is there a file size limit?",
+        a: "No fixed limit — conversion runs on your own device, so it depends on your computer's memory. Note that long videos take a while to convert, since there's no server farm doing the work.",
+      },
+      {
+        q: "Which output format should I pick?",
+        a: "MP4 (H.264) plays on practically every device and platform — pick it unless you specifically need WebM.",
+      },
+    ],
+  },
+  {
+    slug: "video-to-gif",
+    name: "Video to GIF",
+    short: "Turn a video clip into a high-quality GIF.",
+    description:
+      "Convert video clips to GIF with control over frame rate, width, start time and duration. Palette-optimized output, processed entirely on your device.",
+    category: "media",
+    keywords: ["video to gif", "mp4 to gif", "gif maker", "convert video to gif free"],
+    steps: [
+      "Drop a video and choose frame rate and width.",
+      "Optionally set a start time and duration to grab just a moment.",
+      "Convert and download your GIF.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Why is my GIF so large?",
+        a: "GIF is an inefficient 90s format — every frame is stored as an image. Keep clips under ~10 seconds, use 10 fps and 480px width for a good balance.",
+      },
+    ],
+  },
+  {
+    slug: "trim-video",
+    name: "Trim Video",
+    short: "Cut a clip out of a video, with a lossless fast mode.",
+    description:
+      "Trim a video to a start and end time. Fast mode cuts without re-encoding (instant, zero quality loss); frame-accurate mode re-encodes for exact cuts. All on your device.",
+    category: "media",
+    keywords: ["trim video online", "cut video", "video cutter free", "shorten video"],
+    steps: [
+      "Drop a video file.",
+      "Enter start and end times (like 0:10 and 1:30).",
+      "Download the trimmed clip.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "What's the difference between fast and frame-accurate?",
+        a: "Fast mode copies the video stream without re-encoding — instant and lossless, but cuts land on keyframes so they can be off by a second or two. Frame-accurate mode re-encodes the clip for exact cut points.",
+      },
+    ],
+  },
+  {
+    slug: "compress-video",
+    name: "Compress Video",
+    short: "Shrink video file size with quality presets.",
+    description:
+      "Compress videos to a fraction of their size with three presets (H.264, smart downscaling). Great for sharing by chat or email — your video never leaves your device.",
+    category: "media",
+    keywords: ["compress video", "reduce video size", "video compressor free", "shrink video for whatsapp"],
+    steps: [
+      "Drop a video file.",
+      "Pick a compression level.",
+      "Wait for your device to re-encode it, then download.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "How much smaller will it get?",
+        a: "Typically 50–90% smaller depending on the source: phone recordings compress a lot (they're lightly compressed), while already-optimized downloads shrink less.",
+      },
+      {
+        q: "Why does it take long?",
+        a: "Video encoding is heavy work being done by your own CPU rather than a server. The upside: a 2 GB private video never gets uploaded anywhere.",
+      },
+    ],
+  },
+  {
+    slug: "mute-video",
+    name: "Mute Video (Remove Audio)",
+    short: "Strip the audio track — no quality loss, instant.",
+    description:
+      "Remove the audio track from a video without re-encoding: zero quality loss and nearly instant, processed on your device.",
+    category: "media",
+    keywords: ["remove audio from video", "mute video online", "delete sound from video"],
+    steps: [
+      "Drop a video file.",
+      "Click Remove audio — the video stream is copied untouched.",
+      "Download the silent video.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "extract-audio",
+    name: "Extract Audio from Video",
+    short: "Save a video's soundtrack as MP3, WAV or M4A.",
+    description:
+      "Extract the audio track from any video as MP3, lossless WAV or M4A — processed entirely in your browser, no upload.",
+    category: "media",
+    keywords: ["extract audio from video", "video to mp3", "mp4 to mp3", "rip audio"],
+    steps: [
+      "Drop a video file.",
+      "Choose MP3, WAV or M4A.",
+      "Download the audio file.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Which format should I choose?",
+        a: "MP3 for maximum compatibility, M4A for slightly better quality at the same size, WAV for lossless editing (large files).",
+      },
+    ],
+  },
+  {
+    slug: "audio-converter",
+    name: "Audio Converter",
+    short: "Convert between MP3, WAV, OGG and M4A.",
+    description:
+      "Convert audio files between MP3, WAV, OGG and M4A (AAC) formats in your browser. FLAC and other inputs supported — nothing is uploaded.",
+    category: "media",
+    keywords: ["audio converter", "wav to mp3", "m4a to mp3", "ogg to mp3", "flac to mp3"],
+    steps: [
+      "Drop an audio file (MP3, WAV, OGG, M4A, FLAC…).",
+      "Pick the output format.",
+      "Download the converted file.",
     ],
     faq: [PRIVACY_FAQ],
   },

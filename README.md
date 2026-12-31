@@ -2,7 +2,7 @@
 
 **Every file tool you need. Nothing ever uploaded.**
 
-A free, privacy-first web toolbox (inspired by sites like jellykit.net): 41 utilities for PDFs, images, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 48 utilities for PDFs, images, video, audio, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
 ## Features
 
@@ -12,6 +12,7 @@ A free, privacy-first web toolbox (inspired by sites like jellykit.net): 41 util
 - **Developer (10):** JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter
 - **Text (6):** Word counter, Case converter, Diff checker, Lorem ipsum, Slug generator, Markdown preview
 - **Data (2):** CSV→JSON, JSON→CSV
+- **Video & Audio (7, ffmpeg.wasm):** Video converter (→MP4/WebM), Video→GIF, Trim (lossless fast mode), Compress, Mute, Extract audio (MP3/WAV/M4A), Audio converter (MP3/WAV/OGG/M4A)
 - **Business (1):** Invoice generator (PDF, no watermark)
 - **Security (1):** Password generator
 
@@ -21,7 +22,7 @@ Every tool has its own SEO-optimized landing page (meta description, how-it-work
 
 - [Next.js](https://nextjs.org) (App Router, **static export** — no server needed)
 - Tailwind CSS v4
-- Client-side processing: [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/pdf.js/), JSZip, qrcode, marked, Canvas API, Web Crypto
+- Client-side processing: [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/pdf.js/), [ffmpeg.wasm](https://ffmpegwasm.netlify.app), JSZip, qrcode, marked, Canvas API, Web Crypto
 
 ## Development
 
@@ -32,6 +33,8 @@ npm run build   # static export to ./out
 ```
 
 Deploy the `out/` directory to any static host (Cloudflare Pages, Vercel, Netlify, GitHub Pages).
+
+**Cloudflare Pages note:** `public/ffmpeg/ffmpeg-core.wasm` (~34 MB) exceeds Cloudflare Pages' 25 MB per-file limit, so Pages skips it. The media tools then automatically fall back to loading the core from the jsDelivr CDN (code only — user files still never leave the device). On Vercel/Netlify the self-hosted copy is used. To keep everything first-party on Cloudflare, host that one file on R2 and add its base URL to `src/lib/ffmpeg.ts`.
 
 Before going live, set the final domain in `src/lib/site.ts` (`SITE_URL`) so the sitemap, robots.txt and canonical URLs are correct.
 
@@ -45,5 +48,5 @@ The directory, search, sitemap, footer and SEO page are generated automatically.
 
 ## Roadmap
 
-- Phase 2: visual PDF editor, ffmpeg.wasm media tools, batch processing everywhere, 150+ tools, PWA/offline
+- Phase 2: visual PDF editor, batch processing everywhere, 150+ tools, PWA/offline
 - Phase 3: drag-and-drop pipeline builder, local AI tools (WebGPU: background removal, OCR, speech-to-text), command palette, i18n

@@ -89,4 +89,16 @@ for (const [file, mime] of [
 }
 
 writeFileSync(join(outDir, "resources.json"), JSON.stringify(resources));
+
+// 4. ffmpeg.wasm: core (wasm + loader) and the library's module worker, self-hosted.
+const ffDir = join(pub, "ffmpeg");
+mkdirSync(ffDir, { recursive: true });
+for (const f of ["ffmpeg-core.js", "ffmpeg-core.wasm"]) {
+  copyFileSync(join(root, "node_modules/@ffmpeg/core/dist/esm", f), join(ffDir, f));
+}
+for (const f of ["worker.js", "const.js", "utils.js", "errors.js", "types.js"]) {
+  const src = join(root, "node_modules/@ffmpeg/ffmpeg/dist/esm", f);
+  if (existsSync(src)) copyFileSync(src, join(ffDir, f));
+}
+
 console.log(`copy-assets: ok (imgly files copied: ${copied})`);

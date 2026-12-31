@@ -53,6 +53,14 @@ const REGISTRY: Record<string, ComponentType> = {
   // Data
   "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
   "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
+  // Media
+  "convert-video": dynamic(() => import("./media/ConvertVideo"), { loading }),
+  "video-to-gif": dynamic(() => import("./media/VideoToGif"), { loading }),
+  "trim-video": dynamic(() => import("./media/TrimVideo"), { loading }),
+  "compress-video": dynamic(() => import("./media/CompressVideo"), { loading }),
+  "mute-video": dynamic(() => import("./media/MuteVideo"), { loading }),
+  "extract-audio": dynamic(() => import("./media/ExtractAudio"), { loading }),
+  "audio-converter": dynamic(() => import("./media/ConvertAudio"), { loading }),
   // Business
   "invoice-generator": dynamic(() => import("./business/InvoiceGenerator"), { loading }),
   // Security
