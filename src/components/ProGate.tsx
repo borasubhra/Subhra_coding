@@ -66,8 +66,8 @@ export function UnlockPanel({
         </p>
       )}
       <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-        Don&apos;t have a key? Online payment is coming soon — until then, email{" "}
-        <a className="font-semibold underline" href={`mailto:${EMAIL}?subject=FatafatTools%20Pro%20key`}>
+        Don&apos;t have a key? <strong className="text-slate-700 dark:text-slate-200">₹199 one-time</strong> — online payment is coming soon; until then, email{" "}
+        <a className="font-semibold underline" href={`mailto:${EMAIL}?subject=FatafatTools%20Pro%20key%20(%E2%82%B9199)`}>
           {EMAIL}
         </a>{" "}
         and we&apos;ll set you up the same day. One key unlocks this browser; your files still never
