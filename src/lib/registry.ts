@@ -124,9 +124,9 @@ export const TOOLS: Tool[] = [
   {
     slug: "pdf-ocr",
     name: "PDF OCR (Scanned PDF to Text)",
-    short: "Extract text from scanned PDFs — AI on your device.",
+    short: "Scanned PDF → text or a searchable PDF, on your device.",
     description:
-      "Free OCR for scanned PDFs: extract text from scanned or photographed PDF documents in English, Hindi (हिन्दी), Bengali (বাংলা) and Assamese (অসমীয়া). Every page is rendered and read by AI running entirely in your browser — your documents are never uploaded.",
+      "Free OCR for scanned PDFs: extract text from scanned or photographed PDF documents in English, Hindi (हिन्दी), Bengali (বাংলা) and Assamese (অসমীয়া), or download a searchable PDF with an invisible text layer. Every page is read by AI running entirely in your browser — your documents are never uploaded.",
     category: "ai",
     keywords: [
       "pdf ocr",
@@ -140,7 +140,7 @@ export const TOOLS: Tool[] = [
     steps: [
       "Choose the document language (English, Hindi, Bengali or Assamese).",
       "Drop a scanned PDF — each page is rendered and read locally, with per-page progress.",
-      "Copy the extracted text or download it as a .txt file.",
+      "Copy the text, download it as .txt, or download a searchable PDF (your scan + an invisible, selectable text layer).",
     ],
     faq: [
       {
@@ -150,6 +150,10 @@ export const TOOLS: Tool[] = [
       {
         q: "How long does a large PDF take?",
         a: "Roughly 2–5 seconds per page on a typical laptop, since your own device does the work. A progress bar shows which page is being read. Very large PDFs are fine — there is no page limit.",
+      },
+      {
+        q: "What is a searchable PDF?",
+        a: "Your original scan, pixel for pixel, with the recognized words added as an invisible layer at their exact positions — so you can select, copy and Ctrl+F the document. The invisible layer currently supports Latin (English) text; for Hindi, Bengali and Assamese use the .txt export.",
       },
       {
         q: "My PDF already has selectable text — do I need OCR?",
