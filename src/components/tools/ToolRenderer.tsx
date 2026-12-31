@@ -91,6 +91,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "resume-builder": dynamic(() => import("./business/ResumeBuilder"), { loading }),
   // Security
   "password-generator": dynamic(() => import("./security/PasswordGenerator"), { loading }),
+  "dpdp-sanitizer": dynamic(() => import("./security/DpdpSanitizer"), { loading }),
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {

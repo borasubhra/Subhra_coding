@@ -2,7 +2,7 @@
 
 **Every file tool you need. Nothing ever uploaded.** *(Fatafat = "in a flash")*
 
-A free, privacy-first web toolbox (inspired by sites like jellykit.net): 73 utilities for PDFs, images, video, audio, calculators, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 74 utilities for PDFs, images, video, audio, calculators, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
 Navigation is organized into 6 groups, each with its own SEO landing page: `/pdf-tools/`, `/image-tools/`, `/video-audio-tools/`, `/text-tools/` (Write & Convert), `/calculators/` and `/developer-tools/` — defined in `src/lib/nav.ts` alongside per-tool icons and the popular-tools list.
 
@@ -17,7 +17,7 @@ Navigation is organized into 6 groups, each with its own SEO landing page: `/pdf
 - **Video & Audio (9):** Screen recorder, Voice recorder (no install, mic + tab audio), Video converter (→MP4/WebM), Video→GIF, Trim (lossless fast mode), Compress, Mute, Extract audio (MP3/WAV/M4A), Audio converter (MP3/WAV/OGG/M4A)
 - **Calculators (7):** Unit converter (+15 SEO pages: cm-to-inches, kg-to-lbs…), Age, EMI, SIP/lumpsum, GST (add/remove, CGST/SGST split), Percentage, BMI
 - **Business (2):** Resume builder (ATS-friendly PDF, localStorage drafts), Invoice generator (PDF, no watermark)
-- **Security (1):** Password generator
+- **Security (2):** Password generator, DPDP compliance checker & data sanitizer (Aadhaar/PAN/GSTIN detection with checksums, redact/mask/pseudonymize, DPDP audit report)
 
 31 programmatic conversion landing pages (/convert/mov-to-mp4 etc.) reuse the converters for high-traffic format-pair searches, and /llms.txt describes every tool for AI assistants. Every tool has its own SEO-optimized landing page (meta description, how-it-works steps, FAQ with schema.org JSON-LD, related tools), generated from a single registry at `src/lib/registry.ts`.
 

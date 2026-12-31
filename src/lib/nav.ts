@@ -235,6 +235,7 @@ export const TOOL_ICONS: Record<string, string> = {
   "resume-builder": "📋",
   "invoice-generator": "🧾",
   "password-generator": "🔑",
+  "dpdp-sanitizer": "🛡️",
 };
 
 export function toolIcon(tool: Tool, fallback: string): string {

@@ -1668,6 +1668,48 @@ export const TOOLS: Tool[] = [
       },
     ],
   },
+  {
+    slug: "dpdp-sanitizer",
+    name: "DPDP Compliance Checker & Data Sanitizer",
+    short: "Find and remove personal data from files before you share them — DPDP Act ready.",
+    description:
+      "Check documents and spreadsheets for personal data covered by India's DPDP Act, 2023 — Aadhaar, PAN, GSTIN, phone numbers, emails, dates of birth and more — then redact, mask or pseudonymize them and download an audit report. Everything runs in your browser; files never leave your device.",
+    category: "security",
+    keywords: [
+      "dpdp compliance checker",
+      "dpdp act data sanitizer",
+      "remove personal data from file",
+      "aadhaar pan redaction tool",
+      "pii detection online free",
+    ],
+    steps: [
+      "Drop a .txt, .csv, .xlsx, .docx or .pdf file — it is scanned on your device.",
+      "Review each finding and choose Redact, Mask, Hash or Keep (or set a whole category at once).",
+      "Download the sanitized file, the DPDP audit report, and the private hash-mapping if you pseudonymized values.",
+    ],
+    faq: [
+      {
+        q: "What does this tool detect?",
+        a: "Indian identifiers with real checksum validation — Aadhaar (Verhoeff), GSTIN (mod-36), card numbers (Luhn) — plus PAN, IFSC, Voter ID, passport numbers, phone numbers, emails, bank accounts, PIN codes, IP addresses and dates of birth, in free text and in spreadsheet columns.",
+      },
+      {
+        q: "Is my document uploaded anywhere?",
+        a: "No. Detection, sanitization and report generation all happen in your browser. That is the point: clean a file of personal data before it goes to an AI service, a vendor or an email thread.",
+      },
+      {
+        q: "What is in the audit report?",
+        a: "Every finding type with its count, the action you applied, and the DPDP Act provision it concerns (data minimisation s.4/s.6, security safeguards s.8(5), children's data s.9, retention s.8(7)) — useful evidence of your safeguards. It is not legal advice.",
+      },
+      {
+        q: "What do the children's-data and re-identification warnings mean?",
+        a: "If dates of birth show anyone under 18, the tool flags DPDP section 9 (verifiable parental consent, no tracking/ads). If you keep two or more quasi-identifiers (DOB, PIN code, phone, voter ID, address), it warns that the combination can re-identify a person.",
+      },
+      {
+        q: "What does Hash do?",
+        a: "It replaces each value with a consistent pseudonym like PERSON_3f9c2a71d0, so you can still ask an AI meaningful questions about the data. A private mapping file lets you translate answers back — never share that file.",
+      },
+    ],
+  },
 ];
 
 export function getTool(slug: string): Tool | undefined {
