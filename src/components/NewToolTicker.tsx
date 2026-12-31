@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const ITEMS: { lead?: string; text: string }[] = [
   { lead: "NEW**", text: "Meeting Notes — record a meeting, get Minutes with action items" },
+  { text: "🎙️ One button records up to 60 minutes — decisions, owners & next steps on Stop" },
   { lead: "NEW**", text: "DPDP Compliance Checker & Data Sanitizer" },
   { text: "🛡️ Finds Aadhaar, PAN, GSTIN, phone & bank numbers in your files" },
   { text: "⚖️ Redact, mask or pseudonymize — with a DPDP Act audit report" },
