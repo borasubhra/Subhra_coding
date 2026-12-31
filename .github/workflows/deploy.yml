@@ -1,0 +1,36 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [local-toolbox]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (also copies wasm/model assets)
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      # Cloudflare Pages rejects files over 25 MiB; the ffmpeg core is
+      # loaded from the CDN fallback at runtime instead.
+      - name: Drop oversized ffmpeg core
+        run: rm -rf out/ffmpeg
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ab70710e00f924f5bbf824b838475eda
+          wranglerVersion: "3.114.14"
+          command: pages deploy out --project-name=fatafattools --branch=main
