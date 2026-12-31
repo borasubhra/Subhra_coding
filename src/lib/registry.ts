@@ -544,6 +544,70 @@ export const TOOLS: Tool[] = [
     faq: [PRIVACY_FAQ],
   },
 
+  {
+    slug: "crop-pdf",
+    name: "Crop PDF",
+    short: "Trim margins off every page, with a live preview.",
+    description:
+      "Crop PDF margins free in your browser: set top, bottom, left and right trims in millimetres, preview the crop box on the first page, and download. No uploads, no sign-up.",
+    category: "pdf",
+    keywords: ["crop pdf", "trim pdf margins", "cut pdf whitespace", "pdf crop online"],
+    steps: [
+      "Drop a PDF into the box.",
+      "Set the margins to trim — the preview shows the crop area.",
+      "Download the cropped PDF.",
+    ],
+    faq: [
+      {
+        q: "Is the cropped area deleted from the file?",
+        a: "Cropping sets the visible page area, so viewers and printers show only the cropped region. The original content stays inside the file; to permanently remove sensitive content, use redaction instead of cropping.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
+    slug: "compare-pdf",
+    name: "Compare PDF",
+    short: "See exactly what changed between two versions.",
+    description:
+      "Compare two PDF files free in your browser: a page-by-page view highlights every added and removed piece of text between the original and the edited version. No uploads, no sign-up.",
+    category: "pdf",
+    keywords: ["compare pdf", "pdf diff", "difference between two pdfs", "compare contract versions"],
+    steps: [
+      "Drop the original PDF on the left and the changed PDF on the right.",
+      "Click Compare — differences are highlighted page by page.",
+      "Added text shows in green, removed text in red.",
+    ],
+    faq: [
+      {
+        q: "What kinds of changes does it detect?",
+        a: "It compares the text of each page, so edits, insertions and deletions are highlighted. Changes to images, fonts or layout are not detected, and scanned PDFs need OCR first (our PDF OCR tool can make them searchable).",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+  {
+    slug: "scan-to-pdf",
+    name: "Scan to PDF",
+    short: "Camera or photos → clean multi-page PDF.",
+    description:
+      "Scan documents to PDF free with your phone or laptop camera: capture pages, or add existing photos, apply a black-and-white document filter, reorder, and download one PDF. Nothing is uploaded.",
+    category: "pdf",
+    keywords: ["scan to pdf", "camera scanner", "photo to pdf scanner", "document scanner online"],
+    steps: [
+      "Open the camera and capture each page, or add photos from your gallery.",
+      "Reorder or remove pages in the preview strip.",
+      "Download the combined PDF.",
+    ],
+    faq: [
+      {
+        q: "Do my document photos get uploaded?",
+        a: "No. The camera feed, the filter and the PDF assembly all run on your device. The page never sends your captures anywhere.",
+      },
+      PRIVACY_FAQ,
+    ],
+  },
+
   // ---------------- IMAGE ----------------
   {
     slug: "compress-image",

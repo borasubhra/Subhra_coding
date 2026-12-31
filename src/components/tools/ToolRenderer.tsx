@@ -28,6 +28,9 @@ const REGISTRY: Record<string, ComponentType> = {
   "pdf-to-images": dynamic(() => import("./pdf/PdfToImages"), { loading }),
   "pdf-watermark": dynamic(() => import("./pdf/PdfWatermark"), { loading }),
   "pdf-page-numbers": dynamic(() => import("./pdf/PdfPageNumbers"), { loading }),
+  "crop-pdf": dynamic(() => import("./pdf/CropPdf"), { loading }),
+  "compare-pdf": dynamic(() => import("./pdf/ComparePdf"), { loading }),
+  "scan-to-pdf": dynamic(() => import("./pdf/ScanToPdf"), { loading }),
   // Image
   "heic-to-jpg": dynamic(() => import("./image/HeicToJpg"), { loading }),
   "compress-image-to-kb": dynamic(() => import("./image/CompressToKb"), { loading }),
