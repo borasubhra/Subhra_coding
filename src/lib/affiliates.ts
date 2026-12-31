@@ -29,6 +29,13 @@ export const AFFILIATE_PLACEMENTS: Record<string, Placement> = {
     note: "Before you commit to an EMI, five minutes of rate comparison can save lakhs over the tenure.",
     offers: [
       {
+        title: "Personal loan offer in minutes — MoneyView",
+        blurb: "Paperless eligibility check and quick disbursal, up to \u20B910 lakh.",
+        cta: "Check your offer",
+        href: "https://ekaro.in/enkr2020S9124031",
+        sponsored: true,
+      },
+      {
         title: "Home loan rates, all major banks",
         blurb: "Side-by-side current rates and processing fees across 30+ lenders.",
         cta: "Compare home loans",
@@ -40,13 +47,6 @@ export const AFFILIATE_PLACEMENTS: Record<string, Placement> = {
         blurb: "Paying over 9%? See if moving your existing loan cuts your EMI.",
         cta: "Check transfer offers",
         href: "https://www.bankbazaar.com/home-loan-balance-transfer.html",
-        sponsored: false,
-      },
-      {
-        title: "Personal loan rates",
-        blurb: "Compare interest rates before taking a personal loan for any need.",
-        cta: "Compare personal loans",
-        href: "https://www.paisabazaar.com/personal-loan/",
         sponsored: false,
       },
     ],
@@ -68,6 +68,13 @@ export const AFFILIATE_PLACEMENTS: Record<string, Placement> = {
         cta: "See transfer deals",
         href: "https://www.bankbazaar.com/home-loan-balance-transfer.html",
         sponsored: false,
+      },
+      {
+        title: "Renovation or down-payment top-up — MoneyView",
+        blurb: "A quick personal loan can bridge a gap without touching the home loan.",
+        cta: "Check your offer",
+        href: "https://ekaro.in/enkr2020S9124031",
+        sponsored: true,
       },
     ],
   },
