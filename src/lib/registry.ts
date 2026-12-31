@@ -269,6 +269,34 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "pdf-to-word",
+    name: "PDF to Word",
+    short: "Convert a PDF to an editable Word (.docx) file.",
+    description:
+      "Convert PDF to Word free in your browser: get an editable .docx with text, sizes and bold formatting preserved — no upload, no sign-up, no watermark, no page limit.",
+    category: "pdf",
+    keywords: ["pdf to word", "pdf to docx", "convert pdf to word free", "pdf to word converter online", "editable pdf"],
+    steps: [
+      "Drop a PDF — conversion starts immediately on your device.",
+      "Each page's text is rebuilt as editable paragraphs with sizes and bold kept.",
+      "The .docx downloads automatically; open it in Word, Google Docs or LibreOffice.",
+    ],
+    faq: [
+      {
+        q: "Is my document uploaded anywhere?",
+        a: "No — unlike most PDF-to-Word sites, the conversion runs entirely in your browser. Contracts, statements and reports never leave your device.",
+      },
+      {
+        q: "Will it look exactly like the PDF?",
+        a: "Text, reading order, font sizes and bold are preserved, and every page starts on a new page. Complex layouts (multi-column pages, floating boxes, images) come out simplified — all the text is there and editable, but heavy layouts may need tidying.",
+      },
+      {
+        q: "My PDF is a scan and the Word file is empty — why?",
+        a: "Scanned PDFs contain pictures of text, not text. Run the file through our free PDF OCR tool first (it supports English, Hindi, Bengali and Assamese), download the searchable PDF, then convert that to Word.",
+      },
+    ],
+  },
+  {
     slug: "compress-pdf",
     name: "Compress PDF",
     short: "Shrink a PDF's file size with quality presets.",
@@ -969,6 +997,34 @@ export const TOOLS: Tool[] = [
   },
 
   // ---------------- MEDIA ----------------
+  {
+    slug: "screen-recorder",
+    name: "Screen Recorder",
+    short: "Record your screen, tab or window — no install, no upload.",
+    description:
+      "Free online screen recorder: capture your screen, a window or a browser tab with optional microphone voice-over and system audio. No extension, no install, no watermark, no time limit — the recording never leaves your device.",
+    category: "media",
+    keywords: ["screen recorder online", "record screen free", "screen capture no download", "record browser tab", "screen recording with audio"],
+    steps: [
+      "Choose whether to include tab/system audio and your microphone.",
+      "Click Start and pick the screen, window or tab to record.",
+      "Click Stop, preview the recording, and download it.",
+    ],
+    faq: [
+      {
+        q: "Is the recording uploaded while I record?",
+        a: "No — it's captured by your own browser straight to your device's memory. Nothing is streamed or uploaded, which also means no time limits and no watermarks.",
+      },
+      {
+        q: "Can I record audio too?",
+        a: "Yes: your microphone (for voice-overs) and, when you share a browser tab in Chrome or Edge, the tab's own audio. Both at once are mixed into the recording.",
+      },
+      {
+        q: "What format is the recording, and can I get MP4?",
+        a: "WebM, which plays in every modern browser and player. For MP4, run the file through our WebM to MP4 converter — that's on-device too.",
+      },
+    ],
+  },
   {
     slug: "convert-video",
     name: "Video Converter",

@@ -15,6 +15,7 @@ const REGISTRY: Record<string, ComponentType> = {
   // PDF
   "pdf-editor": dynamic(() => import("./pdf/PdfEditor"), { loading }),
   "sign-pdf": dynamic(() => import("./pdf/PdfEditor"), { loading }),
+  "pdf-to-word": dynamic(() => import("./pdf/PdfToWord"), { loading }),
   "compress-pdf": dynamic(() => import("./pdf/CompressPdf"), { loading }),
   "unlock-pdf": dynamic(() => import("./pdf/UnlockPdf"), { loading }),
   "protect-pdf": dynamic(() => import("./pdf/ProtectPdf"), { loading }),
@@ -58,6 +59,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
   "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
   // Media
+  "screen-recorder": dynamic(() => import("./media/ScreenRecorder"), { loading }),
   "convert-video": dynamic(() => import("./media/ConvertVideo"), { loading }),
   "video-to-gif": dynamic(() => import("./media/VideoToGif"), { loading }),
   "trim-video": dynamic(() => import("./media/TrimVideo"), { loading }),
