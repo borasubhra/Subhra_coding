@@ -41,6 +41,19 @@ export default function AboutPage() {
           costs almost nothing — so there is no need for ads, accounts or
           premium tiers on core tools.
         </p>
+        <h2 className="pt-4 text-xl font-semibold text-slate-900 dark:text-white">
+          Complaints, feedback & grievances
+        </h2>
+        <p>
+          Found a bug, have a suggestion, or want to raise a complaint
+          (including anything related to data protection)? Write to{" "}
+          <a className="font-medium text-indigo-600 hover:underline dark:text-indigo-400" href="mailto:akbtechnology05@gmail.com">
+            akbtechnology05@gmail.com
+          </a>{" "}
+          — we read everything. Since your files never reach us, we can never
+          see the document you worked on; include a description or screenshot
+          of the problem instead.
+        </p>
       </div>
     </div>
   );

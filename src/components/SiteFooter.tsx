@@ -46,6 +46,14 @@ export function SiteFooter() {
                 About & privacy
               </Link>
             </li>
+            <li>
+              <a
+                href="mailto:akbtechnology05@gmail.com"
+                className="text-sm text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400"
+              >
+                Complaints & support: akbtechnology05@gmail.com
+              </a>
+            </li>
           </ul>
         </div>
         {NAV_GROUPS.slice(0, 3).map((g) => (
