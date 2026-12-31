@@ -22,18 +22,18 @@ export default function Home() {
           className="press mx-auto inline-flex items-center overflow-hidden rounded-full border border-slate-200 bg-white text-sm shadow-sm dark:border-slate-700 dark:bg-slate-900"
         >
           <span className="flex items-center gap-1.5 px-4 py-2 font-medium text-slate-800 dark:text-slate-100">
-            ✨ Introducing FatafatTools
+            ✨ Fatafat = done in a flash
           </span>
           <span className="flex items-center gap-1 border-l border-slate-200 px-4 py-2 text-slate-500 dark:border-slate-700">
-            Explore tools →
+            See all tools →
           </span>
         </Link>
         <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">
-          FatafatTools provides
+          Heavy file work,
           <span className="block">
-            tools that{" "}
+            finished{" "}
             <span className="relative inline-block whitespace-nowrap text-indigo-600 dark:text-indigo-400">
-              just work
+              fatafat
               <svg
                 aria-hidden
                 viewBox="0 0 220 14"
@@ -52,21 +52,21 @@ export default function Home() {
           </span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-500">
-          Your go-to place for productivity tools — {TOOLS.length} of them,
-          free, running 100% in your browser. Nothing ever uploaded.
+          PDFs, images, video, OCR and more — {TOOLS.length} free tools that
+          run right in your browser, so your files never leave your hands.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#find-tools"
             className="press inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white shadow-sm hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
           >
-            Browse Tools →
+            Start with a tool →
           </a>
           <Link
             href="/guides/"
             className="press inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           >
-            Read Guides
+            How-to Guides
           </Link>
         </div>
         {/* Feature row */}
@@ -76,8 +76,8 @@ export default function Home() {
               ⚡
             </span>
             <span>
-              <span className="block text-sm font-semibold">Fast &amp; Reliable</span>
-              <span className="block text-xs text-slate-500">Get results in seconds</span>
+              <span className="block text-sm font-semibold">Done in seconds</span>
+              <span className="block text-xs text-slate-500">No queues, no waiting</span>
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -85,8 +85,8 @@ export default function Home() {
               🛡️
             </span>
             <span>
-              <span className="block text-sm font-semibold">Private</span>
-              <span className="block text-xs text-slate-500">Files never leave your device</span>
+              <span className="block text-sm font-semibold">Nothing uploaded</span>
+              <span className="block text-xs text-slate-500">Work stays on your device</span>
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -94,8 +94,8 @@ export default function Home() {
               🧰
             </span>
             <span>
-              <span className="block text-sm font-semibold">{TOOLS.length}+ Tools</span>
-              <span className="block text-xs text-slate-500">For all your needs</span>
+              <span className="block text-sm font-semibold">{TOOLS.length} tools, one tab</span>
+              <span className="block text-xs text-slate-500">PDF to AI, all covered</span>
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -103,8 +103,8 @@ export default function Home() {
               ✨
             </span>
             <span>
-              <span className="block text-sm font-semibold">Easy to Use</span>
-              <span className="block text-xs text-slate-500">No learning curve</span>
+              <span className="block text-sm font-semibold">Zero friction</span>
+              <span className="block text-xs text-slate-500">No sign-up, no watermarks</span>
             </span>
           </div>
         </div>
@@ -114,13 +114,13 @@ export default function Home() {
       <section id="find-tools" className="scroll-mt-20 py-12 text-center">
         <Reveal>
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Find your tools in{" "}
-            <span className="text-indigo-600 dark:text-indigo-400">seconds</span>
+            The right tool,{" "}
+            <span className="text-indigo-600 dark:text-indigo-400">two clicks away</span>
           </h2>
           <p className="mt-3 text-slate-500">
-            Pick a category and jump to what you need — or press{" "}
+            Pick a category below — or just press{" "}
             <kbd className="rounded border border-slate-300 px-1.5 dark:border-slate-700">/</kbd>{" "}
-            to search.
+            and type what you need.
           </p>
         </Reveal>
         <StaggerGrid className="mt-10 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
@@ -136,7 +136,7 @@ export default function Home() {
                       href={`/${g.slug}/`}
                       className="press inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-700 dark:hover:text-indigo-400"
                     >
-                      Explore {g.name} Tools ({count}) →
+                      Open {g.name} Tools ({count}) →
                     </Link>
                   </div>
                 </div>
