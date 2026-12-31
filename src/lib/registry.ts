@@ -1697,6 +1697,10 @@ export const TOOLS: Tool[] = [
         a: "FatafatTools never receives it. Live capture uses your browser's built-in speech engine - in Chrome, Google may process audio for transcription. For a fully offline flow, paste a transcript instead; minutes generation itself is 100% on-device.",
       },
       {
+        q: "How long can I record?",
+        a: "Up to 60 minutes per meeting, completely free. The recording lives only in your browser's memory (about 20MB an hour) and auto-stops at the limit with your minutes generated - nothing is uploaded or stored on any server.",
+      },
+      {
         q: "Which languages work for voice capture?",
         a: "Indian English, Hindi and Bengali (plus US English) in Chrome and Edge. The minutes extraction works best on English transcripts.",
       },

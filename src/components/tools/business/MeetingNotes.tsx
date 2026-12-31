@@ -49,6 +49,7 @@ export default function MeetingNotes() {
   const chunksRef = useRef<BlobPart[]>([]);
   const transcriptRef = useRef("");
   transcriptRef.current = transcript;
+  const stopRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     setDate(new Date().toISOString().slice(0, 10));
@@ -69,6 +70,12 @@ export default function MeetingNotes() {
     const id = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [recording]);
+
+  const MAX_SECONDS = 3600;
+  useEffect(() => {
+    if (recording && seconds >= MAX_SECONDS) stopRef.current();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recording, seconds]);
 
   const startSpeech = () => {
     const g = globalThis as Record<string, unknown>;
@@ -115,7 +122,7 @@ export default function MeetingNotes() {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       chunksRef.current = [];
-      const mr = new MediaRecorder(stream);
+      const mr = new MediaRecorder(stream, { audioBitsPerSecond: 48000 });
       mr.ondataavailable = (e) => e.data.size && chunksRef.current.push(e.data);
       mr.onstop = () => setAudio(new Blob(chunksRef.current, { type: mr.mimeType || "audio/webm" }));
       mr.start(1000);
@@ -146,6 +153,7 @@ export default function MeetingNotes() {
       }
     }, 900);
   };
+  stopRef.current = stop;
 
   const generate = () => {
     setError("");
@@ -296,6 +304,7 @@ export default function MeetingNotes() {
             </select>
           )}
           <Button onClick={start}>⏺ Start meeting recording</Button>
+          <span className="text-xs text-slate-400">up to 60 minutes, free — nothing leaves this device</span>
           {audio && (
             <Button variant="secondary" onClick={downloadAudio}>⬇ Download recording ({fmt(seconds)})</Button>
           )}
@@ -308,7 +317,7 @@ export default function MeetingNotes() {
             <span className="inline-block h-3 w-3 animate-pulse rounded-full bg-red-500" />
             <span className="font-mono text-xl font-bold">{fmt(seconds)}</span>
             <span className="text-sm text-red-800 dark:text-red-200">
-              Recording — leave this tab open and run your meeting.
+              Recording — leave this tab open and run your meeting. Auto-stops at 60:00.
               {hasSpeech ? ` Captured ${capturedWords} words so far.` : ""}
             </span>
           </div>
