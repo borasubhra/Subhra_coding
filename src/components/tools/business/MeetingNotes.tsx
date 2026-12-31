@@ -177,6 +177,45 @@ export default function MeetingNotes() {
     downloadBlob(audio, `${(title.trim() || "meeting").replace(/\s+/g, "-")}-recording.${ext}`, audio.type);
   };
 
+
+  /** Word export mirrors the on-screen minutes, but leaves every personal
+      detail - meeting name, date, attendees, owners - as blanks to fill in. */
+  const downloadWord = async () => {
+    if (!mom) return;
+    const { Document, HeadingLevel, Packer, Paragraph, TextRun } = await import("docx");
+    const BLANK = "______________________";
+    const ACCENT = "4046A6";
+    const head = (t: string) =>
+      new Paragraph({
+        spacing: { before: 260, after: 80 },
+        children: [new TextRun({ text: t.toUpperCase(), bold: true, color: ACCENT, size: 21 })],
+      });
+    const bullet = (t: string) =>
+      new Paragraph({ bullet: { level: 0 }, spacing: { after: 60 }, children: [new TextRun({ text: t, size: 22 })] });
+    const field = (label: string) =>
+      new Paragraph({
+        spacing: { after: 60 },
+        children: [new TextRun({ text: label + ": ", bold: true, size: 22 }), new TextRun({ text: BLANK, size: 22 })],
+      });
+    const children = [
+      new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: "Minutes of Meeting", bold: true, size: 40 })] }),
+      field("Meeting"),
+      field("Date"),
+      field("Attendees"),
+    ];
+    const section = (h: string, items: string[]) => {
+      if (!items.length) return;
+      children.push(head(h));
+      items.forEach((x) => children.push(bullet(x)));
+    };
+    section("Key discussion points", mom.keyPoints);
+    section("Decisions", mom.decisions);
+    section("Action items", mom.actions.map((a) => a.text + "  -  Owner: ____________"));
+    section("Next steps", mom.nextSteps);
+    const blob = await Packer.toBlob(new Document({ sections: [{ children }] }));
+    downloadBlob(blob, "meeting-MoM.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  };
+
   const downloadPdf = async () => {
     if (!mom) return;
     const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
@@ -355,6 +394,7 @@ export default function MeetingNotes() {
           )}
           <div className="flex flex-wrap gap-2 pt-1">
             <Button onClick={downloadPdf}>Download MoM PDF</Button>
+            <Button variant="secondary" onClick={downloadWord}>Word (.docx) — names &amp; date blank</Button>
             <Button variant="secondary" onClick={copyText}>{copied ? "✓ Copied" : "Copy as text"}</Button>
             {audio && <Button variant="secondary" onClick={downloadAudio}>Download recording</Button>}
           </div>
