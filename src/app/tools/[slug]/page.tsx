@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Motion";
 import { pairsForTool } from "@/lib/conversions";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
+import { AffiliateBox } from "@/components/AffiliateBox";
 import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -131,6 +132,8 @@ export default async function ToolPage({
       <section className="anim-fade-up rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <ToolRenderer slug={tool.slug} />
       </section>
+
+      <AffiliateBox pageKey={tool.slug} />
 
       {/* Workflow: often used next */}
       {nextTools(tool.slug).length > 0 && (

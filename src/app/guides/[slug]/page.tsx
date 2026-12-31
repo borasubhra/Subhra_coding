@@ -1,3 +1,4 @@
+import { AffiliateBox } from "@/components/AffiliateBox";
 import type { Metadata } from "next";
 import { ldJson } from "@/lib/jsonld";
 import Link from "next/link";
@@ -154,6 +155,8 @@ export default async function GuidePage({
           <ToolCtas slugs={s.tools} />
         </section>
       ))}
+
+      <AffiliateBox pageKey={g.slug} />
 
       {g.faq.length > 0 && (
         <Reveal>

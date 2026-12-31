@@ -54,6 +54,14 @@ export default function AboutPage() {
           see the document you worked on; include a description or screenshot
           of the problem instead.
         </p>
+
+        <h2 className="mt-8 text-xl font-bold text-slate-900 dark:text-white">Affiliate disclosure</h2>
+        <p className="mt-2">
+          Some pages (for example the EMI calculator and loan guides) show clearly marked partner
+          links to rate-comparison sites. If a partner link earns FatafatTools a commission, it
+          costs you nothing extra and never changes our calculators&apos; results or our advice.
+          Tools and files always run on your device regardless.
+        </p>
       </div>
     </div>
   );
