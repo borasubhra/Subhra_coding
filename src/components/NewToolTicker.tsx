@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const ITEMS: { lead?: string; text: string }[] = [
+  { lead: "NEW**", text: "Meeting Notes — record a meeting, get Minutes with action items" },
   { lead: "NEW**", text: "DPDP Compliance Checker & Data Sanitizer" },
   { text: "🛡️ Finds Aadhaar, PAN, GSTIN, phone & bank numbers in your files" },
   { text: "⚖️ Redact, mask or pseudonymize — with a DPDP Act audit report" },
@@ -31,8 +32,8 @@ export function NewToolTicker() {
   );
   return (
     <Link
-      href="/tools/dpdp-sanitizer/"
-      aria-label="Open the DPDP Compliance Checker & Data Sanitizer, our latest tool"
+      href="/tools/meeting-minutes/"
+      aria-label="Open Meeting Notes, our latest tool"
       className="ft-ticker mt-4 flex items-center overflow-hidden rounded-full border border-indigo-200 bg-indigo-50 text-sm font-medium text-indigo-800 hover:border-indigo-400 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-200"
     >
       <span className="z-10 m-1 shrink-0 rounded-full bg-red-600 px-3 py-1 text-xs font-extrabold tracking-wide text-white shadow-sm">

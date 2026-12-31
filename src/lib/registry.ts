@@ -1669,6 +1669,48 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "meeting-minutes",
+    name: "Meeting Notes - Voice to Minutes (MoM)",
+    short: "Record or paste a meeting and get structured minutes: decisions, action items, owners.",
+    description:
+      "Turn a meeting into professional Minutes of Meeting in your browser. Capture speech live in Indian English, Hindi or Bengali (or paste any transcript), and the on-device engine extracts key discussion points, decisions, action items with owners and next steps - then downloads a clean MoM PDF. Nothing is stored or sent to any server.",
+    category: "business",
+    keywords: [
+      "meeting minutes generator free",
+      "voice to minutes of meeting",
+      "mom generator online",
+      "meeting notes ai free",
+      "transcript to action items",
+    ],
+    steps: [
+      "Enter the meeting title, date and attendees, then press Start listening (or paste a transcript).",
+      "Speak naturally - sentences like \"Rahul will share the report by Friday\" become action items with owners.",
+      "Press Generate minutes, review the sections, and download the MoM PDF or copy it as text.",
+    ],
+    faq: [
+      {
+        q: "How does it find decisions and action items?",
+        a: "An on-device language engine classifies every sentence: commitments with words like will / needs to / by Friday become action items (with the owner matched from your attendee list), sentences with decided / agreed / approved become decisions, and the most information-dense remaining sentences become key points.",
+      },
+      {
+        q: "Is the meeting audio uploaded?",
+        a: "FatafatTools never receives it. Live capture uses your browser's built-in speech engine - in Chrome, Google may process audio for transcription. For a fully offline flow, paste a transcript instead; minutes generation itself is 100% on-device.",
+      },
+      {
+        q: "Which languages work for voice capture?",
+        a: "Indian English, Hindi and Bengali (plus US English) in Chrome and Edge. The minutes extraction works best on English transcripts.",
+      },
+      {
+        q: "Can I edit the result?",
+        a: "Edit the transcript freely and regenerate as often as you like - the minutes rebuild instantly. The PDF is a clean, single-column document ready to mail.",
+      },
+      {
+        q: "Does it work for online meetings?",
+        a: "Yes - keep the tab open while the meeting plays on your speakers, or paste the transcript your meeting app produced (Teams, Meet and Zoom all export one).",
+      },
+    ],
+  },
+  {
     slug: "dpdp-sanitizer",
     name: "DPDP Compliance Checker & Data Sanitizer",
     short: "Find and remove personal data from files before you share them — DPDP Act ready.",

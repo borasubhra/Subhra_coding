@@ -441,3 +441,99 @@ export function typingTips(wpm: number, accuracy: number): string[] {
     tips.push("Your accuracy is excellent — you have room to push speed without losing control.");
   return tips;
 }
+
+/* ------------------------------------------------------------------ */
+/* Meeting minutes (MoM) generation                                    */
+/* ------------------------------------------------------------------ */
+
+export interface MoM {
+  keyPoints: string[];
+  decisions: string[];
+  actions: { text: string; owner?: string }[];
+  nextSteps: string[];
+}
+
+const DECISION_RE =
+  /\b(decided|agreed|approved|finali[sz]ed|confirmed|rejected|signed off|concluded|resolved that|go ahead with)\b/i;
+const NEXT_RE = /\b(next (meeting|call|review|week'?s meeting)|follow[- ]?up meeting|reconvene|meet again)\b/i;
+const ACTION_RE =
+  /\b(will|shall|going to|needs? to|has to|have to|should|must|assigned to|to take care of|to prepare|to share|to send|to fix|to follow up|by (mon|tues|wednes|thurs|fri|satur|sun)day|by (january|february|march|april|may|june|july|august|september|october|november|december)|by tomorrow|by next week|by end of|by eod|by eow|by \d)/i;
+
+/** Extract structured Minutes of Meeting from a raw transcript — on-device. */
+export function generateMoM(transcript: string, attendees: string[]): MoM {
+  const names = attendees.map((a) => a.trim()).filter(Boolean);
+  const firstNames = names.map((n) => n.split(/\s+/)[0].toLowerCase());
+  const sentences = transcript
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map((s) => s.trim().replace(/^[-•*\d.)\s]+/, ""))
+    .filter((s) => s.split(/\s+/).length >= 4);
+
+  const decisions: string[] = [];
+  const actions: { text: string; owner?: string }[] = [];
+  const nextSteps: string[] = [];
+  const rest: string[] = [];
+
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/[.;\s]+$/, "") + ".";
+
+  for (const s of sentences) {
+    if (NEXT_RE.test(s) && nextSteps.length < 5) {
+      nextSteps.push(cap(s));
+    } else if (DECISION_RE.test(s) && decisions.length < 10) {
+      decisions.push(cap(s));
+    } else if (ACTION_RE.test(s) && s.split(/\s+/).length <= 40 && actions.length < 15) {
+      const low = s.toLowerCase();
+      const idx = firstNames.findIndex((n) => new RegExp(`\\b${n}\\b`).test(low));
+      actions.push({ text: cap(s), owner: idx >= 0 ? names[idx] : undefined });
+    } else {
+      rest.push(s);
+    }
+  }
+
+  // key points: keyword-scored remaining sentences, original order
+  const freq = new Map<string, number>();
+  for (const s of rest)
+    for (const raw of s.toLowerCase().split(/\s+/)) {
+      const w = raw.replace(/[^a-z\u0900-\u09FF]/g, "");
+      if (w.length >= 4 && !STOPWORDS.has(w)) freq.set(w, (freq.get(w) ?? 0) + 1);
+    }
+  const scored = rest.map((s, i) => {
+    let sc = 0;
+    for (const raw of s.toLowerCase().split(/\s+/)) sc += freq.get(raw.replace(/[^a-z\u0900-\u09FF]/g, "")) ?? 0;
+    return { i, s, score: sc / Math.sqrt(s.split(/\s+/).length + 1) };
+  });
+  const keyPoints = scored
+    .slice()
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .sort((a, b) => a.i - b.i)
+    .map((x) => cap(x.s));
+
+  return { keyPoints, decisions, actions, nextSteps };
+}
+
+/** MoM as shareable plain text / markdown. */
+export function momToText(
+  mom: MoM,
+  meta: { title: string; date: string; attendees: string },
+): string {
+  const L: string[] = [
+    `MINUTES OF MEETING`,
+    `Title: ${meta.title || "—"}`,
+    `Date: ${meta.date || "—"}`,
+    `Attendees: ${meta.attendees || "—"}`,
+    ``,
+  ];
+  const sec = (h: string, items: string[]) => {
+    if (!items.length) return;
+    L.push(h, ...items.map((x) => `  • ${x}`), ``);
+  };
+  sec("KEY DISCUSSION POINTS", mom.keyPoints);
+  sec("DECISIONS", mom.decisions);
+  sec(
+    "ACTION ITEMS",
+    mom.actions.map((a) => a.text + (a.owner ? `  — Owner: ${a.owner}` : "")),
+  );
+  sec("NEXT STEPS", mom.nextSteps);
+  L.push(`Generated locally with FatafatTools — no audio or text left this device.`);
+  return L.join("\n");
+}

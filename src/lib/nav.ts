@@ -236,6 +236,7 @@ export const TOOL_ICONS: Record<string, string> = {
   "invoice-generator": "🧾",
   "password-generator": "🔑",
   "dpdp-sanitizer": "🛡️",
+  "meeting-minutes": "🗣️",
 };
 
 export function toolIcon(tool: Tool, fallback: string): string {
@@ -275,7 +276,7 @@ export const WORKFLOWS: Record<string, string[]> = {
   "favicon-generator": ["resize-image", "convert-image"],
   "image-color-picker": ["color-converter"],
   "screen-recorder": ["trim-video", "compress-video", "video-to-gif"],
-  "voice-recorder": ["audio-converter", "trim-video"],
+  "voice-recorder": ["meeting-minutes", "audio-converter", "trim-video"],
   "convert-video": ["compress-video", "trim-video"],
   "compress-video": ["convert-video", "video-to-gif"],
   "trim-video": ["compress-video", "video-to-gif", "mute-video"],
@@ -301,6 +302,7 @@ export const WORKFLOWS: Record<string, string[]> = {
   "resume-builder": ["compress-pdf", "sign-pdf", "pdf-to-word"],
   "invoice-generator": ["gst-calculator", "sign-pdf", "compress-pdf"],
   "dpdp-sanitizer": ["protect-pdf", "hash-generator", "excel-to-csv"],
+  "meeting-minutes": ["voice-recorder", "word-to-pdf", "dpdp-sanitizer"],
   "password-generator": ["hash-generator", "protect-pdf"],
   "hash-generator": ["base64-encode-decode", "password-generator"],
   "base64-encode-decode": ["url-encode-decode", "hash-generator"],
