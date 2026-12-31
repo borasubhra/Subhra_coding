@@ -1,0 +1,138 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { TOOLS, getTool, relatedTools, CATEGORIES } from "@/lib/registry";
+import { ToolCard } from "@/components/ToolCard";
+import { ToolRenderer } from "@/components/tools/ToolRenderer";
+import { SITE_URL } from "@/lib/site";
+
+export function generateStaticParams() {
+  return TOOLS.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const tool = getTool(slug);
+  if (!tool) return {};
+  return {
+    title: tool.name,
+    description: tool.description,
+    keywords: tool.keywords,
+    alternates: { canonical: `${SITE_URL}/tools/${tool.slug}/` },
+  };
+}
+
+export default async function ToolPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const tool = getTool(slug);
+  if (!tool) notFound();
+  const cat = CATEGORIES.find((c) => c.id === tool.category)!;
+  const related = relatedTools(tool);
+
+  const faqJsonLd =
+    tool.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: tool.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+
+      {/* Breadcrumb */}
+      <nav className="mb-6 text-sm text-slate-500">
+        <Link href="/" className="hover:text-indigo-600">
+          Home
+        </Link>{" "}
+        /{" "}
+        <Link href="/all-tools/" className="hover:text-indigo-600">
+          {cat.name}
+        </Link>{" "}
+        / <span className="text-slate-900 dark:text-white">{tool.name}</span>
+      </nav>
+
+      {/* Hero */}
+      <header className="mb-8">
+        <h1 className="text-3xl font-bold sm:text-4xl">
+          {cat.icon} {tool.name}
+        </h1>
+        <p className="mt-2 max-w-2xl text-slate-500">{tool.description}</p>
+        <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
+          🔒 Runs locally in your browser — files are never uploaded
+        </div>
+      </header>
+
+      {/* The tool itself */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <ToolRenderer slug={tool.slug} />
+      </section>
+
+      {/* How it works */}
+      <section className="mt-12">
+        <h2 className="text-xl font-bold">How it works</h2>
+        <ol className="mt-4 space-y-3">
+          {tool.steps.map((s, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">
+                {i + 1}
+              </span>
+              <span className="text-slate-600 dark:text-slate-300">{s}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ */}
+      {tool.faq.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-bold">Frequently asked questions</h2>
+          <div className="mt-4 space-y-4">
+            {tool.faq.map((f, i) => (
+              <details
+                key={i}
+                className="rounded-xl border border-slate-200 p-4 dark:border-slate-800"
+              >
+                <summary className="cursor-pointer font-medium">{f.q}</summary>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                  {f.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Related */}
+      {related.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-bold">Related tools</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((t) => (
+              <ToolCard key={t.slug} tool={t} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,62 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+
+function loading() {
+  return <div className="py-10 text-center text-slate-400">Loading tool…</div>;
+}
+
+const REGISTRY: Record<string, ComponentType> = {
+  // PDF
+  "merge-pdf": dynamic(() => import("./pdf/MergePdf"), { loading }),
+  "split-pdf": dynamic(() => import("./pdf/SplitPdf"), { loading }),
+  "extract-pdf-pages": dynamic(() => import("./pdf/ExtractPages"), { loading }),
+  "rotate-pdf": dynamic(() => import("./pdf/RotatePdf"), { loading }),
+  "images-to-pdf": dynamic(() => import("./pdf/ImagesToPdf"), { loading }),
+  "pdf-to-images": dynamic(() => import("./pdf/PdfToImages"), { loading }),
+  "pdf-watermark": dynamic(() => import("./pdf/PdfWatermark"), { loading }),
+  "pdf-page-numbers": dynamic(() => import("./pdf/PdfPageNumbers"), { loading }),
+  // Image
+  "compress-image": dynamic(() => import("./image/CompressImage"), { loading }),
+  "resize-image": dynamic(() => import("./image/ResizeImage"), { loading }),
+  "convert-image": dynamic(() => import("./image/ConvertImage"), { loading }),
+  "flip-rotate-image": dynamic(() => import("./image/FlipRotateImage"), { loading }),
+  "image-color-picker": dynamic(() => import("./image/ImageColorPicker"), { loading }),
+  "favicon-generator": dynamic(() => import("./image/FaviconGenerator"), { loading }),
+  // Developer
+  "json-formatter": dynamic(() => import("./dev/JsonFormatter"), { loading }),
+  "base64-encode-decode": dynamic(() => import("./dev/Base64Tool"), { loading }),
+  "url-encode-decode": dynamic(() => import("./dev/UrlTool"), { loading }),
+  "uuid-generator": dynamic(() => import("./dev/UuidGenerator"), { loading }),
+  "hash-generator": dynamic(() => import("./dev/HashGenerator"), { loading }),
+  "jwt-decoder": dynamic(() => import("./dev/JwtDecoder"), { loading }),
+  "regex-tester": dynamic(() => import("./dev/RegexTester"), { loading }),
+  "qr-code-generator": dynamic(() => import("./dev/QrGenerator"), { loading }),
+  "timestamp-converter": dynamic(() => import("./dev/TimestampConverter"), { loading }),
+  "color-converter": dynamic(() => import("./dev/ColorConverter"), { loading }),
+  // Text
+  "word-counter": dynamic(() => import("./text/WordCounter"), { loading }),
+  "case-converter": dynamic(() => import("./text/CaseConverter"), { loading }),
+  "text-diff": dynamic(() => import("./text/TextDiff"), { loading }),
+  "lorem-ipsum": dynamic(() => import("./text/LoremIpsum"), { loading }),
+  "slug-generator": dynamic(() => import("./text/SlugGenerator"), { loading }),
+  "markdown-preview": dynamic(() => import("./text/MarkdownPreview"), { loading }),
+  // Data
+  "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
+  "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
+  // Security
+  "password-generator": dynamic(() => import("./security/PasswordGenerator"), { loading }),
+};
+
+export function ToolRenderer({ slug }: { slug: string }) {
+  const Tool = REGISTRY[slug];
+  if (!Tool) {
+    return (
+      <div className="py-10 text-center text-slate-500">
+        This tool is coming soon.
+      </div>
+    );
+  }
+  return <Tool />;
+}

@@ -1,69 +1,89 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CATEGORIES, TOOLS, toolsByCategory } from "@/lib/registry";
+import { ToolCard } from "@/components/ToolCard";
+import { ToolSearch } from "@/components/ToolSearch";
+import { SITE_TAGLINE } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="mx-auto max-w-6xl px-4">
+      {/* Hero */}
+      <section className="py-16 text-center">
+        <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+          {SITE_TAGLINE.split(".")[0]}.
+          <span className="block bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            Nothing ever uploaded.
+          </span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-500">
+          {TOOLS.length} free tools for PDFs, images, data and code — running{" "}
+          <strong>100% in your browser</strong>. No sign-up. No ads. No
+          tracking. Your files never leave your device.
+        </p>
+        <div className="mx-auto mt-8 max-w-2xl">
+          <ToolSearch />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Category sections */}
+      {CATEGORIES.map((c) => {
+        const tools = toolsByCategory(c.id);
+        if (tools.length === 0) return null;
+        return (
+          <section key={c.id} className="py-8">
+            <div className="mb-4 flex items-end justify-between">
+              <div>
+                <h2 className="text-2xl font-bold">
+                  {c.icon} {c.name}
+                </h2>
+                <p className="text-sm text-slate-500">{c.blurb}</p>
+              </div>
+              <Link
+                href="/all-tools/"
+                className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                View all →
+              </Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {tools.slice(0, 4).map((t) => (
+                <ToolCard key={t.slug} tool={t} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      {/* Trust section */}
+      <section className="my-12 rounded-2xl bg-slate-50 p-8 dark:bg-slate-900">
+        <h2 className="text-center text-2xl font-bold">Why local tools?</h2>
+        <div className="mt-6 grid gap-6 text-center sm:grid-cols-3">
+          <div>
+            <div className="text-3xl">🔒</div>
+            <h3 className="mt-2 font-semibold">Truly private</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Files are processed by your own browser. Open DevTools and watch:
+              zero network uploads.
+            </p>
+          </div>
+          <div>
+            <div className="text-3xl">⚡</div>
+            <h3 className="mt-2 font-semibold">Instant</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              No upload / queue / download round-trip. Processing starts the
+              moment you drop a file.
+            </p>
+          </div>
+          <div>
+            <div className="text-3xl">💸</div>
+            <h3 className="mt-2 font-semibold">Free forever</h3>
+            <p className="mt-1 text-sm text-slate-500">
+              No servers crunching your files means no costs to pass on. No
+              ads, no accounts, no limits.
+            </p>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

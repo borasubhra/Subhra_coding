@@ -1,0 +1,661 @@
+export type CategoryId =
+  | "pdf"
+  | "image"
+  | "developer"
+  | "text"
+  | "data"
+  | "security";
+
+export interface Category {
+  id: CategoryId;
+  name: string;
+  icon: string;
+  blurb: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export interface Tool {
+  slug: string;
+  name: string;
+  short: string;
+  description: string;
+  category: CategoryId;
+  keywords: string[];
+  steps: string[];
+  faq: Faq[];
+}
+
+export const CATEGORIES: Category[] = [
+  {
+    id: "pdf",
+    name: "PDF Tools",
+    icon: "📄",
+    blurb: "Merge, split, convert and edit PDFs — processed locally, never uploaded.",
+  },
+  {
+    id: "image",
+    name: "Image Tools",
+    icon: "🖼️",
+    blurb: "Compress, resize, convert and inspect images right in your browser.",
+  },
+  {
+    id: "developer",
+    name: "Developer Tools",
+    icon: "🛠️",
+    blurb: "Formatters, encoders, generators and testers for everyday dev work.",
+  },
+  {
+    id: "text",
+    name: "Text Tools",
+    icon: "✏️",
+    blurb: "Count, convert, compare and clean up text instantly.",
+  },
+  {
+    id: "data",
+    name: "Data Tools",
+    icon: "📊",
+    blurb: "Convert between CSV, JSON and other data formats locally.",
+  },
+  {
+    id: "security",
+    name: "Security Tools",
+    icon: "🔐",
+    blurb: "Passwords and hashes, generated on your device only.",
+  },
+];
+
+const PRIVACY_FAQ: Faq = {
+  q: "Are my files uploaded to a server?",
+  a: "No. This tool runs 100% in your browser using JavaScript and WebAssembly. Your files never leave your device — you can verify in your browser's DevTools Network tab that nothing is uploaded.",
+};
+
+export const TOOLS: Tool[] = [
+  // ---------------- PDF ----------------
+  {
+    slug: "merge-pdf",
+    name: "Merge PDF",
+    short: "Combine multiple PDFs into one file.",
+    description:
+      "Merge two or more PDF files into a single document, in the order you choose. Free, private and processed entirely in your browser — no uploads.",
+    category: "pdf",
+    keywords: ["combine pdf", "join pdf", "pdf merger"],
+    steps: [
+      "Drop two or more PDF files into the box (or click to browse).",
+      "Reorder the files if needed.",
+      "Click Merge and download the combined PDF.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Is there a file size or page limit?",
+        a: "No hard limit. Since everything runs on your device, the only limit is your computer's memory. Hundreds of pages are no problem.",
+      },
+    ],
+  },
+  {
+    slug: "split-pdf",
+    name: "Split PDF",
+    short: "Split a PDF into separate pages or ranges.",
+    description:
+      "Split a PDF into individual pages or extract a custom page range. Download results as separate PDFs in a ZIP. 100% local processing.",
+    category: "pdf",
+    keywords: ["pdf splitter", "separate pdf pages", "extract pages"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Choose to split every page, or enter ranges like 1-3, 5, 8-10.",
+      "Download the resulting PDFs as a ZIP file.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "How do I write page ranges?",
+        a: "Use commas and dashes: \"1-3, 5, 8-10\" produces one PDF with pages 1–3, one with page 5, and one with pages 8–10.",
+      },
+    ],
+  },
+  {
+    slug: "extract-pdf-pages",
+    name: "Extract PDF Pages",
+    short: "Pull selected pages out into a new PDF.",
+    description:
+      "Extract specific pages from a PDF into a new document. Enter page numbers or ranges and download instantly — nothing is uploaded.",
+    category: "pdf",
+    keywords: ["pdf page extractor", "select pdf pages"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Enter the pages to keep, e.g. 2, 4-6, 9.",
+      "Download the new PDF containing only those pages.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "rotate-pdf",
+    name: "Rotate PDF",
+    short: "Rotate all pages or selected pages.",
+    description:
+      "Rotate PDF pages by 90°, 180° or 270°. Fix scanned documents in seconds, privately, in your browser.",
+    category: "pdf",
+    keywords: ["rotate pdf pages", "fix pdf orientation"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Choose the rotation angle and which pages to rotate.",
+      "Download the rotated PDF.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "images-to-pdf",
+    name: "Images to PDF",
+    short: "Turn JPG, PNG or WebP images into a PDF.",
+    description:
+      "Convert one or many images (JPG, PNG, WebP) into a single PDF document. Reorder pages before export. Free and fully local.",
+    category: "pdf",
+    keywords: ["jpg to pdf", "png to pdf", "image to pdf converter"],
+    steps: [
+      "Drop images into the box in any order.",
+      "Reorder them and pick a page size.",
+      "Click Convert and download your PDF.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Which image formats are supported?",
+        a: "JPG, PNG and WebP. Each image becomes one PDF page, scaled to fit the page size you choose.",
+      },
+    ],
+  },
+  {
+    slug: "pdf-to-images",
+    name: "PDF to Images",
+    short: "Export each PDF page as a PNG or JPG.",
+    description:
+      "Convert PDF pages to high-quality PNG or JPG images. Choose the resolution and download all pages as a ZIP. Processed on your device.",
+    category: "pdf",
+    keywords: ["pdf to png", "pdf to jpg", "pdf page image"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Pick the image format and quality/scale.",
+      "Download all pages as images in a ZIP.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "pdf-watermark",
+    name: "Watermark PDF",
+    short: "Stamp text diagonally across every page.",
+    description:
+      "Add a text watermark (like CONFIDENTIAL or DRAFT) across every page of a PDF. Control size, color and opacity. No uploads, no sign-up.",
+    category: "pdf",
+    keywords: ["add watermark pdf", "stamp pdf", "confidential watermark"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Type your watermark text and adjust size and opacity.",
+      "Download the watermarked PDF.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "pdf-page-numbers",
+    name: "Add Page Numbers to PDF",
+    short: "Number every page, bottom center or corners.",
+    description:
+      "Add page numbers to a PDF in your chosen position and starting number. Everything happens locally in your browser.",
+    category: "pdf",
+    keywords: ["pdf page numbers", "number pdf pages"],
+    steps: [
+      "Drop a PDF file into the box.",
+      "Choose the position and starting number.",
+      "Download the numbered PDF.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- IMAGE ----------------
+  {
+    slug: "compress-image",
+    name: "Compress Image",
+    short: "Shrink JPG/PNG/WebP file size with a quality slider.",
+    description:
+      "Compress images to a smaller file size without visible quality loss. Live before/after size comparison. Your photos never leave your device.",
+    category: "image",
+    keywords: ["image compressor", "reduce image size", "shrink photo"],
+    steps: [
+      "Drop one or more images into the box.",
+      "Adjust the quality slider and output format.",
+      "Compare sizes and download the compressed images.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "How much smaller will my image get?",
+        a: "Typically 60–90% smaller for photos converted to WebP or JPG at quality 70–80, with little visible difference.",
+      },
+    ],
+  },
+  {
+    slug: "resize-image",
+    name: "Resize Image",
+    short: "Resize to exact pixels or a percentage.",
+    description:
+      "Resize images to exact dimensions or by percentage, with optional aspect-ratio lock. Fast, free and fully private.",
+    category: "image",
+    keywords: ["image resizer", "resize photo", "change image dimensions"],
+    steps: [
+      "Drop an image into the box.",
+      "Enter a new width/height or a percentage.",
+      "Download the resized image.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "convert-image",
+    name: "Convert Image",
+    short: "Convert between PNG, JPG and WebP.",
+    description:
+      "Convert images between PNG, JPG and WebP formats in one click. Batch-friendly and processed entirely in your browser.",
+    category: "image",
+    keywords: ["png to jpg", "jpg to webp", "webp to png", "image converter"],
+    steps: [
+      "Drop one or more images into the box.",
+      "Pick the output format (PNG, JPG or WebP).",
+      "Download the converted files.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "flip-rotate-image",
+    name: "Flip & Rotate Image",
+    short: "Rotate 90°/180° or mirror horizontally/vertically.",
+    description:
+      "Rotate images in 90° steps or flip them horizontally and vertically. Instant preview, no uploads.",
+    category: "image",
+    keywords: ["rotate image", "flip image", "mirror photo"],
+    steps: [
+      "Drop an image into the box.",
+      "Click rotate or flip buttons until it looks right.",
+      "Download the result.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "image-color-picker",
+    name: "Image Color Picker",
+    short: "Click anywhere on an image to get its color.",
+    description:
+      "Pick colors from any image: click to get HEX, RGB and HSL values with a copy button and palette history. Runs locally.",
+    category: "image",
+    keywords: ["color picker from image", "get hex from photo", "eyedropper"],
+    steps: [
+      "Drop an image into the box.",
+      "Click any pixel to sample its color.",
+      "Copy the HEX/RGB/HSL value.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "favicon-generator",
+    name: "Favicon Generator",
+    short: "Make favicons in all sizes from one image.",
+    description:
+      "Generate a complete favicon set (16–512px PNGs plus favicon.ico and HTML snippet) from a single square image. Fully local.",
+    category: "image",
+    keywords: ["favicon maker", "ico generator", "site icon"],
+    steps: [
+      "Drop a square-ish image (ideally 512×512 or larger).",
+      "Preview the generated sizes.",
+      "Download the full set as a ZIP with an HTML snippet.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Which sizes are included?",
+        a: "favicon.ico (16/32/48), plus PNGs at 16, 32, 48, 180 (Apple touch), 192 and 512 pixels — everything a modern site needs.",
+      },
+    ],
+  },
+
+  // ---------------- DEVELOPER ----------------
+  {
+    slug: "json-formatter",
+    name: "JSON Formatter & Validator",
+    short: "Pretty-print, minify and validate JSON.",
+    description:
+      "Format, validate and minify JSON with clear error messages showing exactly where parsing failed. Your data stays in your browser.",
+    category: "developer",
+    keywords: ["json beautifier", "json validator", "json minify", "pretty print json"],
+    steps: [
+      "Paste JSON into the input panel.",
+      "Click Format or Minify — errors are pinpointed instantly.",
+      "Copy or download the result.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Can it handle large JSON files?",
+        a: "Yes — multi-megabyte JSON formats in well under a second since there's no network round-trip.",
+      },
+    ],
+  },
+  {
+    slug: "base64-encode-decode",
+    name: "Base64 Encode / Decode",
+    short: "Convert text and files to/from Base64.",
+    description:
+      "Encode text or files to Base64 and decode Base64 back to text, with full Unicode support and data-URI output for files.",
+    category: "developer",
+    keywords: ["base64 encoder", "base64 decoder", "file to base64", "data uri"],
+    steps: [
+      "Paste text (or drop a file) into the input.",
+      "Choose Encode or Decode.",
+      "Copy the result or data URI.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "url-encode-decode",
+    name: "URL Encode / Decode",
+    short: "Percent-encode or decode URLs and query strings.",
+    description:
+      "Encode text for safe use in URLs or decode percent-encoded strings, with component and full-URL modes.",
+    category: "developer",
+    keywords: ["url encoder", "percent encoding", "uri decode"],
+    steps: [
+      "Paste your text or URL.",
+      "Choose Encode or Decode (component or full URL).",
+      "Copy the result.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "uuid-generator",
+    name: "UUID Generator",
+    short: "Generate v4 UUIDs, one or in bulk.",
+    description:
+      "Generate cryptographically random UUID v4 identifiers — single or in bulk, with uppercase and no-dash options.",
+    category: "developer",
+    keywords: ["uuid v4", "guid generator", "random id"],
+    steps: [
+      "Choose how many UUIDs you need.",
+      "Click Generate.",
+      "Copy one or all.",
+    ],
+    faq: [
+      {
+        q: "Are these UUIDs secure and unique?",
+        a: "They're generated with your browser's crypto.randomUUID / getRandomValues — cryptographically strong randomness with a collision chance that is negligible in practice.",
+      },
+    ],
+  },
+  {
+    slug: "hash-generator",
+    name: "Hash Generator",
+    short: "MD5, SHA-1, SHA-256, SHA-512 for text and files.",
+    description:
+      "Compute MD5, SHA-1, SHA-256 and SHA-512 hashes of text or files — useful for checksums and integrity verification. Files are hashed locally.",
+    category: "developer",
+    keywords: ["sha256 generator", "md5 hash", "checksum calculator"],
+    steps: [
+      "Paste text or drop a file.",
+      "All hashes are computed instantly.",
+      "Copy the one you need.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Should I still use MD5?",
+        a: "MD5 and SHA-1 are fine for non-security checksums (like verifying a download) but broken for security purposes — use SHA-256 or stronger for anything security-sensitive.",
+      },
+    ],
+  },
+  {
+    slug: "jwt-decoder",
+    name: "JWT Decoder",
+    short: "Decode JWT header & payload, check expiry.",
+    description:
+      "Decode JSON Web Tokens to inspect the header and payload, with human-readable timestamps and expiry status. The token never leaves your browser.",
+    category: "developer",
+    keywords: ["jwt debugger", "decode json web token", "jwt viewer"],
+    steps: [
+      "Paste a JWT.",
+      "Header and payload are decoded instantly; exp/iat shown as dates.",
+      "Copy any decoded part.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Does this verify the signature?",
+        a: "No — it decodes the token for inspection. Signature verification requires the signing key and should be done server-side.",
+      },
+    ],
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    short: "Test regular expressions with live highlighting.",
+    description:
+      "Test JavaScript regular expressions against sample text with live match highlighting, flags, and capture-group output.",
+    category: "developer",
+    keywords: ["regex101 alternative", "regular expression tester", "regex match"],
+    steps: [
+      "Enter a pattern and flags.",
+      "Paste test text — matches highlight live.",
+      "Inspect capture groups in the match list.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "qr-code-generator",
+    name: "QR Code Generator",
+    short: "Create QR codes for URLs, text or Wi-Fi.",
+    description:
+      "Generate QR codes for links, text, or Wi-Fi credentials with adjustable size and error correction. Download as PNG or SVG — created locally.",
+    category: "developer",
+    keywords: ["qr maker", "wifi qr code", "url to qr"],
+    steps: [
+      "Enter a URL, text or Wi-Fi details.",
+      "Adjust size and error-correction level.",
+      "Download the QR as PNG or SVG.",
+    ],
+    faq: [
+      PRIVACY_FAQ,
+      {
+        q: "Do these QR codes expire?",
+        a: "Never. The data is encoded directly in the image (no redirect service), so the code works forever and nobody can track scans.",
+      },
+    ],
+  },
+  {
+    slug: "timestamp-converter",
+    name: "Unix Timestamp Converter",
+    short: "Convert between Unix time and human dates.",
+    description:
+      "Convert Unix timestamps (seconds or milliseconds) to human-readable dates and back, in local time and UTC, with a live current-timestamp display.",
+    category: "developer",
+    keywords: ["epoch converter", "unix time", "timestamp to date"],
+    steps: [
+      "Paste a timestamp or pick a date.",
+      "See the conversion in local time and UTC.",
+      "Copy the value you need.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "color-converter",
+    name: "Color Converter",
+    short: "HEX ↔ RGB ↔ HSL with live preview.",
+    description:
+      "Convert colors between HEX, RGB and HSL with a live swatch preview and one-click copy for each format.",
+    category: "developer",
+    keywords: ["hex to rgb", "rgb to hsl", "color code converter"],
+    steps: [
+      "Enter a color in any format (or use the picker).",
+      "All formats update live with a preview swatch.",
+      "Copy the format you need.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- TEXT ----------------
+  {
+    slug: "word-counter",
+    name: "Word Counter",
+    short: "Words, characters, sentences & reading time.",
+    description:
+      "Count words, characters (with and without spaces), sentences, paragraphs and estimated reading time as you type. Nothing is sent anywhere.",
+    category: "text",
+    keywords: ["character count", "word count tool", "reading time"],
+    steps: [
+      "Paste or type your text.",
+      "Counts update live as you type.",
+      "Check reading time and keyword density.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "case-converter",
+    name: "Case Converter",
+    short: "UPPER, lower, Title, camelCase, snake_case…",
+    description:
+      "Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case and kebab-case.",
+    category: "text",
+    keywords: ["uppercase converter", "title case", "camelcase converter"],
+    steps: [
+      "Paste your text.",
+      "Click the case style you want.",
+      "Copy the converted text.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "text-diff",
+    name: "Text Diff Checker",
+    short: "Compare two texts, see changes highlighted.",
+    description:
+      "Compare two blocks of text line by line with added and removed lines highlighted — like a git diff, right in your browser.",
+    category: "text",
+    keywords: ["compare text", "diff tool online", "text comparison"],
+    steps: [
+      "Paste the original text on the left.",
+      "Paste the changed text on the right.",
+      "Review highlighted additions and deletions.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "lorem-ipsum",
+    name: "Lorem Ipsum Generator",
+    short: "Placeholder paragraphs, sentences or words.",
+    description:
+      "Generate Lorem Ipsum placeholder text by paragraphs, sentences or words, with an option to start with the classic opening.",
+    category: "text",
+    keywords: ["placeholder text", "dummy text generator"],
+    steps: [
+      "Choose paragraphs, sentences or words and the amount.",
+      "Click Generate.",
+      "Copy the placeholder text.",
+    ],
+    faq: [],
+  },
+  {
+    slug: "slug-generator",
+    name: "Slug Generator",
+    short: "Turn any title into a clean URL slug.",
+    description:
+      "Convert titles into clean, SEO-friendly URL slugs: lowercase, hyphenated, accents removed, special characters stripped.",
+    category: "text",
+    keywords: ["url slug", "slugify", "seo url generator"],
+    steps: [
+      "Paste a title or sentence.",
+      "The slug appears instantly.",
+      "Copy it for your URL.",
+    ],
+    faq: [],
+  },
+  {
+    slug: "markdown-preview",
+    name: "Markdown Preview",
+    short: "Live side-by-side Markdown editor & preview.",
+    description:
+      "Write Markdown and see rendered HTML side by side in real time, with copy-as-HTML export. Everything stays on your device.",
+    category: "text",
+    keywords: ["markdown editor online", "md preview", "markdown to html"],
+    steps: [
+      "Type or paste Markdown on the left.",
+      "The rendered preview updates live on the right.",
+      "Copy the generated HTML if needed.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- DATA ----------------
+  {
+    slug: "csv-to-json",
+    name: "CSV to JSON",
+    short: "Convert CSV (paste or file) into JSON.",
+    description:
+      "Convert CSV data to JSON arrays of objects, with delimiter detection, header handling and quoted-field support. Local and instant.",
+    category: "data",
+    keywords: ["csv converter", "csv to json online", "parse csv"],
+    steps: [
+      "Paste CSV or drop a .csv file.",
+      "Check the delimiter and header options.",
+      "Copy or download the JSON.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+  {
+    slug: "json-to-csv",
+    name: "JSON to CSV",
+    short: "Flatten a JSON array into CSV.",
+    description:
+      "Convert a JSON array of objects to CSV with automatic column detection and proper quoting. Download as a .csv file.",
+    category: "data",
+    keywords: ["json converter", "json to csv online", "export csv"],
+    steps: [
+      "Paste a JSON array of objects.",
+      "Columns are detected automatically.",
+      "Copy or download the CSV.",
+    ],
+    faq: [PRIVACY_FAQ],
+  },
+
+  // ---------------- SECURITY ----------------
+  {
+    slug: "password-generator",
+    name: "Password Generator",
+    short: "Strong random passwords with your rules.",
+    description:
+      "Generate strong random passwords with control over length, symbols, numbers and ambiguous characters — created with your browser's secure randomness, never transmitted.",
+    category: "security",
+    keywords: ["strong password", "random password maker", "secure password"],
+    steps: [
+      "Set the length and character options.",
+      "Click Generate (as many times as you like).",
+      "Copy your password.",
+    ],
+    faq: [
+      {
+        q: "Is it safe to generate passwords in a browser?",
+        a: "Yes — this tool uses crypto.getRandomValues (cryptographic randomness) and runs entirely on your device. The password is never sent anywhere; you can verify in DevTools.",
+      },
+    ],
+  },
+];
+
+export function getTool(slug: string): Tool | undefined {
+  return TOOLS.find((t) => t.slug === slug);
+}
+
+export function toolsByCategory(id: CategoryId): Tool[] {
+  return TOOLS.filter((t) => t.category === id);
+}
+
+export function relatedTools(tool: Tool, n = 4): Tool[] {
+  return TOOLS.filter(
+    (t) => t.category === tool.category && t.slug !== tool.slug
+  ).slice(0, n);
+}

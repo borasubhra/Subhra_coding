@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocalToolbox
 
-## Getting Started
+**Every file tool you need. Nothing ever uploaded.**
 
-First, run the development server:
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 33 utilities for PDFs, images, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+
+## Features
+
+- **PDF (8):** Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
+- **Image (6):** Compress, Resize, Convert (PNG/JPG/WebP), Flip & rotate, Color picker, Favicon generator
+- **Developer (10):** JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter
+- **Text (6):** Word counter, Case converter, Diff checker, Lorem ipsum, Slug generator, Markdown preview
+- **Data (2):** CSV→JSON, JSON→CSV
+- **Security (1):** Password generator
+
+Every tool has its own SEO-optimized landing page (meta description, how-it-works steps, FAQ with schema.org JSON-LD, related tools), generated from a single registry at `src/lib/registry.ts`.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) (App Router, **static export** — no server needed)
+- Tailwind CSS v4
+- Client-side processing: [pdf-lib](https://pdf-lib.js.org), [pdf.js](https://mozilla.github.io/pdf.js/), JSZip, qrcode, marked, Canvas API, Web Crypto
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # dev server at http://localhost:3000
+npm run build   # static export to ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deploy the `out/` directory to any static host (Cloudflare Pages, Vercel, Netlify, GitHub Pages).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before going live, set the final domain in `src/lib/site.ts` (`SITE_URL`) so the sitemap, robots.txt and canonical URLs are correct.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a new tool
 
-## Learn More
+1. Add its metadata (slug, name, description, steps, FAQ) to `src/lib/registry.ts`.
+2. Create the component under `src/components/tools/<category>/`.
+3. Register the dynamic import in `src/components/tools/ToolRenderer.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
+The directory, search, sitemap, footer and SEO page are generated automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roadmap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Phase 2: visual PDF editor, ffmpeg.wasm media tools, batch processing everywhere, 150+ tools, PWA/offline
+- Phase 3: drag-and-drop pipeline builder, local AI tools (WebGPU: background removal, OCR, speech-to-text), command palette, i18n

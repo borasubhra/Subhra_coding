@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: `What ${SITE_NAME} is, how local browser processing works, and why your files are never uploaded.`,
+};
+
+export default function AboutPage() {
+  return (
+    <div className="prose prose-slate mx-auto max-w-3xl px-4 py-12 dark:prose-invert">
+      <h1 className="text-3xl font-bold">About {SITE_NAME}</h1>
+      <div className="mt-6 space-y-4 text-slate-600 dark:text-slate-300">
+        <p>
+          {SITE_NAME} is a collection of free utilities — PDF, image, developer,
+          text and data tools — that run <strong>entirely in your web browser</strong>.
+        </p>
+        <h2 className="pt-4 text-xl font-semibold text-slate-900 dark:text-white">
+          How can it work without uploads?
+        </h2>
+        <p>
+          Modern browsers are powerful: with JavaScript and WebAssembly they can
+          merge PDFs, compress images and parse data at native-like speed. When
+          you drop a file onto one of our tools, it is read into your
+          browser&apos;s memory, processed on your own CPU, and handed back to
+          you as a download. There is no server in the loop.
+        </p>
+        <h2 className="pt-4 text-xl font-semibold text-slate-900 dark:text-white">
+          How do I verify that?
+        </h2>
+        <p>
+          Open your browser&apos;s DevTools (F12) → Network tab, then use any
+          tool. You&apos;ll see no file upload requests. You can even disconnect
+          from the internet after the page loads — the tools keep working.
+        </p>
+        <h2 className="pt-4 text-xl font-semibold text-slate-900 dark:text-white">
+          Is it really free?
+        </h2>
+        <p>
+          Yes. Because processing happens on your device, running this site
+          costs almost nothing — so there is no need for ads, accounts or
+          premium tiers on core tools.
+        </p>
+      </div>
+    </div>
+  );
+}
