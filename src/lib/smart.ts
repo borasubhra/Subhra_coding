@@ -460,6 +460,13 @@ const ACTION_RE =
   /\b(will|shall|going to|needs? to|has to|have to|should|must|assigned to|to take care of|to prepare|to share|to send|to fix|to follow up|by (mon|tues|wednes|thurs|fri|satur|sun)day|by (january|february|march|april|may|june|july|august|september|october|november|december)|by tomorrow|by next week|by end of|by eod|by eow|by \d)/i;
 
 /** Extract structured Minutes of Meeting from a raw transcript — on-device. */
+const NOT_NAMES = new Set([
+  "The", "This", "That", "These", "Those", "They", "She", "Her", "His", "You", "Everyone", "Everybody",
+  "Someone", "Somebody", "Nobody", "Anyone", "Team", "Our", "All", "Next", "There", "Then", "Management",
+  "Marketing", "Finance", "Sales", "Support", "Design", "Product", "Engineering", "Legal", "Admin",
+  "Vendor", "Client", "Customer", "Company", "Office", "Board", "Staff", "People", "Please", "Also",
+]);
+
 export function generateMoM(transcript: string, attendees: string[]): MoM {
   const names = attendees.map((a) => a.trim()).filter(Boolean);
   const firstNames = names.map((n) => n.split(/\s+/)[0].toLowerCase());
@@ -483,7 +490,12 @@ export function generateMoM(transcript: string, attendees: string[]): MoM {
     } else if (ACTION_RE.test(s) && s.split(/\s+/).length <= 40 && actions.length < 15) {
       const low = s.toLowerCase();
       const idx = firstNames.findIndex((n) => new RegExp(`\\b${n}\\b`).test(low));
-      actions.push({ text: cap(s), owner: idx >= 0 ? names[idx] : undefined });
+      let owner = idx >= 0 ? names[idx] : undefined;
+      if (!owner) {
+        const m = s.match(/^([A-Z][a-z]{2,})\s+(?:will|shall|must|needs?\s+to|has\s+to|is\s+going\s+to)\b/);
+        if (m && !NOT_NAMES.has(m[1])) owner = m[1];
+      }
+      actions.push({ text: cap(s), owner });
     } else {
       rest.push(s);
     }

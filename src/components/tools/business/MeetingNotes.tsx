@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button, ErrorBox, Label, Textarea, TextInput } from "@/components/ui";
+import { Button, ErrorBox, Textarea } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
 import { MoM, generateMoM, momToText } from "@/lib/smart";
 
@@ -27,9 +27,8 @@ const fmt = (s: number) =>
   `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function MeetingNotes() {
-  const [title, setTitle] = useState("");
+  const [tab, setTab] = useState<"record" | "word">("record");
   const [date, setDate] = useState("");
-  const [attendees, setAttendees] = useState("");
   const [lang, setLang] = useState("en-IN");
   const [transcript, setTranscript] = useState("");
   const [recording, setRecording] = useState(false);
@@ -144,7 +143,7 @@ export default function MeetingNotes() {
     setTimeout(() => {
       const words = transcriptRef.current.trim().split(/\s+/).filter(Boolean).length;
       if (words >= 15) {
-        setMom(generateMoM(transcriptRef.current, attendees.split(",")));
+        setMom(generateMoM(transcriptRef.current, []));
         setInfo("Minutes generated from the meeting. Review below — you can edit the transcript and regenerate.");
       } else if (hasSpeech) {
         setInfo("The recording is saved, but too little speech was captured for minutes. Speak closer to the mic, or paste a transcript below and press Generate.");
@@ -161,12 +160,12 @@ export default function MeetingNotes() {
       setError("The transcript is very short — record the meeting or paste a few sentences first.");
       return;
     }
-    setMom(generateMoM(transcript, attendees.split(",")));
+    setMom(generateMoM(transcript, []));
   };
 
   const copyText = async () => {
     if (!mom) return;
-    await navigator.clipboard.writeText(momToText(mom, { title, date, attendees }));
+    await navigator.clipboard.writeText(momToText(mom, { title: "", date, attendees: "" }));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -174,7 +173,7 @@ export default function MeetingNotes() {
   const downloadAudio = () => {
     if (!audio) return;
     const ext = audio.type.includes("ogg") ? "ogg" : "webm";
-    downloadBlob(audio, `${(title.trim() || "meeting").replace(/\s+/g, "-")}-recording.${ext}`, audio.type);
+    downloadBlob(audio, `meeting-recording.${ext}`, audio.type);
   };
 
 
@@ -270,9 +269,7 @@ export default function MeetingNotes() {
     page.drawText("Minutes of Meeting", { x: M, y: y - 20, size: 20, font: bold, color: dark });
     y -= 28;
     for (const line of [
-      `Meeting: ${clean(title) || "-"}`,
       `Date: ${clean(date) || "-"}`,
-      `Attendees: ${clean(attendees) || "-"}`,
       `Duration: ${seconds ? fmt(seconds) : "-"}`,
     ]) {
       page.drawText(line, { x: M, y: y - 10, size: 9.5, font: reg, color: gray });
@@ -297,7 +294,7 @@ export default function MeetingNotes() {
       section("Next steps");
       mom.nextSteps.forEach(bullet);
     }
-    downloadBlob(await pdf.save(), `${(title.trim() || "meeting").replace(/\s+/g, "-")}-MoM.pdf`, "application/pdf");
+    downloadBlob(await pdf.save(), "meeting-MoM.pdf", "application/pdf");
   };
 
   const Section = ({ h, items }: { h: string; items: string[] }) =>
@@ -316,21 +313,20 @@ export default function MeetingNotes() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="space-y-1">
-          <Label>Meeting title</Label>
-          <TextInput value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Weekly project review" className="w-full" />
-        </div>
-        <div className="space-y-1">
-          <Label>Date</Label>
-          <TextInput value={date} onChange={(e) => setDate(e.target.value)} className="w-full" />
-        </div>
-        <div className="space-y-1">
-          <Label>Attendees (comma separated)</Label>
-          <TextInput value={attendees} onChange={(e) => setAttendees(e.target.value)} placeholder="Priya, Rahul, Amit" className="w-full" />
-        </div>
+      <div className="flex flex-wrap gap-2">
+        {(["record", "word"] as const).map((m) => (
+          <button
+            key={m}
+            onClick={() => setTab(m)}
+            className={`rounded-full px-4 py-1.5 text-sm font-medium ${tab === m ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}
+          >
+            {m === "record" ? "🎙️ Record & minutes generator" : "📄 Word document (details blank)"}
+          </button>
+        ))}
       </div>
 
+      {tab === "record" && (
+        <>
       {/* One-button meeting flow */}
       {canRecord && !recording && (
         <div className="flex flex-wrap items-center gap-2">
@@ -394,7 +390,6 @@ export default function MeetingNotes() {
           )}
           <div className="flex flex-wrap gap-2 pt-1">
             <Button onClick={downloadPdf}>Download MoM PDF</Button>
-            <Button variant="secondary" onClick={downloadWord}>Word (.docx) — names &amp; date blank</Button>
             <Button variant="secondary" onClick={copyText}>{copied ? "✓ Copied" : "Copy as text"}</Button>
             {audio && <Button variant="secondary" onClick={downloadAudio}>Download recording</Button>}
           </div>
@@ -413,6 +408,32 @@ export default function MeetingNotes() {
           </Button>
         </div>
       </details>
+        </>
+      )}
+
+      {tab === "word" && (
+        <div className="space-y-4">
+          {mom ? (
+            <div className="space-y-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/40">
+              <div className="font-semibold">📄 Word document — personal details left blank</div>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                The .docx mirrors these minutes, but Meeting, Date, Attendees and every action owner are
+                blank lines to fill in by hand — no names or dates are written into the file.
+              </p>
+              <Section h="Key discussion points" items={mom.keyPoints} />
+              <Section h="Decisions" items={mom.decisions} />
+              <Section h="Action items" items={mom.actions.map((a) => a.text + " — Owner: ________")} />
+              <Section h="Next steps" items={mom.nextSteps} />
+              <Button onClick={downloadWord}>⬇ Download Word (.docx)</Button>
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">
+              Generate minutes in the &ldquo;Record &amp; minutes generator&rdquo; tab first — then download the
+              blank-details Word file here.
+            </p>
+          )}
+        </div>
+      )}
 
       <p className="text-xs text-slate-400">
         Minutes are generated 100% on your device, and the audio recording stays on it too. During

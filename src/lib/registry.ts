@@ -1683,14 +1683,14 @@ export const TOOLS: Tool[] = [
       "transcript to action items",
     ],
     steps: [
-      "Enter the title and attendees, press Start meeting recording, and just run your meeting.",
+      "Open the Record & minutes generator tab, choose your language and press Start meeting recording - no names or details to type.",
       "Press Stop when it ends - the minutes are generated automatically, and the audio recording is yours to download.",
       "Review decisions, action items and owners, then download the MoM PDF or copy it as text.",
     ],
     faq: [
       {
         q: "How does it find decisions and action items?",
-        a: "An on-device language engine classifies every sentence: commitments with words like will / needs to / by Friday become action items (with the owner matched from your attendee list), sentences with decided / agreed / approved become decisions, and the most information-dense remaining sentences become key points.",
+        a: "An on-device language engine classifies every sentence: commitments with words like will / needs to / by Friday become action items (with the owner detected from the sentence itself, like \"Priya will...\"), sentences with decided / agreed / approved become decisions, and the most information-dense remaining sentences become key points.",
       },
       {
         q: "Is the meeting audio uploaded?",
