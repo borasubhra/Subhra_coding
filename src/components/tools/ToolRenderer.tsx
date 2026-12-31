@@ -58,6 +58,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "slug-generator": dynamic(() => import("./text/SlugGenerator"), { loading }),
   "markdown-preview": dynamic(() => import("./text/MarkdownPreview"), { loading }),
   "typing-test": dynamic(() => import("./text/TypingTest"), { loading }),
+  "text-to-speech": dynamic(() => import("./text/TextToSpeech"), { loading }),
   // Data
   "csv-to-json": dynamic(() => import("./data/CsvToJson"), { loading }),
   "json-to-csv": dynamic(() => import("./data/JsonToCsv"), { loading }),
@@ -81,6 +82,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "bmi-calculator": dynamic(() => import("./calc/BmiCalculator"), { loading }),
   // Business
   "invoice-generator": dynamic(() => import("./business/InvoiceGenerator"), { loading }),
+  "resume-builder": dynamic(() => import("./business/ResumeBuilder"), { loading }),
   // Security
   "password-generator": dynamic(() => import("./security/PasswordGenerator"), { loading }),
 };
