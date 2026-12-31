@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button, ErrorBox, Label, Textarea, TextInput } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
+import { aiRefine, generateSummary, improveBullet } from "@/lib/smart";
 
 interface Exp {
   role: string;
@@ -48,6 +49,57 @@ export default function ResumeBuilder() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [smartBusy, setSmartBusy] = useState(false);
+  const [smartNote, setSmartNote] = useState("");
+  const [bulletTips, setBulletTips] = useState<Record<number, string[]>>({});
+
+  const writeSummary = async () => {
+    setSmartNote("");
+    const res = generateSummary({
+      title: r.title,
+      skills: r.skills,
+      periods: r.experience.map((e) => e.period),
+      bullets: r.experience.flatMap((e) => e.bullets.split("\n")),
+    });
+    if (res.error) {
+      setSmartNote(res.error);
+      return;
+    }
+    set({ summary: res.text! });
+    setSmartBusy(true);
+    try {
+      const refined = await aiRefine(
+        res.text!,
+        "Polish this professional resume summary. Keep it to 2-3 sentences, first person implied, confident but factual.",
+      );
+      if (refined) set({ summary: refined });
+      setSmartNote(
+        refined
+          ? "Drafted and refined by your browser's on-device AI — edit to taste."
+          : "Drafted on your device from your title, skills and experience — edit to taste.",
+      );
+    } finally {
+      setSmartBusy(false);
+    }
+  };
+
+  const polishBullets = async (i: number) => {
+    const exp = r.experience[i];
+    if (!exp?.bullets.trim()) return;
+    const results = exp.bullets
+      .split("\n")
+      .map((line) => (line.trim() ? improveBullet(line) : null));
+    const texts = results.map((x, j) => (x ? x.text : exp.bullets.split("\n")[j] ?? ""));
+    setExp(i, { bullets: texts.join("\n") });
+    setBulletTips((p) => ({ ...p, [i]: [...new Set(results.flatMap((x) => x?.tips ?? []))] }));
+    const refined = await aiRefine(
+      texts.filter(Boolean).join("\n"),
+      "Rewrite these resume bullet points to be concise and achievement-focused. Start each with a strong past-tense verb. Keep one bullet per line, same number of lines, no bullet characters.",
+    );
+    if (refined && refined.split("\n").filter((x) => x.trim()).length === texts.filter(Boolean).length) {
+      setExp(i, { bullets: refined });
+    }
+  };
 
   // restore + persist locally (device-only)
   useEffect(() => {
@@ -250,6 +302,12 @@ export default function ResumeBuilder() {
       <div className="space-y-1">
         <Label>Professional summary</Label>
         <Textarea rows={3} value={r.summary} onChange={(e) => set({ summary: e.target.value })} className="!font-sans" placeholder="Two or three sentences on who you are and what you deliver." />
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Button variant="secondary" onClick={writeSummary} disabled={smartBusy}>
+            {smartBusy ? "Thinking…" : "✨ Write it for me"}
+          </Button>
+          {smartNote && <span className="text-xs text-slate-500">{smartNote}</span>}
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -262,6 +320,16 @@ export default function ResumeBuilder() {
               <TextInput value={e.period} onChange={(ev) => setExp(i, { period: ev.target.value })} placeholder="2021 – present" />
             </div>
             <Textarea rows={3} value={e.bullets} onChange={(ev) => setExp(i, { bullets: ev.target.value })} className="!font-sans" placeholder={"One achievement per line\nLed a team of 4 engineers…\nCut load time by 40%…"} />
+            {(bulletTips[i] ?? []).length > 0 && (
+              <ul className="space-y-1 rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200">
+                {(bulletTips[i] ?? []).map((t, k) => (
+                  <li key={k}>💡 {t}</li>
+                ))}
+              </ul>
+            )}
+            <Button variant="secondary" onClick={() => polishBullets(i)} disabled={!e.bullets.trim()}>
+              ✨ Polish bullets
+            </Button>
             <Button variant="ghost" onClick={() => setR((p) => ({ ...p, experience: p.experience.filter((_, j) => j !== i) }))} disabled={r.experience.length === 1}>
               Remove
             </Button>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button, ErrorBox, Label, Textarea, TextInput } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
+import { generateInvoiceNotes, polishDescription } from "@/lib/smart";
 
 interface Item {
   description: string;
@@ -259,6 +260,23 @@ export default function InvoiceGenerator() {
       <div className="space-y-1">
         <Label>Notes / payment details (optional)</Label>
         <Textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className="!font-sans" placeholder="Bank details, payment terms, thank-you note…" />
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Button
+            variant="secondary"
+            onClick={() => {
+              const days = dueDate && date ? Math.max(1, Math.round((new Date(dueDate).getTime() - new Date(date).getTime()) / 86400000)) : 15;
+              setNotes(generateInvoiceNotes({ dueDays: days, upi: currency === "₹", businessName: seller.split("\n")[0] }));
+            }}
+          >
+            ✨ Write notes &amp; terms
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => setItems((p) => p.map((it) => ({ ...it, description: polishDescription(it.description) })))}
+          >
+            ✨ Tidy item descriptions
+          </Button>
+        </div>
       </div>
 
       <ErrorBox>{error}</ErrorBox>
