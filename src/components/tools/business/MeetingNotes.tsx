@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { Button, ErrorBox, Label, Textarea, TextInput } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
 import { MoM, generateMoM, momToText } from "@/lib/smart";
-import { decodeTo16kMono, transcribeAudio } from "@/lib/whisper";
 
 const LANGS = [
   { code: "en-IN", name: "English (India)" },
@@ -42,8 +41,6 @@ export default function MeetingNotes() {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [copied, setCopied] = useState(false);
-  const [whisperStatus, setWhisperStatus] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const recRef = useRef<SR | null>(null);
   const keepGoing = useRef(false);
@@ -148,61 +145,6 @@ export default function MeetingNotes() {
         setInfo("Recording saved. This browser has no built-in speech engine — paste the transcript from your meeting app below, or use Chrome/Edge for automatic transcription.");
       }
     }, 900);
-  };
-
-  const WHISPER_LANG: Record<string, string> = {
-    "en-IN": "english",
-    "en-US": "english",
-    "hi-IN": "hindi",
-    "bn-IN": "bengali",
-  };
-
-  const onAudioFile = async (file: File) => {
-    setError("");
-    setInfo("");
-    setMom(null);
-    if (file.size > 200 * 1024 * 1024) {
-      setError("That file is over 200MB — trim it first (the Trim Video tool works on audio too).");
-      return;
-    }
-    try {
-      setWhisperStatus("Reading the audio file…");
-      const audio = await decodeTo16kMono(file);
-      const mins = audio.length / 16000 / 60;
-      if (mins > 90) {
-        setWhisperStatus("");
-        setError("Recordings over 90 minutes are too heavy for in-browser transcription — split the file first.");
-        return;
-      }
-      setWhisperStatus("Preparing the transcription engine…");
-      const text = await transcribeAudio(audio, WHISPER_LANG[lang] ?? "auto", (p) => {
-        if (p.type === "download")
-          setWhisperStatus(`Downloading the speech model — ${p.pct}% (≈45MB, only the first time; it is cached after that)…`);
-        else if (p.type === "loading") setWhisperStatus("Starting the engine…");
-        else if (p.type === "transcribing")
-          setWhisperStatus(`Transcribing ${Math.max(1, Math.round(mins))} min of audio on your device — this can take a few minutes, keep the tab open…`);
-      });
-      setWhisperStatus("");
-      if (!text || text.split(/\s+/).length < 5) {
-        setError("The engine couldn't hear usable speech in that file — check it plays correctly and the language setting matches.");
-        return;
-      }
-      setTranscript(text);
-      if (text.split(/\s+/).length >= 15) {
-        setMom(generateMoM(text, attendees.split(",")));
-        setInfo("Transcribed on your device and minutes generated. Review below — edit the transcript and regenerate any time.");
-      }
-    } catch (err) {
-      setWhisperStatus("");
-      const m = err instanceof Error ? err.message : String(err);
-      setError(
-        /fetch|network|import|Failed to/i.test(m)
-          ? "Couldn't load the transcription engine — it downloads once from the internet (≈45MB). Check your connection and try again."
-          : "Couldn't transcribe this file: " + m,
-      );
-    } finally {
-      if (fileRef.current) fileRef.current.value = "";
-    }
   };
 
   const generate = () => {
@@ -378,30 +320,6 @@ export default function MeetingNotes() {
         <p className="text-sm text-slate-500">
           This browser can&apos;t record audio — paste the meeting transcript below instead.
         </p>
-      )}
-
-      {!recording && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-slate-300 p-3 text-sm dark:border-slate-700">
-          <span className="text-slate-500">Already have a recording?</span>
-          <Button variant="secondary" onClick={() => fileRef.current?.click()} disabled={!!whisperStatus}>
-            📁 Transcribe an audio file
-          </Button>
-          <span className="text-xs text-slate-400">.mp3, .wav, .m4a, .webm — transcribed on your device with Whisper AI</span>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.opus,.aac,.flac"
-            className="hidden"
-            onChange={(e) => e.target.files?.[0] && onAudioFile(e.target.files[0])}
-          />
-        </div>
-      )}
-
-      {whisperStatus && (
-        <div className="flex items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-900 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-100">
-          <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
-          {whisperStatus}
-        </div>
       )}
 
       {info && (
