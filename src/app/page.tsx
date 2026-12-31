@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TOOLS, getTool, toolsByCategory } from "@/lib/registry";
 import { NAV_GROUPS, POPULAR, toolsForGroup } from "@/lib/nav";
+import { RecentTools } from "@/components/RecentTools";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
 
@@ -38,6 +39,8 @@ export default function Home() {
           </span>
         </div>
       </section>
+
+      <RecentTools />
 
       {/* Popular tools */}
       <section className="py-6">

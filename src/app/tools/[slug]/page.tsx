@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOOLS, getTool, relatedTools, CATEGORIES } from "@/lib/registry";
-import { groupForTool, toolIcon } from "@/lib/nav";
+import { groupForTool, nextTools, toolIcon } from "@/lib/nav";
+import { RecentTracker } from "@/components/RecentTools";
 import { pairsForTool } from "@/lib/conversions";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
@@ -119,9 +120,26 @@ export default async function ToolPage({
       </header>
 
       {/* The tool itself */}
+      <RecentTracker slug={tool.slug} />
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <ToolRenderer slug={tool.slug} />
       </section>
+
+      {/* Workflow: often used next */}
+      {nextTools(tool.slug).length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-sm text-slate-500">Often used next:</span>
+          {nextTools(tool.slug).map((t) => (
+            <Link
+              key={t.slug}
+              href={`/tools/${t.slug}/`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 shadow-sm hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-indigo-400"
+            >
+              {toolIcon(t, "🧰")} {t.name} →
+            </Link>
+          ))}
+        </div>
+      )}
 
       {/* How it works */}
       <section className="mt-12">

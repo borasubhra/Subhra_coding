@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
 import { NAV_GROUPS } from "@/lib/nav";
 import { TOOLS } from "@/lib/registry";
+import { SearchCommand } from "@/components/SearchCommand";
 
 export function SiteHeader() {
   const link =
@@ -13,7 +14,8 @@ export function SiteHeader() {
           href="/"
           className="flex shrink-0 items-center gap-2 font-bold text-slate-900 dark:text-white"
         >
-          <span className="text-xl">⚡</span> {SITE_NAME}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="" className="h-7 w-7" /> {SITE_NAME}
         </Link>
 
         {/* Desktop nav: the 6 groups */}
@@ -31,8 +33,10 @@ export function SiteHeader() {
           </span>
         </nav>
 
-        {/* Mobile nav: native dropdown */}
-        <details className="relative lg:hidden">
+        {/* Right cluster: search (all sizes) + mobile dropdown */}
+        <div className="flex items-center gap-2">
+          <SearchCommand />
+          <details className="relative lg:hidden">
           <summary className="flex cursor-pointer list-none items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
             ☰ Tools
           </summary>
@@ -53,7 +57,8 @@ export function SiteHeader() {
               All {TOOLS.length} tools →
             </Link>
           </nav>
-        </details>
+          </details>
+        </div>
       </div>
     </header>
   );

@@ -241,3 +241,91 @@ export const TOOL_ICONS: Record<string, string> = {
 export function toolIcon(tool: Tool, fallback: string): string {
   return TOOL_ICONS[tool.slug] ?? fallback;
 }
+
+/**
+ * "Often used next" — curated workflow chains shown on each tool page.
+ * Keys and values are tool slugs; unknown slugs are ignored at lookup.
+ */
+export const WORKFLOWS: Record<string, string[]> = {
+  "compress-pdf": ["merge-pdf", "protect-pdf", "sign-pdf"],
+  "merge-pdf": ["compress-pdf", "pdf-page-numbers", "protect-pdf"],
+  "split-pdf": ["merge-pdf", "compress-pdf"],
+  "extract-pdf-pages": ["merge-pdf", "compress-pdf"],
+  "rotate-pdf": ["compress-pdf", "pdf-editor"],
+  "images-to-pdf": ["compress-pdf", "pdf-page-numbers"],
+  "pdf-to-images": ["compress-image", "images-to-pdf"],
+  "pdf-watermark": ["protect-pdf", "compress-pdf"],
+  "pdf-page-numbers": ["merge-pdf", "pdf-watermark"],
+  "unlock-pdf": ["compress-pdf", "pdf-editor"],
+  "protect-pdf": ["compress-pdf", "pdf-watermark"],
+  "pdf-editor": ["sign-pdf", "compress-pdf", "protect-pdf"],
+  "sign-pdf": ["protect-pdf", "compress-pdf"],
+  "pdf-to-word": ["word-to-pdf", "word-counter"],
+  "word-to-pdf": ["compress-pdf", "sign-pdf", "protect-pdf"],
+  "pdf-ocr": ["pdf-to-word", "dpdp-sanitizer", "word-counter"],
+  "image-to-text": ["word-counter", "case-converter", "text-to-speech"],
+  "background-remover": ["passport-photo", "compress-image", "resize-image"],
+  "compress-image": ["resize-image", "convert-image", "images-to-pdf"],
+  "compress-image-to-kb": ["passport-photo", "resize-image"],
+  "resize-image": ["compress-image", "convert-image"],
+  "convert-image": ["compress-image", "resize-image"],
+  "heic-to-jpg": ["compress-image", "resize-image", "images-to-pdf"],
+  "passport-photo": ["compress-image-to-kb", "background-remover"],
+  "flip-rotate-image": ["resize-image", "compress-image"],
+  "favicon-generator": ["resize-image", "convert-image"],
+  "image-color-picker": ["color-converter"],
+  "screen-recorder": ["trim-video", "compress-video", "video-to-gif"],
+  "voice-recorder": ["audio-converter", "trim-video"],
+  "convert-video": ["compress-video", "trim-video"],
+  "compress-video": ["convert-video", "video-to-gif"],
+  "trim-video": ["compress-video", "video-to-gif", "mute-video"],
+  "video-to-gif": ["trim-video", "compress-video"],
+  "mute-video": ["compress-video", "extract-audio"],
+  "extract-audio": ["audio-converter", "mute-video"],
+  "audio-converter": ["extract-audio", "voice-recorder"],
+  "csv-to-json": ["json-formatter", "json-to-excel"],
+  "json-to-csv": ["csv-to-excel", "json-formatter"],
+  "excel-to-json": ["json-formatter", "json-to-csv"],
+  "json-to-excel": ["excel-to-csv", "excel-to-json"],
+  "excel-to-csv": ["csv-to-json", "csv-to-excel", "dpdp-sanitizer"],
+  "csv-to-excel": ["excel-to-json", "excel-to-csv"],
+  "json-formatter": ["json-to-csv", "json-to-excel"],
+  "markdown-preview": ["markdown-to-html", "word-counter"],
+  "markdown-to-html": ["markdown-preview", "slug-generator"],
+  "word-counter": ["case-converter", "text-diff"],
+  "case-converter": ["slug-generator", "word-counter"],
+  "text-diff": ["word-counter", "case-converter"],
+  "lorem-ipsum": ["word-counter", "case-converter"],
+  "slug-generator": ["case-converter", "url-encode-decode"],
+  "latex-editor": ["markdown-to-html", "markdown-preview"],
+  "resume-builder": ["compress-pdf", "sign-pdf", "pdf-to-word"],
+  "invoice-generator": ["gst-calculator", "sign-pdf", "compress-pdf"],
+  "dpdp-sanitizer": ["protect-pdf", "hash-generator", "excel-to-csv"],
+  "password-generator": ["hash-generator", "protect-pdf"],
+  "hash-generator": ["base64-encode-decode", "password-generator"],
+  "base64-encode-decode": ["url-encode-decode", "hash-generator"],
+  "url-encode-decode": ["base64-encode-decode", "slug-generator"],
+  "uuid-generator": ["hash-generator", "password-generator"],
+  "jwt-decoder": ["base64-encode-decode", "timestamp-converter"],
+  "regex-tester": ["text-diff", "case-converter"],
+  "timestamp-converter": ["age-calculator", "jwt-decoder"],
+  "color-converter": ["image-color-picker"],
+  "qr-code-generator": ["qr-scanner"],
+  "qr-scanner": ["qr-code-generator"],
+  "text-to-speech": ["voice-recorder", "word-counter"],
+  "typing-test": ["word-counter"],
+  "unit-converter": ["percentage-calculator"],
+  "emi-calculator": ["sip-calculator", "percentage-calculator", "gst-calculator"],
+  "sip-calculator": ["emi-calculator", "percentage-calculator"],
+  "gst-calculator": ["invoice-generator", "percentage-calculator"],
+  "percentage-calculator": ["gst-calculator", "emi-calculator"],
+  "bmi-calculator": ["age-calculator"],
+  "age-calculator": ["bmi-calculator", "timestamp-converter"],
+};
+
+/** Tools often used right after this one (validated against the registry). */
+export function nextTools(slug: string): Tool[] {
+  return (WORKFLOWS[slug] ?? [])
+    .map((s) => TOOLS.find((t) => t.slug === s))
+    .filter((t): t is Tool => Boolean(t));
+}
