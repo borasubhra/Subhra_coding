@@ -5,7 +5,6 @@ import { GUIDES } from "@/lib/guides";
 import { RecentTools } from "@/components/RecentTools";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/Motion";
 import { ToolCard } from "@/components/ToolCard";
-import { ToolSearch } from "@/components/ToolSearch";
 
 export default function Home() {
   const popularTools = POPULAR.map((s) => getTool(s)!).filter(Boolean);
@@ -13,74 +12,139 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       {/* Hero */}
-      <section className="py-8 text-center sm:py-12">
-        <h1 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
-          Every file tool you need.
-          <span className="block bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-            Nothing ever uploaded.
+      <section className="relative py-12 text-center sm:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[480px] bg-[radial-gradient(60%_60%_at_50%_30%,rgba(79,70,229,0.10),transparent_70%)] dark:bg-[radial-gradient(60%_60%_at_50%_30%,rgba(99,102,241,0.14),transparent_70%)]"
+        />
+        <Link
+          href="/all-tools/"
+          className="press mx-auto inline-flex items-center overflow-hidden rounded-full border border-slate-200 bg-white text-sm shadow-sm dark:border-slate-700 dark:bg-slate-900"
+        >
+          <span className="flex items-center gap-1.5 px-4 py-2 font-medium text-slate-800 dark:text-slate-100">
+            ✨ Introducing FatafatTools
+          </span>
+          <span className="flex items-center gap-1 border-l border-slate-200 px-4 py-2 text-slate-500 dark:border-slate-700">
+            Explore tools →
+          </span>
+        </Link>
+        <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">
+          FatafatTools provides
+          <span className="block">
+            tools that{" "}
+            <span className="relative inline-block whitespace-nowrap text-indigo-600 dark:text-indigo-400">
+              just work
+              <svg
+                aria-hidden
+                viewBox="0 0 220 14"
+                className="absolute -bottom-2.5 left-0 w-full"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M4 10 C 60 3, 150 2, 216 7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-slate-500 sm:text-lg">
-          {TOOLS.length} free tools for PDFs, images, video and more — running{" "}
-          <strong>100% in your browser</strong>. No sign-up. No ads. No
-          tracking. Your files never leave your device.
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-500">
+          Your go-to place for productivity tools — {TOOLS.length} of them,
+          free, running 100% in your browser. Nothing ever uploaded.
         </p>
-        <div className="mx-auto mt-6 max-w-2xl">
-          <ToolSearch />
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#find-tools"
+            className="press inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white shadow-sm hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+          >
+            Browse Tools →
+          </a>
+          <Link
+            href="/guides/"
+            className="press inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-800 shadow-sm hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          >
+            Read Guides
+          </Link>
         </div>
-        {/* Category quick-jump */}
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {NAV_GROUPS.map((g) => {
-            const a = accentForGroup(g.slug);
-            return (
-              <a
-                key={g.slug}
-                href={`#${g.slug}`}
-                className={`press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium ${a.badge}`}
-              >
-                {g.icon} {g.name}
-              </a>
-            );
-          })}
+        {/* Feature row */}
+        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-6 text-left sm:grid-cols-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xl dark:bg-amber-950">
+              ⚡
+            </span>
+            <span>
+              <span className="block text-sm font-semibold">Fast &amp; Reliable</span>
+              <span className="block text-xs text-slate-500">Get results in seconds</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xl dark:bg-emerald-950">
+              🛡️
+            </span>
+            <span>
+              <span className="block text-sm font-semibold">Private</span>
+              <span className="block text-xs text-slate-500">Files never leave your device</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xl dark:bg-indigo-950">
+              🧰
+            </span>
+            <span>
+              <span className="block text-sm font-semibold">{TOOLS.length}+ Tools</span>
+              <span className="block text-xs text-slate-500">For all your needs</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xl dark:bg-violet-950">
+              ✨
+            </span>
+            <span>
+              <span className="block text-sm font-semibold">Easy to Use</span>
+              <span className="block text-xs text-slate-500">No learning curve</span>
+            </span>
+          </div>
         </div>
       </section>
 
-      {/* Value band: what it is + why it makes you faster, in one glance */}
-      <Reveal>
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="grid gap-5 text-center sm:grid-cols-4">
-            <div>
-              <div className="anim-float text-3xl">🔒</div>
-              <h2 className="mt-2 text-sm font-semibold">100% private</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                Files are processed on your device — never uploaded.
-              </p>
-            </div>
-            <div>
-              <div className="anim-float text-3xl" style={{ animationDelay: "0.4s" }}>⚡</div>
-              <h2 className="mt-2 text-sm font-semibold">Fatafat fast</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                No upload queues. Drop a file, get the result in seconds.
-              </p>
-            </div>
-            <div>
-              <div className="anim-float text-3xl" style={{ animationDelay: "0.8s" }}>🧰</div>
-              <h2 className="mt-2 text-sm font-semibold">One tab, every tool</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                Press <kbd className="rounded border border-slate-300 px-1 dark:border-slate-700">/</kbd>{" "}
-                to search {TOOLS.length} tools; smart next-step suggestions chain them.
-              </p>
-            </div>
-            <div>
-              <div className="anim-float text-3xl" style={{ animationDelay: "1.2s" }}>💸</div>
-              <h2 className="mt-2 text-sm font-semibold">Free forever</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                No sign-up, no watermarks, no limits — even the on-device AI.
-              </p>
-            </div>
-          </div>
-        </section>
-      </Reveal>
+      {/* Find your tools in seconds */}
+      <section id="find-tools" className="scroll-mt-20 py-12 text-center">
+        <Reveal>
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+            Find your tools in{" "}
+            <span className="text-indigo-600 dark:text-indigo-400">seconds</span>
+          </h2>
+          <p className="mt-3 text-slate-500">
+            Pick a category and jump to what you need — or press{" "}
+            <kbd className="rounded border border-slate-300 px-1.5 dark:border-slate-700">/</kbd>{" "}
+            to search.
+          </p>
+        </Reveal>
+        <StaggerGrid className="mt-10 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+          {NAV_GROUPS.map((g) => {
+            const count = toolsForGroup(g).length;
+            return (
+              <StaggerItem key={g.slug}>
+                <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+                  <h3 className="text-xl font-bold">{g.name} Tools</h3>
+                  <p className="mt-2 text-sm text-slate-500">{g.blurb}</p>
+                  <div className="mt-5">
+                    <Link
+                      href={`/${g.slug}/`}
+                      className="press inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-sm hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-700 dark:hover:text-indigo-400"
+                    >
+                      Explore {g.name} Tools ({count}) →
+                    </Link>
+                  </div>
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGrid>
+      </section>
 
       <RecentTools />
 
