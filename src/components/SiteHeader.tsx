@@ -6,7 +6,7 @@ import { SearchCommand } from "@/components/SearchCommand";
 
 export function SiteHeader() {
   const link =
-    "rounded-lg px-2.5 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white";
+    "rounded-lg px-2.5 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white whitespace-nowrap";
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
@@ -25,7 +25,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop nav: the 6 groups */}
-        <nav className="hidden items-center gap-0.5 text-sm lg:flex">
+        <nav className="hidden items-center gap-0.5 text-sm xl:flex">
           {NAV_GROUPS.map((g) => (
             <Link key={g.slug} href={`/${g.slug}/`} className={link}>
               {g.name}
@@ -38,14 +38,14 @@ export function SiteHeader() {
             Guides
           </Link>
           <span className="ml-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
-            🔒 No uploads
+            🔒 No uploads
           </span>
         </nav>
 
         {/* Right cluster: search (all sizes) + mobile dropdown */}
         <div className="flex items-center gap-2">
           <SearchCommand />
-          <details className="relative lg:hidden">
+          <details className="relative xl:hidden">
           <summary className="flex cursor-pointer list-none items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
             ☰ Tools
           </summary>
