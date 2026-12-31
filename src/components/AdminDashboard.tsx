@@ -9,9 +9,15 @@ interface Group {
   sum?: { visits: number };
   dimensions?: Record<string, string>;
 }
+interface InfraDay {
+  dimensions: { date: string };
+  sum: { requests: number; cachedRequests: number; pageViews: number; threats: number };
+  uniq: { uniques: number };
+}
 interface Stats {
   since: string;
   days: number;
+  infra?: InfraDay[];
   total: Group[];
   daily: Group[];
   paths: Group[];
@@ -27,6 +33,50 @@ const COUNTRY_NAMES: Record<string, string> = {
 };
 
 const TOOL_NAMES: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.slug, t.name]));
+
+function InfraSection({ infra }: { infra: InfraDay[] }) {
+  if (infra.length === 0) return null;
+  const tot = infra.reduce(
+    (s, d) => ({
+      requests: s.requests + d.sum.requests,
+      pageViews: s.pageViews + d.sum.pageViews,
+      threats: s.threats + d.sum.threats,
+      cached: s.cached + d.sum.cachedRequests,
+    }),
+    { requests: 0, pageViews: 0, threats: 0, cached: 0 },
+  );
+  const last = infra[infra.length - 1];
+  const maxReq = Math.max(1, ...infra.map((d) => d.sum.requests));
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+      <h3 className="text-sm font-bold text-slate-900 dark:text-white">🌐 Server traffic — includes bots &amp; crawlers</h3>
+      <p className="mt-1 text-xs text-slate-500">
+        Raw Cloudflare edge numbers (what the Cloudflare dashboard shows). Much higher than human
+        visits: every page needs many requests, and Google&apos;s crawler is in here too.
+      </p>
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          ["Requests", tot.requests.toLocaleString()],
+          ["HTML pages served", tot.pageViews.toLocaleString()],
+          ["Unique IPs (latest day)", last.uniq.uniques.toLocaleString()],
+          ["Threats blocked", tot.threats.toLocaleString()],
+        ].map(([l, v]) => (
+          <div key={l} className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800">
+            <div className="text-[11px] text-slate-500">{l}</div>
+            <div className="mt-0.5 text-lg font-bold text-slate-900 dark:text-white">{v}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex h-20 items-end gap-[2px]">
+        {infra.map((d, i) => (
+          <div key={i} title={`${d.dimensions.date}: ${d.sum.requests.toLocaleString()} requests, ${d.uniq.uniques} unique IPs`}
+            className="min-w-[3px] flex-1 rounded-t bg-slate-400 hover:bg-slate-500 dark:bg-slate-600"
+            style={{ height: `${Math.max(4, (d.sum.requests / maxReq) * 100)}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function KeyMinter({ adminKey }: { adminKey: string }) {
   const [keys, setKeys] = useState<string[]>([]);
@@ -255,6 +305,8 @@ export default function AdminDashboard() {
           </div>
         )}
       </div>
+
+      <InfraSection infra={stats?.infra ?? []} />
 
       <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">🔑 Pro license keys</h3>

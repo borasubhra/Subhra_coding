@@ -6,8 +6,9 @@
 
 const ACCOUNT = "ab70710e00f924f5bbf824b838475eda";
 const SITE_TAG = "de0efe1b6ec54d49bdb73cca22c42865";
+const ZONE_TAG = "34f3ca77287ffce74edd57ad23568c64";
 
-const QUERY = `query($acc:string!,$since:string!,$tag:string!){viewer{accounts(filter:{accountTag:$acc}){
+const QUERY = `query($acc:string!,$zone:string!,$since:string!,$tag:string!){viewer{zones(filter:{zoneTag:$zone}){infra: httpRequests1dGroups(limit:120,filter:{date_geq:$since},orderBy:[date_ASC]){dimensions{date} sum{requests cachedRequests pageViews threats} uniq{uniques}}} accounts(filter:{accountTag:$acc}){
   total: rumPageloadEventsAdaptiveGroups(limit:1,filter:{date_geq:$since,siteTag:$tag}){count sum{visits}}
   daily: rumPageloadEventsAdaptiveGroups(limit:120,filter:{date_geq:$since,siteTag:$tag},orderBy:[date_ASC]){count sum{visits} dimensions{date}}
   paths: rumPageloadEventsAdaptiveGroups(limit:50,filter:{date_geq:$since,siteTag:$tag},orderBy:[count_DESC]){count dimensions{requestPath}}
@@ -46,7 +47,7 @@ export async function onRequestGet({ request, env }) {
       authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`,
       "content-type": "application/json",
     },
-    body: JSON.stringify({ query: QUERY, variables: { acc: ACCOUNT, since, tag: SITE_TAG } }),
+    body: JSON.stringify({ query: QUERY, variables: { acc: ACCOUNT, zone: ZONE_TAG, since, tag: SITE_TAG } }),
   });
   const data = await res.json().catch(() => null);
   if (!res.ok || !data || data.errors)
@@ -55,5 +56,11 @@ export async function onRequestGet({ request, env }) {
       502,
     );
 
-  return json({ since, days, ...data.data.viewer.accounts[0] });
+  const zones = data.data.viewer.zones;
+  return json({
+    since,
+    days,
+    infra: (zones && zones[0] && zones[0].infra) || [],
+    ...data.data.viewer.accounts[0],
+  });
 }
