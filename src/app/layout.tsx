@@ -51,6 +51,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <HelpBot />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(!/(^|\\.)fatafattools\\.com$/.test(location.hostname))return;if(localStorage.getItem('ft-notrack'))return;var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{\"token\": \"4e0bd4a9de82480f8af450513b36a7a6\"}');document.head.appendChild(s);}catch(e){}})();",
+          }}
+        />
       </body>
     </html>
   );

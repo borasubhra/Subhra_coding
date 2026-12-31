@@ -5,15 +5,16 @@
 //   CF_ANALYTICS_TOKEN - API token with Account Analytics read
 
 const ACCOUNT = "ab70710e00f924f5bbf824b838475eda";
+const SITE_TAG = "de0efe1b6ec54d49bdb73cca22c42865";
 
-const QUERY = `query($acc:string!,$since:string!){viewer{accounts(filter:{accountTag:$acc}){
-  total: rumPageloadEventsAdaptiveGroups(limit:1,filter:{date_geq:$since}){count sum{visits}}
-  daily: rumPageloadEventsAdaptiveGroups(limit:120,filter:{date_geq:$since},orderBy:[date_ASC]){count sum{visits} dimensions{date}}
-  paths: rumPageloadEventsAdaptiveGroups(limit:15,filter:{date_geq:$since},orderBy:[count_DESC]){count dimensions{requestPath}}
-  countries: rumPageloadEventsAdaptiveGroups(limit:10,filter:{date_geq:$since},orderBy:[count_DESC]){count dimensions{countryName}}
-  referers: rumPageloadEventsAdaptiveGroups(limit:10,filter:{date_geq:$since},orderBy:[count_DESC]){count dimensions{refererHost}}
-  browsers: rumPageloadEventsAdaptiveGroups(limit:8,filter:{date_geq:$since},orderBy:[count_DESC]){count dimensions{userAgentBrowser}}
-  devices: rumPageloadEventsAdaptiveGroups(limit:5,filter:{date_geq:$since},orderBy:[count_DESC]){count dimensions{deviceType}}
+const QUERY = `query($acc:string!,$since:string!,$tag:string!){viewer{accounts(filter:{accountTag:$acc}){
+  total: rumPageloadEventsAdaptiveGroups(limit:1,filter:{date_geq:$since,siteTag:$tag}){count sum{visits}}
+  daily: rumPageloadEventsAdaptiveGroups(limit:120,filter:{date_geq:$since,siteTag:$tag},orderBy:[date_ASC]){count sum{visits} dimensions{date}}
+  paths: rumPageloadEventsAdaptiveGroups(limit:50,filter:{date_geq:$since,siteTag:$tag},orderBy:[count_DESC]){count dimensions{requestPath}}
+  countries: rumPageloadEventsAdaptiveGroups(limit:10,filter:{date_geq:$since,siteTag:$tag},orderBy:[count_DESC]){count dimensions{countryName}}
+  referers: rumPageloadEventsAdaptiveGroups(limit:10,filter:{date_geq:$since,siteTag:$tag},orderBy:[count_DESC]){count dimensions{refererHost}}
+  browsers: rumPageloadEventsAdaptiveGroups(limit:8,filter:{date_geq:$since,siteTag:$tag},orderBy:[count_DESC]){count dimensions{userAgentBrowser}}
+  devices: rumPageloadEventsAdaptiveGroups(limit:5,filter:{date_geq:$since,siteTag:$tag},orderBy:[count_DESC]){count dimensions{deviceType}}
 }}}`;
 
 export async function onRequestGet({ request, env }) {
@@ -45,7 +46,7 @@ export async function onRequestGet({ request, env }) {
       authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`,
       "content-type": "application/json",
     },
-    body: JSON.stringify({ query: QUERY, variables: { acc: ACCOUNT, since } }),
+    body: JSON.stringify({ query: QUERY, variables: { acc: ACCOUNT, since, tag: SITE_TAG } }),
   });
   const data = await res.json().catch(() => null);
   if (!res.ok || !data || data.errors)

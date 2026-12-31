@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Button, Label, TextInput } from "@/components/ui";
+import { TOOLS } from "@/lib/registry";
 
 interface Group {
   count: number;
@@ -24,6 +25,38 @@ const COUNTRY_NAMES: Record<string, string> = {
   IN: "India", US: "United States", GB: "United Kingdom", AE: "UAE", SG: "Singapore",
   BD: "Bangladesh", NP: "Nepal", PK: "Pakistan", CA: "Canada", AU: "Australia", DE: "Germany",
 };
+
+const TOOL_NAMES: Record<string, string> = Object.fromEntries(TOOLS.map((t) => [t.slug, t.name]));
+
+function NoTrackToggle() {
+  const [off, setOff] = useState(false);
+  useEffect(() => {
+    try { setOff(!!localStorage.getItem("ft-notrack")); } catch {}
+  }, []);
+  const flip = () => {
+    try {
+      if (off) localStorage.removeItem("ft-notrack");
+      else localStorage.setItem("ft-notrack", "1");
+      setOff(!off);
+    } catch {}
+  };
+  return (
+    <div className={`rounded-xl border p-4 ${off ? "border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950" : "border-amber-300 bg-amber-50 dark:border-amber-800 dark:bg-amber-950"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="text-sm">
+          <strong>{off ? "✅ This device is NOT counted" : "⚠️ This device IS being counted"}</strong>
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+            Open /admin once on each of your devices (laptop, phone) and switch counting off there.
+            The setting lives only in that browser.
+          </p>
+        </div>
+        <button onClick={flip} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900">
+          {off ? "Count me again" : "Don\u2019t count this device"}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function RankTable({ title, rows, label }: { title: string; rows: Group[]; label: (d: Record<string, string>) => string }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
@@ -123,8 +156,13 @@ export default function AdminDashboard() {
   const maxDay = Math.max(1, ...daily.map((d) => d.count));
   const bestDay = daily.reduce<Group | null>((a, b) => (!a || b.count > a.count ? b : a), null);
 
+  const toolRows = (stats?.paths ?? [])
+    .filter((r) => (r.dimensions?.requestPath || "").startsWith("/tools/"))
+    .map((r) => ({ ...r, dimensions: { label: TOOL_NAMES[(r.dimensions!.requestPath || "").split("/")[2]] || r.dimensions!.requestPath || "" } }));
+
   return (
     <div className="mt-6 space-y-6">
+      <NoTrackToggle />
       <div className="flex flex-wrap items-center gap-2">
         {[7, 30, 90].map((d) => (
           <button
@@ -177,6 +215,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
+        <RankTable title="Tool usage (page opens)" rows={toolRows} label={(d) => d.label || ""} />
         <RankTable title="Top pages" rows={stats?.paths ?? []} label={(d) => d.requestPath || ""} />
         <RankTable title="Countries" rows={stats?.countries ?? []} label={(d) => COUNTRY_NAMES[d.countryName || ""] || d.countryName || ""} />
         <RankTable title="Referrers" rows={(stats?.referers ?? []).filter((r) => r.dimensions?.refererHost)} label={(d) => d.refererHost || ""} />
