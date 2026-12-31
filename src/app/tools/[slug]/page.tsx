@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOOLS, getTool, relatedTools, CATEGORIES } from "@/lib/registry";
-import { groupForTool, nextTools, toolIcon } from "@/lib/nav";
+import { accentForTool, groupForTool, nextTools, toolIcon } from "@/lib/nav";
 import { RecentTracker } from "@/components/RecentTools";
 import { pairsForTool } from "@/lib/conversions";
 import { ToolCard } from "@/components/ToolCard";
@@ -110,8 +110,13 @@ export default async function ToolPage({
 
       {/* Hero */}
       <header className="mb-8">
-        <h1 className="text-3xl font-bold sm:text-4xl">
-          {icon} {tool.name}
+        <h1 className="flex items-center gap-3 text-2xl font-bold sm:text-4xl">
+          <span
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl sm:h-14 sm:w-14 sm:text-3xl ${accentForTool(tool).chip}`}
+          >
+            {icon}
+          </span>
+          {tool.name}
         </h1>
         <p className="mt-2 max-w-2xl text-slate-500">{tool.description}</p>
         <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">

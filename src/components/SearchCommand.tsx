@@ -97,7 +97,7 @@ export function SearchCommand() {
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/40 p-4 pt-[12vh] backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/40 p-3 pt-[8vh] sm:p-4 sm:pt-[12vh] backdrop-blur-sm"
           onClick={() => setOpen(false)}
         >
           <div
@@ -124,7 +124,7 @@ export function SearchCommand() {
               placeholder="Search 74 tools… (e.g. compress pdf)"
               className="w-full border-b border-slate-100 bg-transparent px-5 py-4 text-base outline-none placeholder:text-slate-400 dark:border-slate-800 dark:text-white"
             />
-            <ul className="max-h-80 overflow-auto p-2">
+            <ul className="max-h-[55vh] overflow-auto p-2 sm:max-h-80">
               {!query.trim() && results.length > 0 && (
                 <li className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-slate-400">
                   {recents.length ? "Recent & popular" : "Popular"}

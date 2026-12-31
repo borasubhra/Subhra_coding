@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NAV_GROUPS, getGroup, toolsForGroup } from "@/lib/nav";
+import { NAV_GROUPS, accentForGroup, getGroup, toolsForGroup } from "@/lib/nav";
 import { ToolCard } from "@/components/ToolCard";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -74,8 +74,13 @@ export default async function GroupPage({
       </nav>
 
       <header className="mb-8">
-        <h1 className="text-3xl font-bold sm:text-4xl">
-          {g.icon} {g.name} Tools
+        <h1 className="flex items-center gap-3 text-2xl font-bold sm:text-4xl">
+          <span
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-2xl sm:h-14 sm:w-14 sm:text-3xl ${accentForGroup(g.slug).chip}`}
+          >
+            {g.icon}
+          </span>
+          {g.name} Tools
         </h1>
         <p className="mt-3 max-w-3xl text-slate-500">{g.intro}</p>
         <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">

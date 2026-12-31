@@ -329,3 +329,61 @@ export function nextTools(slug: string): Tool[] {
     .map((s) => TOOLS.find((t) => t.slug === s))
     .filter((t): t is Tool => Boolean(t));
 }
+
+/** Per-group accent colors (literal Tailwind classes — no runtime interpolation). */
+export interface Accent {
+  chip: string; // icon chip background
+  hoverBorder: string;
+  hoverText: string;
+  badge: string; // count/label badge
+}
+
+const DEFAULT_ACCENT: Accent = {
+  chip: "bg-indigo-50 dark:bg-indigo-950",
+  hoverBorder: "hover:border-indigo-300 dark:hover:border-indigo-700",
+  hoverText: "group-hover:text-indigo-600 dark:group-hover:text-indigo-400",
+  badge: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300",
+};
+
+export const ACCENTS: Record<string, Accent> = {
+  "pdf-tools": {
+    chip: "bg-rose-50 dark:bg-rose-950",
+    hoverBorder: "hover:border-rose-300 dark:hover:border-rose-700",
+    hoverText: "group-hover:text-rose-600 dark:group-hover:text-rose-400",
+    badge: "bg-rose-100 text-rose-700 dark:bg-rose-900 dark:text-rose-300",
+  },
+  "image-tools": {
+    chip: "bg-violet-50 dark:bg-violet-950",
+    hoverBorder: "hover:border-violet-300 dark:hover:border-violet-700",
+    hoverText: "group-hover:text-violet-600 dark:group-hover:text-violet-400",
+    badge: "bg-violet-100 text-violet-700 dark:bg-violet-900 dark:text-violet-300",
+  },
+  "video-audio-tools": {
+    chip: "bg-amber-50 dark:bg-amber-950",
+    hoverBorder: "hover:border-amber-300 dark:hover:border-amber-700",
+    hoverText: "group-hover:text-amber-600 dark:group-hover:text-amber-400",
+    badge: "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300",
+  },
+  "text-tools": {
+    chip: "bg-sky-50 dark:bg-sky-950",
+    hoverBorder: "hover:border-sky-300 dark:hover:border-sky-700",
+    hoverText: "group-hover:text-sky-600 dark:group-hover:text-sky-400",
+    badge: "bg-sky-100 text-sky-700 dark:bg-sky-900 dark:text-sky-300",
+  },
+  calculators: {
+    chip: "bg-emerald-50 dark:bg-emerald-950",
+    hoverBorder: "hover:border-emerald-300 dark:hover:border-emerald-700",
+    hoverText: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
+    badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300",
+  },
+  "developer-tools": DEFAULT_ACCENT,
+};
+
+export function accentForGroup(slug: string): Accent {
+  return ACCENTS[slug] ?? DEFAULT_ACCENT;
+}
+
+export function accentForTool(tool: Tool): Accent {
+  const g = groupForTool(tool);
+  return accentForGroup(g?.slug ?? "");
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TOOLS, getTool, toolsByCategory } from "@/lib/registry";
-import { NAV_GROUPS, POPULAR, toolsForGroup } from "@/lib/nav";
+import { NAV_GROUPS, POPULAR, toolsForGroup, accentForGroup } from "@/lib/nav";
 import { RecentTools } from "@/components/RecentTools";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
@@ -12,14 +12,14 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4">
       {/* Hero */}
-      <section className="py-16 text-center">
-        <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+      <section className="py-10 text-center sm:py-16">
+        <h1 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
           Every file tool you need.
           <span className="block bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
             Nothing ever uploaded.
           </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-500">
+        <p className="mx-auto mt-4 max-w-2xl text-base text-slate-500 sm:text-lg">
           {TOOLS.length} free tools for PDFs, images, video and more — running{" "}
           <strong>100% in your browser</strong>. No sign-up. No ads. No
           tracking. Your files never leave your device.
@@ -58,19 +58,20 @@ export default function Home() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {NAV_GROUPS.map((g) => {
             const tools = toolsForGroup(g);
+            const a = accentForGroup(g.slug);
             return (
               <Link
                 key={g.slug}
                 href={`/${g.slug}/`}
-                className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+                className={`group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="text-3xl">{g.icon}</div>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800">
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-2xl ${a.chip}`}>{g.icon}</div>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${a.badge}`}>
                     {tools.length} tools
                   </span>
                 </div>
-                <div className="mt-2 text-lg font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                <div className={`mt-2 text-lg font-bold text-slate-900 dark:text-white ${a.hoverText}`}>
                   {g.name} Tools
                 </div>
                 <p className="mt-1 text-sm text-slate-500">{g.blurb}</p>
