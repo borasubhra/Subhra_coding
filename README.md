@@ -2,10 +2,11 @@
 
 **Every file tool you need. Nothing ever uploaded.**
 
-A free, privacy-first web toolbox (inspired by sites like jellykit.net): 33 utilities for PDFs, images, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 35 utilities for PDFs, images, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
 ## Features
 
+- **AI (2):** Image to Text (OCR, tesseract.js), Background Remover (@imgly/background-removal) — models self-hosted and run on-device
 - **PDF (8):** Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
 - **Image (6):** Compress, Resize, Convert (PNG/JPG/WebP), Flip & rotate, Color picker, Favicon generator
 - **Developer (10):** JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter

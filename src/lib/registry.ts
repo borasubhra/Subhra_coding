@@ -1,4 +1,5 @@
 export type CategoryId =
+  | "ai"
   | "pdf"
   | "image"
   | "developer"
@@ -30,6 +31,13 @@ export interface Tool {
 }
 
 export const CATEGORIES: Category[] = [
+  {
+    id: "ai",
+    name: "AI Tools",
+    icon: "✨",
+    blurb:
+      "Real AI that runs on YOUR device — models load into your browser, your files still never leave it.",
+  },
   {
     id: "pdf",
     name: "PDF Tools",
@@ -74,6 +82,64 @@ const PRIVACY_FAQ: Faq = {
 };
 
 export const TOOLS: Tool[] = [
+  // ---------------- AI ----------------
+  {
+    slug: "image-to-text",
+    name: "Image to Text (OCR)",
+    short: "Extract text from photos & scans — AI on your device.",
+    description:
+      "Free OCR that extracts text from images, photos and scans using AI that runs entirely in your browser. No uploads, no sign-up — your documents never leave your device.",
+    category: "ai",
+    keywords: ["ocr online", "extract text from image", "photo to text", "scan to text", "free ocr"],
+    steps: [
+      "Drop an image (photo, screenshot or scan) into the box.",
+      "The OCR engine loads into your browser and reads the text locally.",
+      "Copy or download the extracted text.",
+    ],
+    faq: [
+      {
+        q: "Is my document uploaded to a server?",
+        a: "No. The OCR engine (Tesseract, compiled to WebAssembly) downloads into your browser once and then processes your image on your own device. You can verify in DevTools that your image is never uploaded.",
+      },
+      {
+        q: "Which languages are supported?",
+        a: "English is currently supported, with more languages coming. The language model (~2 MB) is cached by your browser after first use.",
+      },
+      {
+        q: "How accurate is it?",
+        a: "Very good on clear scans, screenshots and printed text. Accuracy drops on handwriting, low-resolution photos or skewed text — crop and straighten the image for best results.",
+      },
+    ],
+  },
+  {
+    slug: "background-remover",
+    name: "Background Remover",
+    short: "Remove image backgrounds with on-device AI.",
+    description:
+      "Remove the background from any photo using an AI model that runs 100% in your browser. Free, unlimited, no sign-up — and your photos are never uploaded anywhere.",
+    category: "ai",
+    keywords: ["remove background", "transparent background", "background eraser", "cutout"],
+    steps: [
+      "Drop a photo into the box.",
+      "The AI model (~45 MB) loads into your browser once, then cuts out the subject locally.",
+      "Preview the result and download a transparent PNG.",
+    ],
+    faq: [
+      {
+        q: "Is my photo uploaded to a server?",
+        a: "No. The segmentation model downloads into your browser (cached after the first use) and the photo is processed by your own CPU. Nothing is transmitted — verify it in your DevTools Network tab.",
+      },
+      {
+        q: "Why does the first run take a while?",
+        a: "The AI model (~45 MB) has to download and initialize the first time. After that it's cached by your browser and runs much faster.",
+      },
+      {
+        q: "Is it really free and unlimited?",
+        a: "Yes. Because your device does the computing, there are no server costs — so there's no credit system, watermark or daily limit.",
+      },
+    ],
+  },
+
   // ---------------- PDF ----------------
   {
     slug: "merge-pdf",
