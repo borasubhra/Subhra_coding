@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Donut, NumField, Stat, inr } from "./shared";
+import { Donut, Insights, NumField, Stat, inr } from "./shared";
+import { emiInsights } from "@/lib/smart";
 
 export default function EmiCalculator() {
   const [principal, setPrincipal] = useState<number | "">(2500000);
@@ -35,6 +36,7 @@ export default function EmiCalculator() {
             <Stat label="Total payment" value={inr(total)} />
           </div>
           <Donut part={interest} whole={total} partLabel={`Interest ${inr(interest)}`} wholeLabel={`Principal ${inr(P)}`} />
+          <Insights items={emiInsights(P, annual, Number(years) || 0)} />
           <p className="text-xs text-slate-400">
             EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), with monthly rate r and {n.toLocaleString()} monthly
             installments. Indicative only — your bank's figure may differ slightly due to fees and

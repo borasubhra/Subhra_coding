@@ -75,3 +75,15 @@ export function Donut({ part, whole, partLabel, wholeLabel }: { part: number; wh
     </div>
   );
 }
+
+export const Insights = ({ items }: { items: string[] }) =>
+  items.length ? (
+    <div className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 text-sm dark:border-indigo-900 dark:bg-indigo-950/40">
+      <div className="mb-1 font-semibold text-indigo-700 dark:text-indigo-300">🧠 Smart insights</div>
+      <ul className="list-disc space-y-1 pl-5 text-slate-700 dark:text-slate-200">
+        {items.map((t, i) => (
+          <li key={i}>{t}</li>
+        ))}
+      </ul>
+    </div>
+  ) : null;

@@ -537,3 +537,125 @@ export function momToText(
   L.push(`Generated locally with FatafatTools — no audio or text left this device.`);
   return L.join("\n");
 }
+
+/* ------------------------------------------------------------------ */
+/* Smart Assist round 3: plain-language calculator insights            */
+/* ------------------------------------------------------------------ */
+
+const inrRound = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN");
+
+/** What the EMI numbers actually mean, plus two levers worth pulling. */
+export function emiInsights(P: number, annualRate: number, years: number): string[] {
+  if (P <= 0 || years <= 0 || annualRate < 0) return [];
+  const calc = (yrs: number, rate: number) => {
+    const n = Math.round(yrs * 12);
+    const r = rate / 1200;
+    const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    return { emi, interest: emi * n - P };
+  };
+  const base = calc(years, annualRate);
+  const out: string[] = [];
+  const pct = Math.round((base.interest / P) * 100);
+  out.push(
+    pct >= 100
+      ? `Over ${years} years the interest alone (${inrRound(base.interest)}) is more than the loan itself — ${pct}% of what you borrowed.`
+      : `Over ${years} years you pay ${inrRound(base.interest)} in interest — ${pct}% on top of what you borrowed.`,
+  );
+  if (years > 6) {
+    const alt = calc(years - 5, annualRate);
+    out.push(
+      `Cutting the tenure to ${years - 5} years raises the EMI by ${inrRound(alt.emi - base.emi)}/month but saves ${inrRound(base.interest - alt.interest)} in interest.`,
+    );
+  }
+  if (annualRate >= 1) {
+    const cheaper = calc(years, annualRate - 0.5);
+    out.push(
+      `Negotiating even 0.5% off the rate (or refinancing) would save ${inrRound(base.interest - cheaper.interest)} over the loan — always worth one phone call.`,
+    );
+  }
+  return out;
+}
+
+/** Why the SIP corpus is the size it is, and what time does to it. */
+export function sipInsights(P: number, annualRate: number, years: number, mode: "sip" | "lumpsum"): string[] {
+  if (P <= 0 || years <= 0) return [];
+  const calc = (yrs: number) => {
+    if (mode === "sip") {
+      const n = Math.round(yrs * 12);
+      const i = annualRate / 1200;
+      return { fv: i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i), inv: P * n };
+    }
+    return { fv: P * Math.pow(1 + annualRate / 100, yrs), inv: P };
+  };
+  const base = calc(years);
+  const out: string[] = [];
+  if (base.fv > base.inv * 1.01) {
+    const growthPct = Math.round(((base.fv - base.inv) / base.fv) * 100);
+    out.push(`${growthPct}% of the final corpus is market growth — only ${100 - growthPct}% is money out of your pocket.`);
+  }
+  const longer = calc(years + 5);
+  if (longer.fv > base.fv * 1.05) {
+    const extraInv = longer.inv - base.inv;
+    out.push(
+      `Staying invested 5 more years grows it to ${inrRound(longer.fv)}${extraInv > 0 ? ` for only ${inrRound(extraInv)} more invested` : " with nothing more invested"} — compounding does its heaviest lifting in the last years.`,
+    );
+  }
+  if (annualRate > 6) {
+    out.push(`At 6% inflation, that corpus will buy what ${inrRound(base.fv / Math.pow(1.06, years))} buys today — set goals in today's money.`);
+  }
+  return out;
+}
+
+/** How a GST amount splits and reads on a real invoice. */
+export function gstInsights(rate: number, gst: number, gross: number): string[] {
+  if (gst <= 0 || gross <= 0) return [];
+  const half = (gst / 2).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const whole = gst.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const out = [
+    `Selling within the same state? The invoice shows CGST ₹${half} + SGST ₹${half}. Across states, a single IGST of ₹${whole}.`,
+    `The tax is ${((gst / gross) * 100).toFixed(1)}% of the final price the customer pays.`,
+  ];
+  if (rate === 28) out.push("28% is the top slab, mostly luxury and sin goods — double-check your item really belongs here.");
+  if (rate === 5) out.push("Many 5% items don't allow input tax credit (e.g. restaurants) — worth confirming for your business.");
+  return out;
+}
+
+/** Where this BMI sits and what a realistic path looks like. */
+export function bmiInsights(hM: number, wKg: number): string[] {
+  if (!(hM > 0) || !(wKg > 0)) return [];
+  const lo = 18.5 * hM * hM;
+  const hi = 24.9 * hM * hM;
+  const out: string[] = [];
+  if (wKg > hi) {
+    const d = wKg - hi;
+    out.push(
+      `About ${d.toFixed(1)} kg above the healthy range for this height. At a sustainable 0.25–0.5 kg a week, that's roughly ${Math.ceil(d / 0.5)}–${Math.ceil(d / 0.25)} weeks — not a crash diet.`,
+    );
+  } else if (wKg < lo) {
+    const d = lo - wKg;
+    out.push(`About ${d.toFixed(1)} kg below the healthy range. Gaining ~0.25 kg a week with protein-rich meals reaches it in roughly ${Math.ceil(d / 0.25)} weeks.`);
+  } else {
+    out.push(`Comfortably inside the healthy range — ${(wKg - lo).toFixed(1)} kg of cushion below and ${(hi - wKg).toFixed(1)} kg above.`);
+  }
+  out.push("BMI over-reads for muscular builds and under-reads for low muscle mass — waist-to-height (waist under half your height) is a good second check.");
+  return out;
+}
+
+/** A couple of genuinely fun facts for an exact age. */
+export function ageInsights(birth: Date, ref: Date): string[] {
+  const totalDays = Math.floor((ref.getTime() - birth.getTime()) / 86400000);
+  if (totalDays < 0) return [];
+  const out: string[] = [];
+  const nextK = Math.max(1000, Math.ceil((totalDays + 1) / 1000) * 1000);
+  const when = new Date(birth.getTime() + nextK * 86400000);
+  out.push(
+    `Day ${nextK.toLocaleString()} of this life falls on ${when.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} — thousand-day milestones make lovely private celebrations.`,
+  );
+  const last = new Date(ref.getFullYear(), birth.getMonth(), birth.getDate());
+  if (last > ref) last.setFullYear(last.getFullYear() - 1);
+  const next = new Date(last.getFullYear() + 1, birth.getMonth(), birth.getDate());
+  const pct = Math.round(((ref.getTime() - last.getTime()) / (next.getTime() - last.getTime())) * 100);
+  const ageYears = Math.floor(totalDays / 365.25);
+  if (pct > 0 && pct < 100) out.push(`${pct}% of the way through year ${ageYears + 1} — and about ${Math.round(totalDays / 29.53).toLocaleString()} full moons seen so far.`);
+  return out;
+}

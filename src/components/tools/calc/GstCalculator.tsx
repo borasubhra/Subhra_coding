@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { NumField, Stat } from "./shared";
+import { Insights, NumField, Stat } from "./shared";
+import { gstInsights } from "@/lib/smart";
 
 const RATES = [0.25, 3, 5, 12, 18, 28];
 const fmt = (v: number) =>
@@ -69,9 +70,7 @@ export default function GstCalculator() {
             <Stat label={`GST (${rate}%)`} value={fmt(gst)} />
             <Stat label="Gross amount (with GST)" value={fmt(gross)} highlight />
           </div>
-          <p className="text-sm text-slate-500">
-            Intra-state split: CGST {fmt(gst / 2)} + SGST {fmt(gst / 2)}. Inter-state: IGST {fmt(gst)}.
-          </p>
+          <Insights items={gstInsights(rate, gst, gross)} />
         </>
       )}
     </div>

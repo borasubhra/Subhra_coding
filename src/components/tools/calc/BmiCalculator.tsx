@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { NumField, Stat } from "./shared";
+import { Insights, NumField, Stat } from "./shared";
+import { bmiInsights } from "@/lib/smart";
 
 const BANDS = [
   { max: 18.5, label: "Underweight", color: "#60a5fa" },
@@ -84,6 +85,7 @@ export default function BmiCalculator() {
             {unit === "imperial" && <> ({(healthyMin / 0.453592).toFixed(0)}–{(healthyMax / 0.453592).toFixed(0)} lb)</>}.
             BMI is a screening measure, not a medical diagnosis.
           </p>
+          <Insights items={bmiInsights(hM, wKg)} />
         </>
       )}
     </div>

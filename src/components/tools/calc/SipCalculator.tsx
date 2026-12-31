@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Donut, NumField, Stat, inr } from "./shared";
+import { Donut, Insights, NumField, Stat, inr } from "./shared";
+import { sipInsights } from "@/lib/smart";
 
 export default function SipCalculator() {
   const [monthly, setMonthly] = useState<number | "">(5000);
@@ -60,6 +61,7 @@ export default function SipCalculator() {
             <Stat label="Total value" value={inr(futureValue)} highlight />
           </div>
           <Donut part={gains} whole={futureValue} partLabel={`Returns ${inr(gains)}`} wholeLabel={`Invested ${inr(invested)}`} />
+          <Insights items={sipInsights(P, annual, yrs, mode)} />
           <p className="text-xs text-slate-400">
             Assumes a constant {annual}% annual return compounded monthly. Markets vary — this is an
             estimate, not a guarantee.

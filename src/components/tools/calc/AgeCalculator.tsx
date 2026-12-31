@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Label, TextInput } from "@/components/ui";
+import { ageInsights } from "@/lib/smart";
+import { Insights } from "./shared";
 
 function diffYmd(from: Date, to: Date) {
   let y = to.getFullYear() - from.getFullYear();
@@ -69,6 +71,7 @@ export default function AgeCalculator() {
             </>
           )}
         </p>
+        <Insights items={ageInsights(birth, ref)} />
       </>
     );
   }
