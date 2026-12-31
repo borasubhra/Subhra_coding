@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { TOOLS, Tool } from "@/lib/registry";
 import { POPULAR, groupForTool, toolIcon } from "@/lib/nav";
@@ -85,7 +86,7 @@ export function SearchCommand() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => setOpen((o) => !o)}
         aria-label="Search tools"
         className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-500 hover:border-slate-300 hover:text-slate-700 dark:border-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
       >
@@ -95,7 +96,8 @@ export function SearchCommand() {
         </kbd>
       </button>
 
-      {open && (
+      {open &&
+        createPortal(
         <div
           className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/40 p-3 pt-[8vh] sm:p-4 sm:pt-[12vh] backdrop-blur-sm"
           onClick={() => setOpen(false)}
@@ -106,6 +108,7 @@ export function SearchCommand() {
             className="anim-pop-in w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="flex items-center border-b border-slate-100 dark:border-slate-800">
             <input
               ref={inputRef}
               value={query}
@@ -122,8 +125,17 @@ export function SearchCommand() {
                 }
               }}
               placeholder="Search 74 tools… (e.g. compress pdf)"
-              className="w-full border-b border-slate-100 bg-transparent px-5 py-4 text-base outline-none placeholder:text-slate-400 dark:border-slate-800 dark:text-white"
+              className="w-full min-w-0 flex-1 bg-transparent px-5 py-4 text-base outline-none placeholder:text-slate-400 dark:text-white"
             />
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close search"
+              className="press mx-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              ✕
+            </button>
+            </div>
             <ul className="max-h-[55vh] overflow-auto p-2 sm:max-h-80">
               {!query.trim() && results.length > 0 && (
                 <li className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-slate-400">
@@ -165,10 +177,11 @@ export function SearchCommand() {
               )}
             </ul>
             <div className="border-t border-slate-100 px-4 py-2 text-xs text-slate-400 dark:border-slate-800">
-              ↑↓ navigate · Enter open · Esc close
+              ↑↓ navigate · Enter open · Esc or ✕ close · click outside to dismiss
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
