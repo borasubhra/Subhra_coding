@@ -28,6 +28,97 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "meeting-minutes-automatically",
+    title: "How to Record a Meeting and Get Minutes (MoM) Automatically - Free, No Upload",
+    description:
+      "Press one button when your meeting starts, press Stop when it ends, and download ready Minutes of Meeting with decisions, action items and owners - free, on your device, nothing uploaded.",
+    icon: "\u{1F5E3}\u{FE0F}",
+    updated: "2026-12-31",
+    minutes: 5,
+    intro: [
+      "Someone has to write the minutes - and that someone usually spends half the meeting typing instead of talking, then another half hour cleaning notes into decisions, action items and owners. Paid transcription apps solve it by uploading your meeting audio to their servers, which is exactly where a confidential discussion should not go.",
+      "FatafatTools' Meeting Notes tool does the whole job in your browser: one button records, and the moment you press Stop, structured Minutes of Meeting appear - with the audio and the text staying on your device. Here is exactly how to use it, and how to get the best results.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Press record when the meeting starts",
+        paras: [
+          "Open the Meeting Notes tool in Chrome or Edge, pick the meeting language (English - India, Hindi, Bengali or English - US) and press Start meeting recording. Allow the microphone when asked - that is the only setup there is.",
+          "Then just run your meeting. A timer and a live word counter show it is working; you can record up to 60 minutes, free, and the tool auto-stops at the limit. Keep the tab open and the laptop reasonably close to the speakers.",
+        ],
+        tools: ["meeting-minutes"],
+      },
+      {
+        h2: "Step 2: Press Stop - the minutes write themselves",
+        paras: [
+          "When the meeting ends, press Stop & generate minutes. Within a second or two you get a structured MoM, built from what was actually said:",
+        ],
+        list: [
+          "Decisions - sentences with \"we agreed\", \"decided\", \"approved\", \"finalized\".",
+          "Action items with owners - \"Priya will redesign the onboarding screens by Friday\" becomes an action item owned by Priya, detected from the sentence itself.",
+          "Next steps - anything about the next meeting, call or review.",
+          "Key discussion points - the most information-dense sentences from the rest.",
+        ],
+        tip: "Say commitments out loud in a full sentence during the meeting - \"Rahul will send the budget by Tuesday\" - and they land in the minutes pre-assigned. A good chair was doing this long before software.",
+      },
+      {
+        h2: "Step 3: Fix anything, then regenerate",
+        paras: [
+          "Speech recognition is good, not perfect. Open View / edit transcript, correct any mis-heard words or names, and press Regenerate minutes - the MoM rebuilds instantly from your corrected text.",
+          "The same box is also the no-microphone path: paste a transcript exported from Teams, Google Meet or Zoom and generate minutes from that. This works in any browser, including Firefox.",
+        ],
+      },
+      {
+        h2: "Step 4: Download the PDF, the audio, or a blank Word template",
+        paras: [
+          "Download MoM PDF gives you a clean, dated document ready to mail. You can also download the meeting audio itself (about 20MB per hour, saved only on your device).",
+          "Need to circulate the minutes without exposing who said what? Switch to the Word document tab: the .docx it generates mirrors the minutes but leaves Meeting, Date, Attendees and every action owner as blank lines to fill in by hand - no names or dates are written into the file at all.",
+        ],
+        tools: ["meeting-minutes", "word-to-pdf"],
+      },
+      {
+        h2: "Is the meeting private? An honest answer",
+        paras: [
+          "The audio recording, the transcript and the minutes never reach FatafatTools - there is no server, no account and no storage involved. One nuance worth knowing: live voice capture uses your browser's built-in speech engine, and in Chrome that engine may send audio to Google for transcription.",
+          "For a fully offline flow, record with the tool (the audio stays local), get the transcript from your meeting platform instead, paste it in and generate. And before sharing minutes that mention ID numbers or payment details, run the text through the DPDP Data Sanitizer - also free, also on-device.",
+        ],
+        tools: ["dpdp-sanitizer", "voice-recorder"],
+      },
+      {
+        h2: "Tips for sharper minutes",
+        list: [
+          "Open the meeting by saying the agenda - those sentences anchor the key points.",
+          "Name owners explicitly: \"Amit will…\" beats \"someone should…\" in real life and in the minutes.",
+          "Close with a round-up: \"So we agreed to X, Rahul sends Y by Friday, next meeting Monday.\" That one habit near-guarantees a complete MoM.",
+          "For hybrid rooms, put the recording laptop near the speakerphone, not the presenter.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is the meeting audio uploaded anywhere?",
+        a: "No. The recording lives only in your browser's memory and is discarded when you close the tab unless you download it. The minutes are generated on your device. Live transcription uses the browser's speech engine (in Chrome, Google may process audio for that step) - the paste-a-transcript path avoids even this.",
+      },
+      {
+        q: "How long can I record, and what does it cost?",
+        a: "Up to 60 minutes per meeting, completely free. The tool auto-stops at the limit and generates your minutes.",
+      },
+      {
+        q: "Which languages work?",
+        a: "Live capture supports English (India), Hindi, Bengali and English (US) in Chrome and Edge. Pasted transcripts work in any language the generator's keyword rules cover - English works best.",
+      },
+      {
+        q: "How are action-item owners detected?",
+        a: "From the sentences themselves: when a sentence starts with a name followed by a commitment - \"Priya will…\", \"Rahul needs to…\" - that name becomes the owner. Sentences like \"The team will…\" correctly get no owner.",
+      },
+      {
+        q: "Can I get minutes without recording?",
+        a: "Yes - paste any transcript into the View / edit transcript box and press Generate minutes. This is also the fully offline path and works in every browser.",
+      },
+    ],
+    tools: ["meeting-minutes", "voice-recorder", "dpdp-sanitizer"],
+  },
+  {
     slug: "compress-pdf-to-100kb",
     title: "How to Compress a PDF to 100KB or Less (Free, No Upload)",
     description:
