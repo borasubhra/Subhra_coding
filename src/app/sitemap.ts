@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { TOOLS } from "@/lib/registry";
+import { PAIRS } from "@/lib/conversions";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -12,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOLS.map((t) => ({
       url: `${SITE_URL}/tools/${t.slug}/`,
       priority: 0.8,
+    })),
+    ...PAIRS.map((x) => ({
+      url: `${SITE_URL}/convert/${x.slug}/`,
+      priority: 0.7,
     })),
   ];
 }

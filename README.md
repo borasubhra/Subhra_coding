@@ -16,7 +16,7 @@ A free, privacy-first web toolbox (inspired by sites like jellykit.net): 49 util
 - **Business (1):** Invoice generator (PDF, no watermark)
 - **Security (1):** Password generator
 
-Every tool has its own SEO-optimized landing page (meta description, how-it-works steps, FAQ with schema.org JSON-LD, related tools), generated from a single registry at `src/lib/registry.ts`.
+31 programmatic conversion landing pages (/convert/mov-to-mp4 etc.) reuse the converters for high-traffic format-pair searches, and /llms.txt describes every tool for AI assistants. Every tool has its own SEO-optimized landing page (meta description, how-it-works steps, FAQ with schema.org JSON-LD, related tools), generated from a single registry at `src/lib/registry.ts`.
 
 ## Tech stack
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOOLS, getTool, relatedTools, CATEGORIES } from "@/lib/registry";
+import { pairsForTool } from "@/lib/conversions";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
 import { SITE_URL } from "@/lib/site";
@@ -36,6 +37,7 @@ export default async function ToolPage({
   if (!tool) notFound();
   const cat = CATEGORIES.find((c) => c.id === tool.category)!;
   const related = relatedTools(tool);
+  const pairs = pairsForTool(tool.slug);
 
   const faqJsonLd =
     tool.faq.length > 0
@@ -117,6 +119,24 @@ export default async function ToolPage({
                   {f.a}
                 </p>
               </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Direct conversions */}
+      {pairs.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-bold">Popular conversions</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {pairs.map((x) => (
+              <Link
+                key={x.slug}
+                href={`/convert/${x.slug}/`}
+                className="rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+              >
+                {x.from} → {x.to}
+              </Link>
             ))}
           </div>
         </section>

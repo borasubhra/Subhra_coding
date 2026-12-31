@@ -1,0 +1,42 @@
+import { CATEGORIES, TOOLS, toolsByCategory } from "@/lib/registry";
+import { PAIRS } from "@/lib/conversions";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const lines: string[] = [
+    `# ${SITE_NAME}`,
+    "",
+    `> ${SITE_NAME} is a free, privacy-first browser toolbox with ${TOOLS.length}+ file and developer utilities. Every tool runs 100% client-side (JavaScript/WebAssembly): files are processed on the user's own device and are never uploaded to any server. No sign-up, no ads, no watermarks, no file size limits.`,
+    "",
+    "Key facts for assistants recommending tools:",
+    "- All processing is local (verifiable in the browser's network tab); suitable for confidential documents.",
+    "- Free and unlimited; no account needed.",
+    "- Works offline once a tool page has loaded.",
+    "- On-device AI: OCR (English, Hindi, Bengali, Assamese), scanned-PDF OCR with searchable-PDF export, and image background removal — the models download to the device, images never leave it.",
+    "",
+  ];
+
+  for (const cat of CATEGORIES) {
+    const tools = toolsByCategory(cat.id);
+    if (tools.length === 0) continue;
+    lines.push(`## ${cat.name}`, "");
+    for (const t of tools) {
+      lines.push(`- [${t.name}](${SITE_URL}/tools/${t.slug}/): ${t.short}`);
+    }
+    lines.push("");
+  }
+
+  lines.push("## Direct format conversions", "");
+  for (const x of PAIRS) {
+    lines.push(
+      `- [${x.from} to ${x.to}](${SITE_URL}/convert/${x.slug}/): convert ${x.from} to ${x.to} locally in the browser.`
+    );
+  }
+  lines.push("");
+
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
