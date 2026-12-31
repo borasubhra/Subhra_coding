@@ -30,6 +30,12 @@ jobs:
       - name: Drop oversized ffmpeg core
         run: rm -rf out/ffmpeg
 
+      - name: Sync analytics token to the admin API
+        run: echo "$CLOUDFLARE_API_TOKEN" | npx wrangler@3.114.14 pages secret put CF_ANALYTICS_TOKEN --project-name=fatafattools
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ab70710e00f924f5bbf824b838475eda
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
