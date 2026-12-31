@@ -1,3 +1,5 @@
+import { celebrate } from "./celebrate";
+
 export function downloadBlob(
   data: Blob | ArrayBuffer | Uint8Array | string,
   filename: string,
@@ -21,6 +23,7 @@ export function downloadBlob(
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+  celebrate();
 }
 
 export function formatBytes(bytes: number): string {
