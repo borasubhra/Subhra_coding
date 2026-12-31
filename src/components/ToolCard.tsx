@@ -11,7 +11,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
     return (
       <Link
         href={`/tools/${tool.slug}/`}
-        className={`group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
+        className={`press group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
       >
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl ${a.chip}`}
@@ -32,7 +32,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
   return (
     <Link
       href={`/tools/${tool.slug}/`}
-      className={`group flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
+      className={`press group flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
     >
       <div className="flex items-center justify-between">
         <div

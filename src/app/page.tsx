@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TOOLS, getTool, toolsByCategory } from "@/lib/registry";
 import { NAV_GROUPS, POPULAR, toolsForGroup, accentForGroup } from "@/lib/nav";
 import { RecentTools } from "@/components/RecentTools";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/Motion";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolSearch } from "@/components/ToolSearch";
 
@@ -45,23 +46,25 @@ export default function Home() {
       {/* Popular tools */}
       <section className="py-6">
         <h2 className="text-2xl font-bold">🔥 Popular tools</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {popularTools.map((t) => (
-            <ToolCard key={t.slug} tool={t} compact />
+            <StaggerItem key={t.slug}>
+              <ToolCard tool={t} compact />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </section>
 
       {/* Category tiles */}
       <section className="py-8">
         <h2 className="text-2xl font-bold">Browse by category</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {NAV_GROUPS.map((g) => {
             const tools = toolsForGroup(g);
             const a = accentForGroup(g.slug);
             return (
+              <StaggerItem key={g.slug}>
               <Link
-                key={g.slug}
                 href={`/${g.slug}/`}
                 className={`group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
               >
@@ -79,9 +82,10 @@ export default function Home() {
                   View all {tools.length} →
                 </p>
               </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </section>
 
       {/* AI featured row */}
@@ -94,15 +98,18 @@ export default function Home() {
               anything.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {aiTools.map((t) => (
-              <ToolCard key={t.slug} tool={t} />
+              <StaggerItem key={t.slug}>
+                <ToolCard tool={t} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </section>
       )}
 
       {/* Trust section */}
+      <Reveal>
       <section className="my-12 rounded-2xl bg-slate-50 p-8 dark:bg-slate-900">
         <h2 className="text-center text-2xl font-bold">Why local tools?</h2>
         <div className="mt-6 grid gap-6 text-center sm:grid-cols-3">
@@ -140,6 +147,7 @@ export default function Home() {
           </Link>
         </p>
       </section>
+      </Reveal>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NAV_GROUPS, accentForGroup, getGroup, toolsForGroup } from "@/lib/nav";
 import { ToolCard } from "@/components/ToolCard";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -88,13 +89,16 @@ export default async function GroupPage({
         </div>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tools.map((t) => (
-          <ToolCard key={t.slug} tool={t} />
+          <StaggerItem key={t.slug}>
+            <ToolCard tool={t} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
 
       {g.faq.length > 0 && (
+        <Reveal>
         <section className="mt-14">
           <h2 className="text-xl font-bold">Frequently asked questions</h2>
           <div className="mt-4 space-y-4">
@@ -109,6 +113,7 @@ export default async function GroupPage({
             ))}
           </div>
         </section>
+        </Reveal>
       )}
 
       <section className="mt-14">

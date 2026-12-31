@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TOOLS, getTool, relatedTools, CATEGORIES } from "@/lib/registry";
 import { accentForTool, groupForTool, nextTools, toolIcon } from "@/lib/nav";
 import { RecentTracker } from "@/components/RecentTools";
+import { Reveal } from "@/components/Motion";
 import { pairsForTool } from "@/lib/conversions";
 import { ToolCard } from "@/components/ToolCard";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
@@ -126,7 +127,7 @@ export default async function ToolPage({
 
       {/* The tool itself */}
       <RecentTracker slug={tool.slug} />
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section className="anim-fade-up rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <ToolRenderer slug={tool.slug} />
       </section>
 
@@ -147,6 +148,7 @@ export default async function ToolPage({
       )}
 
       {/* How it works */}
+      <Reveal>
       <section className="mt-12">
         <h2 className="text-xl font-bold">How it works</h2>
         <ol className="mt-4 space-y-3">
@@ -160,9 +162,11 @@ export default async function ToolPage({
           ))}
         </ol>
       </section>
+      </Reveal>
 
       {/* FAQ */}
       {tool.faq.length > 0 && (
+        <Reveal>
         <section className="mt-12">
           <h2 className="text-xl font-bold">Frequently asked questions</h2>
           <div className="mt-4 space-y-4">
@@ -179,6 +183,7 @@ export default async function ToolPage({
             ))}
           </div>
         </section>
+        </Reveal>
       )}
 
       {/* Direct conversions */}
@@ -201,6 +206,7 @@ export default async function ToolPage({
 
       {/* Related */}
       {related.length > 0 && (
+        <Reveal>
         <section className="mt-12">
           <h2 className="text-xl font-bold">Related tools</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -209,6 +215,7 @@ export default async function ToolPage({
             ))}
           </div>
         </section>
+        </Reveal>
       )}
     </div>
   );

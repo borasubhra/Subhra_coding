@@ -24,3 +24,21 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ---------- motion polish ---------- */
+@keyframes ft-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ft-pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.anim-fade-up { animation: ft-fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop-in { animation: ft-pop-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.press:active { transform: scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up, .anim-pop-in { animation: none; }
+  .press:active { transform: none; }
+}
