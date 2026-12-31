@@ -12,7 +12,7 @@ export function SiteFooter() {
             <img src="/logo.png" alt="" className="h-7 w-7" />
             <span className="flex flex-col leading-none">
               <span>{SITE_NAME}</span>
-              <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.22em] text-amber-500">
+              <span className="mt-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
                 Smart Work
               </span>
             </span>
