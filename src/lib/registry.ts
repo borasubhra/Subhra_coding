@@ -1671,7 +1671,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "meeting-minutes",
     name: "Meeting Notes - Voice to Minutes (MoM)",
-    short: "Record or paste a meeting and get structured minutes: decisions, action items, owners.",
+    short: "One button records your meeting; press Stop and the minutes are ready - decisions, actions, owners.",
     description:
       "Turn a meeting into professional Minutes of Meeting in your browser. Capture speech live in Indian English, Hindi or Bengali (or paste any transcript), and the on-device engine extracts key discussion points, decisions, action items with owners and next steps - then downloads a clean MoM PDF. Nothing is stored or sent to any server.",
     category: "business",
@@ -1683,9 +1683,9 @@ export const TOOLS: Tool[] = [
       "transcript to action items",
     ],
     steps: [
-      "Enter the meeting title, date and attendees, then press Start listening (or paste a transcript).",
-      "Speak naturally - sentences like \"Rahul will share the report by Friday\" become action items with owners.",
-      "Press Generate minutes, review the sections, and download the MoM PDF or copy it as text.",
+      "Enter the title and attendees, press Start meeting recording, and just run your meeting.",
+      "Press Stop when it ends - the minutes are generated automatically, and the audio recording is yours to download.",
+      "Review decisions, action items and owners, then download the MoM PDF or copy it as text.",
     ],
     faq: [
       {

@@ -23,92 +23,134 @@ type SR = {
   onend: (() => void) | null;
 };
 
+const fmt = (s: number) =>
+  `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
 export default function MeetingNotes() {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
   const [attendees, setAttendees] = useState("");
   const [lang, setLang] = useState("en-IN");
   const [transcript, setTranscript] = useState("");
-  const [interim, setInterim] = useState("");
-  const [listening, setListening] = useState(false);
-  const [supported, setSupported] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [canRecord, setCanRecord] = useState(false);
+  const [hasSpeech, setHasSpeech] = useState(false);
+  const [audio, setAudio] = useState<Blob | null>(null);
   const [mom, setMom] = useState<MoM | null>(null);
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [copied, setCopied] = useState(false);
+
   const recRef = useRef<SR | null>(null);
   const keepGoing = useRef(false);
+  const mediaRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<BlobPart[]>([]);
+  const transcriptRef = useRef("");
+  transcriptRef.current = transcript;
 
   useEffect(() => {
     setDate(new Date().toISOString().slice(0, 10));
     const g = globalThis as Record<string, unknown>;
-    setSupported(Boolean(g.SpeechRecognition || g.webkitSpeechRecognition));
+    setHasSpeech(Boolean(g.SpeechRecognition || g.webkitSpeechRecognition));
+    setCanRecord(typeof navigator.mediaDevices?.getUserMedia === "function" && typeof MediaRecorder !== "undefined");
     return () => {
       keepGoing.current = false;
       recRef.current?.stop();
+      mediaRef.current?.state === "recording" && mediaRef.current.stop();
+      streamRef.current?.getTracks().forEach((t) => t.stop());
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const start = () => {
-    setError("");
+  useEffect(() => {
+    if (!recording) return;
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [recording]);
+
+  const startSpeech = () => {
     const g = globalThis as Record<string, unknown>;
     const Ctor = (g.SpeechRecognition || g.webkitSpeechRecognition) as (new () => SR) | undefined;
     if (!Ctor) return;
     const rec = new Ctor();
     rec.lang = lang;
     rec.continuous = true;
-    rec.interimResults = true;
+    rec.interimResults = false;
     rec.onresult = (e) => {
-      let interimText = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
         if (res.isFinal) {
           const text = res[0].transcript.trim();
-          if (text) {
+          if (text)
             setTranscript((p) => (p ? p.replace(/\s+$/, "") + (/[.!?]$/.test(p.trim()) ? " " : ". ") : "") + text);
-          }
-        } else {
-          interimText += res[0].transcript;
         }
       }
-      setInterim(interimText);
     };
-    rec.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-        setError("Microphone permission was denied — allow the mic in your browser's address bar, or paste the transcript below instead.");
-        keepGoing.current = false;
-        setListening(false);
-      }
+    rec.onerror = () => {
+      /* mic errors are reported by getUserMedia; keep quiet here */
     };
     rec.onend = () => {
-      // Chrome stops after silence — restart while the user hasn't pressed Stop
       if (keepGoing.current) {
         try {
           rec.start();
         } catch {
-          setListening(false);
+          /* tab lost focus etc. */
         }
-      } else {
-        setListening(false);
-        setInterim("");
       }
     };
     recRef.current = rec;
     keepGoing.current = true;
     rec.start();
-    setListening(true);
+  };
+
+  const start = async () => {
+    setError("");
+    setInfo("");
+    setMom(null);
+    setAudio(null);
+    setSeconds(0);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      chunksRef.current = [];
+      const mr = new MediaRecorder(stream);
+      mr.ondataavailable = (e) => e.data.size && chunksRef.current.push(e.data);
+      mr.onstop = () => setAudio(new Blob(chunksRef.current, { type: mr.mimeType || "audio/webm" }));
+      mr.start(1000);
+      mediaRef.current = mr;
+      startSpeech();
+      setRecording(true);
+    } catch {
+      setError("Microphone access was denied — allow the mic in your browser's address bar and try again.");
+    }
   };
 
   const stop = () => {
     keepGoing.current = false;
     recRef.current?.stop();
-    setListening(false);
-    setInterim("");
+    mediaRef.current?.state === "recording" && mediaRef.current.stop();
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    setRecording(false);
+    // give the speech engine a moment to flush the last sentence, then build the MoM
+    setTimeout(() => {
+      const words = transcriptRef.current.trim().split(/\s+/).filter(Boolean).length;
+      if (words >= 15) {
+        setMom(generateMoM(transcriptRef.current, attendees.split(",")));
+        setInfo("Minutes generated from the meeting. Review below — you can edit the transcript and regenerate.");
+      } else if (hasSpeech) {
+        setInfo("The recording is saved, but too little speech was captured for minutes. Speak closer to the mic, or paste a transcript below and press Generate.");
+      } else {
+        setInfo("Recording saved. This browser has no built-in speech engine — paste the transcript from your meeting app below, or use Chrome/Edge for automatic transcription.");
+      }
+    }, 900);
   };
 
   const generate = () => {
     setError("");
     if (transcript.trim().split(/\s+/).length < 15) {
-      setError("The transcript is very short — record or paste at least a few sentences first.");
+      setError("The transcript is very short — record the meeting or paste a few sentences first.");
       return;
     }
     setMom(generateMoM(transcript, attendees.split(",")));
@@ -119,6 +161,12 @@ export default function MeetingNotes() {
     await navigator.clipboard.writeText(momToText(mom, { title, date, attendees }));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
+  };
+
+  const downloadAudio = () => {
+    if (!audio) return;
+    const ext = audio.type.includes("ogg") ? "ogg" : "webm";
+    downloadBlob(audio, `${(title.trim() || "meeting").replace(/\s+/g, "-")}-recording.${ext}`, audio.type);
   };
 
   const downloadPdf = async () => {
@@ -178,6 +226,7 @@ export default function MeetingNotes() {
       `Meeting: ${clean(title) || "-"}`,
       `Date: ${clean(date) || "-"}`,
       `Attendees: ${clean(attendees) || "-"}`,
+      `Duration: ${seconds ? fmt(seconds) : "-"}`,
     ]) {
       page.drawText(line, { x: M, y: y - 10, size: 9.5, font: reg, color: gray });
       y -= 13;
@@ -216,6 +265,8 @@ export default function MeetingNotes() {
       </div>
     ) : null;
 
+  const capturedWords = transcript.trim() ? transcript.trim().split(/\s+/).length : 0;
+
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
@@ -233,42 +284,55 @@ export default function MeetingNotes() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {supported ? (
-          <>
-            <select aria-label="Transcription language" value={lang} onChange={(e) => setLang(e.target.value)} disabled={listening}
+      {/* One-button meeting flow */}
+      {canRecord && !recording && (
+        <div className="flex flex-wrap items-center gap-2">
+          {hasSpeech && (
+            <select aria-label="Meeting language" value={lang} onChange={(e) => setLang(e.target.value)}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm dark:border-slate-700 dark:bg-slate-900">
               {LANGS.map((l) => (
                 <option key={l.code} value={l.code}>{l.name}</option>
               ))}
             </select>
-            {!listening ? (
-              <Button onClick={start}>🎙️ Start listening</Button>
-            ) : (
-              <Button onClick={stop} variant="secondary">
-                <span className="mr-1.5 inline-block h-2 w-2 animate-pulse rounded-full bg-red-500" /> Stop
-              </Button>
-            )}
-          </>
-        ) : (
-          <p className="text-sm text-slate-500">
-            Live voice capture needs Chrome or Edge — on this browser, paste or type the transcript below.
-          </p>
-        )}
-      </div>
+          )}
+          <Button onClick={start}>⏺ Start meeting recording</Button>
+          {audio && (
+            <Button variant="secondary" onClick={downloadAudio}>⬇ Download recording ({fmt(seconds)})</Button>
+          )}
+        </div>
+      )}
 
-      <div className="space-y-1">
-        <Label>Transcript (editable)</Label>
-        <Textarea rows={8} value={transcript} onChange={(e) => setTranscript(e.target.value)} className="!font-sans"
-          placeholder={"Press Start and let the meeting run, or paste a transcript here…\nTip: say names — \"Rahul will share the report by Friday\" becomes an action item owned by Rahul."} />
-        {interim && <p className="text-sm italic text-slate-400">…{interim}</p>}
-      </div>
+      {recording && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950">
+          <div className="flex items-center gap-3">
+            <span className="inline-block h-3 w-3 animate-pulse rounded-full bg-red-500" />
+            <span className="font-mono text-xl font-bold">{fmt(seconds)}</span>
+            <span className="text-sm text-red-800 dark:text-red-200">
+              Recording — leave this tab open and run your meeting.
+              {hasSpeech ? ` Captured ${capturedWords} words so far.` : ""}
+            </span>
+          </div>
+          <Button onClick={stop} variant="secondary">⏹ Stop & generate minutes</Button>
+        </div>
+      )}
 
+      {!canRecord && (
+        <p className="text-sm text-slate-500">
+          This browser can&apos;t record audio — paste the meeting transcript below instead.
+        </p>
+      )}
+
+      {info && (
+        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-900 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-100">
+          {info}{" "}
+          {audio && (
+            <button onClick={downloadAudio} className="font-medium underline">
+              Download the audio ({fmt(seconds)})
+            </button>
+          )}
+        </div>
+      )}
       <ErrorBox>{error}</ErrorBox>
-
-      <Button onClick={generate} disabled={!transcript.trim()}>
-        🧠 Generate minutes
-      </Button>
 
       {mom && (
         <div className="space-y-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/40">
@@ -283,14 +347,29 @@ export default function MeetingNotes() {
           <div className="flex flex-wrap gap-2 pt-1">
             <Button onClick={downloadPdf}>Download MoM PDF</Button>
             <Button variant="secondary" onClick={copyText}>{copied ? "✓ Copied" : "Copy as text"}</Button>
+            {audio && <Button variant="secondary" onClick={downloadAudio}>Download recording</Button>}
           </div>
         </div>
       )}
 
+      <details open={!canRecord || !hasSpeech}>
+        <summary className="cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-300">
+          ✎ View / edit transcript {capturedWords ? `(${capturedWords} words)` : "— or paste one from Teams / Meet / Zoom"}
+        </summary>
+        <div className="mt-2 space-y-2">
+          <Textarea rows={7} value={transcript} onChange={(e) => setTranscript(e.target.value)} className="!font-sans"
+            placeholder={"Paste a transcript here, or record above.\nTip: sentences like \"Rahul will share the report by Friday\" become action items owned by Rahul."} />
+          <Button variant="secondary" onClick={generate} disabled={!transcript.trim()}>
+            🧠 {mom ? "Regenerate minutes" : "Generate minutes"}
+          </Button>
+        </div>
+      </details>
+
       <p className="text-xs text-slate-400">
-        Minutes are generated 100% on your device. Live voice capture uses your browser&apos;s built-in
-        speech engine (in Chrome, Google may process the audio to transcribe it) — for a fully offline
-        flow, paste a transcript instead. Nothing is ever sent to FatafatTools.
+        Minutes are generated 100% on your device, and the audio recording stays on it too. During
+        recording, your browser&apos;s built-in speech engine transcribes quietly in the background (in
+        Chrome, Google may process the audio for transcription) — for a fully offline flow, paste a
+        transcript instead. Nothing is ever sent to FatafatTools.
       </p>
     </div>
   );
