@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ldJson } from "@/lib/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NAV_GROUPS, accentForGroup, getGroup, toolsForGroup } from "@/lib/nav";
@@ -64,7 +65,7 @@ export default async function GroupPage({
     <div className="mx-auto max-w-6xl px-4 py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }}
       />
 
       <nav className="mb-6 text-sm text-slate-500">

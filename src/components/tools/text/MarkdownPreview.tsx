@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { Button, CopyButton, Textarea } from "@/components/ui";
 import { downloadBlob } from "@/lib/download";
@@ -19,13 +20,17 @@ Write on the **left**, preview on the *right*.
 export default function MarkdownPreview() {
   const [md, setMd] = useState(SAMPLE);
 
-  const html = useMemo(() => {
+  const raw = useMemo(() => {
     try {
       return marked.parse(md, { async: false }) as string;
     } catch {
       return "";
     }
   }, [md]);
+  // Sanitize the live preview so pasted markdown can't run scripts; the
+  // downloaded HTML uses the same sanitized output.
+  const [html, setHtml] = useState("");
+  useEffect(() => setHtml(DOMPurify.sanitize(raw)), [raw]);
 
   return (
     <div className="space-y-4">

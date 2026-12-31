@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ldJson } from "@/lib/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UNIT_PAIRS, convertUnit, findUnit, getUnitPair } from "@/lib/units";
@@ -74,7 +75,7 @@ export default async function UnitPairPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqJsonLd) }} />
       <nav className="mb-6 text-sm text-slate-500">
         <Link href="/" className="hover:text-indigo-600">Home</Link> /{" "}
         <Link href="/tools/unit-converter/" className="hover:text-indigo-600">Unit Converter</Link> /{" "}

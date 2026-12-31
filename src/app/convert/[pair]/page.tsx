@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ldJson } from "@/lib/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PAIRS, getPair, pairFaq, pairTool, pairsForTool } from "@/lib/conversions";
@@ -59,7 +60,7 @@ export default async function ConversionPage({
     <div className="mx-auto max-w-4xl px-4 py-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: ldJson(faqJsonLd) }}
       />
 
       <nav className="mb-6 text-sm text-slate-500">
