@@ -1697,6 +1697,10 @@ export const TOOLS: Tool[] = [
         a: "FatafatTools never receives it. Live capture uses your browser's built-in speech engine - in Chrome, Google may process audio for transcription. For a fully offline flow, paste a transcript instead; minutes generation itself is 100% on-device.",
       },
       {
+        q: "Can I transcribe an existing recording?",
+        a: "Yes - press Transcribe an audio file and pick an .mp3, .wav, .m4a or .webm. A quantized Whisper AI model (about 45MB, downloaded once and cached) transcribes it entirely on your device in a background worker, then the minutes are generated automatically. Unlike live capture, this path sends nothing to any speech service.",
+      },
+      {
         q: "Which languages work for voice capture?",
         a: "Indian English, Hindi and Bengali (plus US English) in Chrome and Edge. The minutes extraction works best on English transcripts.",
       },
