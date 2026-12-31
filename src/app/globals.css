@@ -104,3 +104,23 @@ body {
   0% { transform: translate(0, 0) rotate(0); opacity: 1; }
   100% { transform: translate(var(--dx), calc(var(--dy) + 90px)) rotate(var(--rot)); opacity: 0; }
 }
+
+/* --- Animated tool icons & floating accents --- */
+@keyframes ft-icon-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.22) rotate(-10deg); }
+  60% { transform: scale(1.12) rotate(8deg); }
+  100% { transform: scale(1.12) rotate(0deg); }
+}
+.group:hover .tool-icon,
+a:hover > .tool-icon {
+  animation: ft-icon-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ft-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.anim-float { animation: ft-float 3.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .tool-icon, a:hover > .tool-icon, .anim-float { animation: none; }
+}

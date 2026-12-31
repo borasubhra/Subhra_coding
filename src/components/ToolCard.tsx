@@ -16,7 +16,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl ${a.chip}`}
         >
-          {icon}
+          <span className="tool-icon inline-block">{icon}</span>
         </div>
         <div className="min-w-0">
           <div
@@ -38,7 +38,7 @@ export function ToolCard({ tool, compact = false }: { tool: Tool; compact?: bool
         <div
           className={`flex h-10 w-10 items-center justify-center rounded-lg text-xl ${a.chip}`}
         >
-          {icon}
+          <span className="tool-icon inline-block">{icon}</span>
         </div>
         {tool.category === "ai" && (
           <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-700 dark:bg-violet-900 dark:text-violet-300">

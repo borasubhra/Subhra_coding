@@ -45,6 +45,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Value band: what it is + why it makes you faster, in one glance */}
+      <Reveal>
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="grid gap-5 text-center sm:grid-cols-4">
+            <div>
+              <div className="anim-float text-3xl">🔒</div>
+              <h2 className="mt-2 text-sm font-semibold">100% private</h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Files are processed on your device — never uploaded.
+              </p>
+            </div>
+            <div>
+              <div className="anim-float text-3xl" style={{ animationDelay: "0.4s" }}>⚡</div>
+              <h2 className="mt-2 text-sm font-semibold">Fatafat fast</h2>
+              <p className="mt-1 text-xs text-slate-500">
+                No upload queues. Drop a file, get the result in seconds.
+              </p>
+            </div>
+            <div>
+              <div className="anim-float text-3xl" style={{ animationDelay: "0.8s" }}>🧰</div>
+              <h2 className="mt-2 text-sm font-semibold">One tab, every tool</h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Press <kbd className="rounded border border-slate-300 px-1 dark:border-slate-700">/</kbd>{" "}
+                to search {TOOLS.length} tools; smart next-step suggestions chain them.
+              </p>
+            </div>
+            <div>
+              <div className="anim-float text-3xl" style={{ animationDelay: "1.2s" }}>💸</div>
+              <h2 className="mt-2 text-sm font-semibold">Free forever</h2>
+              <p className="mt-1 text-xs text-slate-500">
+                No sign-up, no watermarks, no limits — even the on-device AI.
+              </p>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
       <RecentTools />
 
       {/* Popular tools */}
@@ -125,37 +162,20 @@ export default function Home() {
         </section>
       </Reveal>
 
-      {/* Trust section */}
+      {/* Vision */}
       <Reveal>
-      <section className="my-12 rounded-2xl bg-slate-50 p-8 dark:bg-slate-900">
-        <h2 className="text-center text-2xl font-bold">Why local tools?</h2>
-        <div className="mt-6 grid gap-6 text-center sm:grid-cols-3">
-          <div>
-            <div className="text-3xl">🔒</div>
-            <h3 className="mt-2 font-semibold">Truly private</h3>
-            <p className="mt-1 text-sm text-slate-500">
-              Files are processed by your own browser. Open DevTools and watch:
-              zero network uploads.
-            </p>
-          </div>
-          <div>
-            <div className="text-3xl">⚡</div>
-            <h3 className="mt-2 font-semibold">Instant</h3>
-            <p className="mt-1 text-sm text-slate-500">
-              No upload / queue / download round-trip. Processing starts the
-              moment you drop a file.
-            </p>
-          </div>
-          <div>
-            <div className="text-3xl">💸</div>
-            <h3 className="mt-2 font-semibold">Free forever</h3>
-            <p className="mt-1 text-sm text-slate-500">
-              No servers crunching your files means no costs to pass on. No
-              ads, no accounts, no limits.
-            </p>
-          </div>
-        </div>
-        <p className="mt-6 text-center">
+      <section className="my-12 rounded-2xl bg-slate-50 p-8 text-center dark:bg-slate-900">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="FatafatTools" className="mx-auto h-12 w-12 rounded-xl" />
+        <h2 className="mt-4 text-2xl font-bold">Our vision</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
+          Everyday file work shouldn&apos;t cost money, time or privacy. Whether
+          it&apos;s a 50KB form photo, a scanned Hindi document or a confidential
+          contract, your own device can do the job — <em>fatafat</em>, for free,
+          with your files never leaving your hands. That&apos;s the web we&apos;re
+          building, one tool at a time.
+        </p>
+        <p className="mt-5">
           <Link
             href="/all-tools/"
             className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
