@@ -26,6 +26,14 @@ export function SiteFooter() {
             </li>
             <li>
               <Link
+                href="/guides/"
+                className="text-sm text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400"
+              >
+                Guides
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/about/"
                 className="text-sm text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400"
               >

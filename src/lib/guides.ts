@@ -1,0 +1,523 @@
+/**
+ * SEO guides: long-form how-to pages that answer real searches and funnel
+ * readers into the tools. Pure data — rendered by /guides and /guides/[slug].
+ */
+
+export interface GuideSection {
+  h2: string;
+  paras?: string[];
+  list?: string[];
+  tip?: string;
+  /** tool slugs to show as CTA cards after this section */
+  tools?: string[];
+}
+
+export interface Guide {
+  slug: string;
+  title: string; // H1 + <title>
+  description: string; // meta description + card blurb
+  icon: string;
+  updated: string; // ISO date
+  minutes: number; // reading time
+  intro: string[];
+  sections: GuideSection[];
+  faq: { q: string; a: string }[];
+  /** primary tools, shown in the closing CTA */
+  tools: string[];
+}
+
+export const GUIDES: Guide[] = [
+  {
+    slug: "compress-pdf-to-100kb",
+    title: "How to Compress a PDF to 100KB or Less (Free, No Upload)",
+    description:
+      "Step-by-step guide to shrinking a PDF under 100KB for email, government portals and job applications — free, in your browser, with nothing uploaded.",
+    icon: "🗜️",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "Portals for exams, visas, bank KYC and job applications routinely demand PDFs under 100KB — or 200KB, or 500KB — and reject anything bigger with a vague error. The fix is compression, and you do not need to install software or upload your document to a stranger's server to do it.",
+      "This guide shows exactly how to hit a size target, why PDFs get bloated in the first place, and what to do when a file refuses to shrink.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Compress the PDF in your browser",
+        paras: [
+          "Open the Compress PDF tool, drop your file in, and pick a compression level. The tool re-encodes the images inside your PDF (usually the real culprit) at a lower quality and strips redundant data. Processing happens on your own device — important when the PDF is an ID, a bank statement or a signed contract.",
+        ],
+        list: [
+          "Medium compression typically cuts a scanned PDF by 60–80% with no visible difference on screen.",
+          "Strong compression is the one to use for sub-100KB targets; text stays sharp because text is not an image.",
+          "Check the before/after size shown, then download.",
+        ],
+        tools: ["compress-pdf"],
+      },
+      {
+        h2: "Step 2: If it's still too big, shrink the source images",
+        paras: [
+          "A 5-page scan at 300 DPI simply contains more pixels than 100KB can hold. In that case, compress the page images before they become a PDF: convert the PDF to images, compress each image to a KB target, and rebuild the PDF.",
+          "Our Compress Image to KB tool is built for exactly this — you type the target (say 25KB per page) and it finds the quality setting for you.",
+        ],
+        tools: ["pdf-to-images", "compress-image-to-kb", "images-to-pdf"],
+      },
+      {
+        h2: "Step 3: Remove pages you don't need",
+        paras: [
+          "Portals usually want specific pages, not the whole document. Extracting just the needed pages before compressing often gets you under the limit without any quality loss at all.",
+        ],
+        tools: ["extract-pdf-pages"],
+      },
+      {
+        h2: "Why your PDF is so large",
+        list: [
+          "Scans saved at 300+ DPI when 120–150 DPI is plenty for reading.",
+          "Phone photos embedded at full 12-megapixel resolution.",
+          "Hidden duplicate fonts and metadata added by editing apps.",
+          "Pages that are images of text instead of actual text.",
+        ],
+        tip: "Scanning fresh? Set your scanner app to 150 DPI grayscale for documents — files come out 5–10× smaller before you compress anything.",
+      },
+    ],
+    faq: [
+      {
+        q: "Will compressing make my PDF unreadable?",
+        a: "Text in a true PDF never blurs — compression only affects embedded images. For scanned documents, medium compression is usually indistinguishable on screen; only very strong compression shows artifacts.",
+      },
+      {
+        q: "Is it safe to compress an Aadhaar card or bank statement PDF here?",
+        a: "Yes — the compression runs in your own browser. The file is never uploaded; you can verify in your browser's network tab.",
+      },
+      {
+        q: "The portal wants 50KB. Possible?",
+        a: "For 1–2 pages, yes: extract only the required pages, convert to images, compress each to ~20KB, rebuild the PDF. Beyond a few pages, 50KB requires visibly reduced quality.",
+      },
+    ],
+    tools: ["compress-pdf", "compress-image-to-kb", "extract-pdf-pages"],
+  },
+  {
+    slug: "dpdp-compliance-checklist",
+    title: "DPDP Act Compliance Checklist for Small Businesses (2026)",
+    description:
+      "A practical checklist for India's Digital Personal Data Protection Act: what counts as personal data, the seven duties every business has, children's data rules, and how to sanitize files before sharing them.",
+    icon: "🛡️",
+    updated: "2026-12-31",
+    minutes: 7,
+    intro: [
+      "India's Digital Personal Data Protection Act, 2023 (DPDP Act) applies to practically every business that handles customer information digitally — including small firms, agencies, schools and clinics. With the DPDP Rules now notified, enforcement is no longer theoretical, and penalties scale up to ₹250 crore for serious security failures.",
+      "This checklist translates the Act's language into actions a small business can actually take this quarter. It is practical guidance, not legal advice — for high-stakes decisions, involve a lawyer.",
+    ],
+    sections: [
+      {
+        h2: "First: know what counts as personal data (s.2(t))",
+        paras: [
+          "Any data about an identifiable individual: names, phone numbers, emails, addresses, Aadhaar/PAN/voter ID numbers, dates of birth, bank details, photos, even an IP address. Combinations matter too — a PIN code plus a date of birth plus a phone number can identify someone even without a name.",
+        ],
+      },
+      {
+        h2: "The core duties, in plain words",
+        list: [
+          "Consent (s.6): collect data only after a clear, specific, informed request — no pre-ticked boxes, no bundled consent.",
+          "Purpose limitation (s.4): use the data only for the purpose you stated. Marketing to a list collected 'for delivery updates' violates this.",
+          "Data minimisation: collect only what the purpose needs. A pizza order does not need a date of birth.",
+          "Security safeguards (s.8(5)): take reasonable measures — encryption, access control, and sanitizing files before they leave your organisation.",
+          "Breach notification (s.8(6)): inform the Data Protection Board and affected users of a personal data breach.",
+          "Erasure (s.8(7)): delete personal data once the purpose is served or consent is withdrawn — including from backups and spreadsheets on laptops.",
+          "Grievance officer (s.8(10)): publish a working contact for data questions and answer them.",
+        ],
+      },
+      {
+        h2: "Children's data is special (s.9)",
+        paras: [
+          "For anyone under 18 you need verifiable parental consent, and you may not track children, profile them or target ads at them. If your customer spreadsheets contain dates of birth, check them: one 16-year-old in a marketing list is a section 9 problem.",
+        ],
+        tip: "Our DPDP sanitizer parses DOB columns in your files and flags records belonging to minors automatically.",
+        tools: ["dpdp-sanitizer"],
+      },
+      {
+        h2: "The habit that prevents most leaks: sanitize before sharing",
+        paras: [
+          "Most small-business data exposure is mundane: a customer spreadsheet mailed to a vendor, a KYC scan pasted into a chat with an AI assistant, a database export attached to a support ticket. Each of those is 'processing' under the Act, and each is avoidable.",
+          "Before any file leaves your organisation, strip or mask what the recipient does not need. The DPDP Data Sanitizer finds Aadhaar, PAN, GSTIN, phone numbers, emails, account numbers and more (with real checksum validation), lets you redact, mask or pseudonymize each one, and gives you a section-mapped audit report as evidence of your s.8(5) safeguards — all in your browser, so the sensitive file itself never goes anywhere.",
+        ],
+        tools: ["dpdp-sanitizer"],
+      },
+      {
+        h2: "Your 30-minute starter audit",
+        list: [
+          "List every place customer data lives: billing software, Excel sheets, WhatsApp, email, paper forms.",
+          "Delete exports and backups you no longer need (s.8(7) duty — and less to leak).",
+          "Lock spreadsheets that must stay: password-protect them and limit who can open them.",
+          "Pick one person as grievance contact and put their email on your website.",
+          "Make 'sanitize before sending' the rule for any file that leaves the company.",
+        ],
+        tools: ["protect-pdf"],
+      },
+    ],
+    faq: [
+      {
+        q: "Does the DPDP Act apply to my 5-person business?",
+        a: "Yes, if you process personal data digitally. Some obligations are heavier for 'Significant Data Fiduciaries', but consent, security, erasure and grievance duties apply to everyone.",
+      },
+      {
+        q: "What are the penalties?",
+        a: "Up to ₹250 crore for failing to take reasonable security safeguards, ₹200 crore for children's-data violations, and other slabs for lesser breaches — per instance, decided by the Data Protection Board.",
+      },
+      {
+        q: "Can I keep using customer data collected before the Act?",
+        a: "Yes, but you must notify those users as soon as practicable about the data you hold and its purpose, and honor withdrawal and erasure requests.",
+      },
+    ],
+    tools: ["dpdp-sanitizer", "protect-pdf", "excel-to-csv"],
+  },
+  {
+    slug: "passport-photo-at-home",
+    title: "Make a Passport-Size Photo at Home (India Specs, Free)",
+    description:
+      "Turn a phone photo into a compliant passport-size photo: exact Indian dimensions, white background, correct head size, and a printable sheet — free and private.",
+    icon: "🪪",
+    updated: "2026-12-31",
+    minutes: 5,
+    intro: [
+      "Studio passport photos cost ₹100–300 and a trip; your phone camera is more than good enough. What actually matters is meeting the specification: size, background, head position and file size. Here's how to get all four right at home.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Take the right source photo",
+        list: [
+          "Stand facing a window (soft, even light) — not under a ceiling bulb.",
+          "Neutral expression, both ears visible where required, no glasses glare.",
+          "Have someone shoot from chest height, 1.5–2 metres away — selfies distort faces.",
+          "Any background works: you'll replace it in the next step.",
+        ],
+      },
+      {
+        h2: "Step 2: Get a pure white background",
+        paras: [
+          "Indian passport, visa, PAN and most exam forms demand a plain white or off-white background. Instead of hunting for a white wall, remove the background with on-device AI and let the tool fill it white — the photo never leaves your phone or computer.",
+        ],
+        tools: ["background-remover"],
+      },
+      {
+        h2: "Step 3: Crop to the exact size",
+        paras: [
+          "The Passport Photo Maker crops to Indian passport spec (51×51mm / 2×2 inch, face 70–80% of height) and other common sizes, positions the head correctly, and can lay out a 4×6 inch printable sheet with 6–8 copies — the same sheet photo studios charge for.",
+        ],
+        tools: ["passport-photo"],
+      },
+      {
+        h2: "Step 4: Hit the upload size limit",
+        paras: [
+          "Government portals typically demand 10–50KB for the photo and 4–30KB for the signature. Compress the final JPG to the exact KB target the portal states.",
+        ],
+        tools: ["compress-image-to-kb"],
+      },
+    ],
+    faq: [
+      {
+        q: "Which size does an Indian passport need?",
+        a: "51mm × 51mm (2×2 inch), colour, white background, face covering 70–80% of the frame, neutral expression. The Passport Photo Maker's India preset matches this.",
+      },
+      {
+        q: "Can I use this for OCI, US visa or PAN card photos?",
+        a: "Yes — US visa uses the same 2×2 inch spec; the tool also has presets for other common sizes, and custom dimensions for anything else.",
+      },
+      {
+        q: "Is the AI background removal private?",
+        a: "Yes. The model downloads to your device and runs there; the photo is never uploaded.",
+      },
+    ],
+    tools: ["passport-photo", "background-remover", "compress-image-to-kb"],
+  },
+  {
+    slug: "image-size-for-govt-forms",
+    title: "Resize a Photo or Signature to 20KB–50KB for Government Forms",
+    description:
+      "SSC, UPSC, banking and university portals demand photos between 20KB and 50KB and signatures as small as 10KB. Here's how to hit any KB target exactly, free and offline.",
+    icon: "📐",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "Every Indian government and exam portal has its own upload rules — '20KB to 50KB, JPG, 200×230 pixels' — and rejects anything else. Normal photo editors let you change quality blindly until you get lucky. The faster way: tools that target the KB number directly.",
+    ],
+    sections: [
+      {
+        h2: "Photos: compress to the exact KB range",
+        paras: [
+          "Open Compress Image to KB, drop the photo, type the upper limit (e.g. 50KB, or a touch under like 48KB), and download. The tool searches for the best quality that fits your number, so you keep maximum sharpness.",
+        ],
+        tools: ["compress-image-to-kb"],
+      },
+      {
+        h2: "When the portal also fixes pixel dimensions",
+        paras: [
+          "Many forms specify pixels too — 200×230 for photos, 140×60 for signatures are common SSC/IBPS values. Resize to those pixels first, then compress to the KB target. Doing it in this order preserves the most quality.",
+        ],
+        tools: ["resize-image", "compress-image-to-kb"],
+      },
+      {
+        h2: "Signatures: scan with your phone",
+        list: [
+          "Sign with a black or blue pen on plain white paper.",
+          "Photograph it from directly above in good light.",
+          "Crop tightly to the signature, resize to the stated pixels, compress to the KB limit.",
+        ],
+        tip: "If the portal wants a specific format (JPG vs PNG), convert it — PNG signatures are often 3–4× larger than JPG at the same size.",
+        tools: ["convert-image"],
+      },
+      {
+        h2: "Common portal requirements (quick reference)",
+        list: [
+          "SSC: photo 20–50KB (200×230px), signature 10–20KB (140×60px).",
+          "IBPS/SBI: photo 20–50KB (200×230px), signature 10–20KB (140×60px), thumb impression 20–50KB.",
+          "UPSC: photo & signature 20KB–300KB each, 350×350 to 1000×1000px.",
+          "Passport Seva: photo up to 1MB, 4.5×3.5cm.",
+          "Always re-check your year's notification — limits change.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why does the portal keep rejecting my file even at the right KB?",
+        a: "Usually the pixel dimensions or format are wrong, not the size. Match all three: format (JPG/PNG), pixels, and KB range.",
+      },
+      {
+        q: "Is a 20KB photo going to look terrible?",
+        a: "At 200×230 pixels, 20KB is plenty — that's a small image. Resize to the required pixels first and the quality will look fine.",
+      },
+    ],
+    tools: ["compress-image-to-kb", "resize-image", "convert-image"],
+  },
+  {
+    slug: "extract-text-from-image",
+    title: "Extract Text from Images in Hindi, Bengali, Assamese & English (Free OCR)",
+    description:
+      "Turn photos, screenshots and scans into editable text with on-device OCR that reads English, Hindi, Bengali and Assamese — nothing uploaded, no sign-up.",
+    icon: "🔎",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "Retyping a printed page or a screenshot is wasted time. OCR (optical character recognition) does it in seconds — and modern OCR runs entirely inside your browser, which matters when the document is a contract, a certificate or anything you'd rather not upload to an unknown server.",
+    ],
+    sections: [
+      {
+        h2: "For photos and screenshots",
+        paras: [
+          "Open Image to Text, choose the language (English, Hindi, Bengali or Assamese — a rarity among free OCR tools), and drop the image. The recognition model downloads to your device on first use and runs locally; you get selectable, copyable text plus a confidence score.",
+        ],
+        list: [
+          "Shoot straight-on, fill the frame with the text, avoid shadows.",
+          "Higher-contrast images (dark text, light paper) read dramatically better.",
+          "For two-column layouts, crop each column and run them separately.",
+        ],
+        tools: ["image-to-text"],
+      },
+      {
+        h2: "For scanned PDFs",
+        paras: [
+          "A scanned PDF is just images in a wrapper — you can't search or copy from it. PDF OCR reads every page and gives you the full text; it can also rebuild the file as a searchable PDF, where an invisible text layer sits behind the scan so Ctrl+F and copy-paste work while the document looks unchanged.",
+        ],
+        tools: ["pdf-ocr"],
+      },
+      {
+        h2: "After extraction: clean up and reuse",
+        list: [
+          "Count words or characters for forms with limits.",
+          "Fix letter case in one click (UPPERCASE ↔ Title Case).",
+          "Have the text read aloud to proof it against the original.",
+        ],
+        tools: ["word-counter", "case-converter", "text-to-speech"],
+      },
+    ],
+    faq: [
+      {
+        q: "How accurate is it for Hindi and Bengali?",
+        a: "On clean print (books, letters, certificates), accuracy is high. Handwriting, decorative fonts and low-light photos reduce it — a sharper, straighter photo is the biggest single improvement you can make.",
+      },
+      {
+        q: "Is anything uploaded?",
+        a: "No. The OCR engine (Tesseract compiled to WebAssembly) and its language models run in your browser. Your images never leave your device.",
+      },
+      {
+        q: "Can it read Assamese?",
+        a: "Yes — Assamese is a first-class language option, which almost no free online OCR offers.",
+      },
+    ],
+    tools: ["image-to-text", "pdf-ocr", "word-counter"],
+  },
+  {
+    slug: "pdf-to-word-free",
+    title: "Convert PDF to Word Free — Without Uploading Your Document",
+    description:
+      "Turn a PDF into an editable .docx in your browser, what converts well vs. what doesn't, and how to handle scanned PDFs with OCR first.",
+    icon: "📝",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "The top search results for 'PDF to Word' are upload services: your contract or offer letter goes to their server, with a privacy policy you'll never read. For most documents that trade-off is unnecessary — conversion can happen right in your browser.",
+    ],
+    sections: [
+      {
+        h2: "The 60-second conversion",
+        paras: [
+          "Open PDF to Word, drop the file, download the .docx. The tool reads each page's real text (not a picture of it), reconstructs paragraphs and headings, and builds a Word file you can edit anywhere — Word, Google Docs, LibreOffice.",
+        ],
+        tools: ["pdf-to-word"],
+      },
+      {
+        h2: "What converts well — and what to expect",
+        list: [
+          "Letters, reports, articles: near-perfect text with paragraphs intact.",
+          "Multi-column layouts: text arrives in reading order, but you'll re-flow columns yourself.",
+          "Tables: content comes through; intricate borders may need a touch-up.",
+          "Forms with boxes and lines: expect to rebuild layout — PDFs store position, not structure.",
+        ],
+      },
+      {
+        h2: "Scanned PDF? OCR it first",
+        paras: [
+          "If you can't select text in your PDF viewer, it's a scan — there is no text to convert yet. Run it through PDF OCR first (English, Hindi, Bengali, Assamese), then convert the result, or just copy the recognized text straight into Word.",
+        ],
+        tools: ["pdf-ocr"],
+      },
+      {
+        h2: "Going the other way",
+        paras: [
+          "Finished editing? Word to PDF rebuilds a clean, universally readable PDF — same privacy, nothing uploaded.",
+        ],
+        tools: ["word-to-pdf"],
+      },
+    ],
+    faq: [
+      {
+        q: "Will my formatting be identical?",
+        a: "Text, paragraphs and basic styling convert faithfully. Complex magazine-style layouts won't be pixel-identical — that's true of every converter, because PDF stores printed positions, not document structure.",
+      },
+      {
+        q: "Is there a page or size limit?",
+        a: "No artificial limits — processing power is your own device's. Very large files simply take longer.",
+      },
+    ],
+    tools: ["pdf-to-word", "pdf-ocr", "word-to-pdf"],
+  },
+  {
+    slug: "merge-organize-pdf",
+    title: "Merge, Reorder and Number PDF Pages — the Clean Way",
+    description:
+      "Combine multiple PDFs into one professional document: merge files, drag pages into order, delete extras, add page numbers and a watermark — all offline in your browser.",
+    icon: "🧩",
+    updated: "2026-12-31",
+    minutes: 4,
+    intro: [
+      "Submitting a tender, a visa application or a project report usually means turning a folder of PDFs into one tidy document, in the right order, with page numbers. Here's the clean workflow — no installs, no uploads, no watermark-stamped trial software.",
+    ],
+    sections: [
+      {
+        h2: "Step 1: Merge the files",
+        paras: [
+          "Drop all your PDFs into Merge PDF, drag them into the right order, and combine. File order is preserved exactly as you arrange it.",
+        ],
+        tools: ["merge-pdf"],
+      },
+      {
+        h2: "Step 2: Fix the pages",
+        paras: [
+          "Open the merged file in the PDF Editor to see every page as a thumbnail: drag to reorder, rotate the sideways scans, delete blank or duplicate pages. This visual pass catches the mistakes that make applications look careless.",
+        ],
+        tools: ["pdf-editor"],
+      },
+      {
+        h2: "Step 3: Add page numbers",
+        paras: [
+          "Reviewers expect 'page 4 of 12' to mean something. Add Page Numbers stamps clean numbering in your chosen corner and format.",
+        ],
+        tools: ["pdf-page-numbers"],
+      },
+      {
+        h2: "Optional: watermark and protect",
+        paras: [
+          "Sharing a draft or something confidential? Stamp a diagonal DRAFT or CONFIDENTIAL watermark, and password-protect the final file before it goes out.",
+        ],
+        tools: ["pdf-watermark", "protect-pdf"],
+      },
+    ],
+    faq: [
+      {
+        q: "Does merging reduce quality?",
+        a: "No — pages are copied into the new file untouched. If you also need the result smaller, compress it as a final step.",
+      },
+      {
+        q: "Can I merge 50 files at once?",
+        a: "Yes. Everything runs on your device, so the only limit is your computer's memory — far beyond what upload services allow on free tiers.",
+      },
+    ],
+    tools: ["merge-pdf", "pdf-editor", "pdf-page-numbers"],
+  },
+  {
+    slug: "free-resume-pdf",
+    title: "Make a Clean, ATS-Friendly Resume PDF — Free, No Sign-Up",
+    description:
+      "Build a professional single-page resume PDF in your browser: what ATS-friendly actually means, what to include, and how to keep the file lean for job portals.",
+    icon: "📋",
+    updated: "2026-12-31",
+    minutes: 5,
+    intro: [
+      "Most 'free resume builders' charge at the download button or stamp a watermark. And over-designed templates backfire anyway: applicant tracking systems (ATS) read resumes as text, and two-column graphics-heavy layouts confuse them. A clean single-column PDF wins on both fronts.",
+    ],
+    sections: [
+      {
+        h2: "Build it in the browser",
+        paras: [
+          "The Resume Builder gives you a live preview as you type: contact details, a summary, experience with bullet points, education and skills. It generates a real text-based PDF (not an image), which is exactly what ATS systems parse best. Your draft autosaves locally in your browser — nothing is sent anywhere.",
+        ],
+        tools: ["resume-builder"],
+      },
+      {
+        h2: "What ATS-friendly means in practice",
+        list: [
+          "Single column, standard section headings (Experience, Education, Skills).",
+          "Real text, not graphics — no photos, icons, charts or text boxes.",
+          "Simple bullet points starting with verbs: built, led, reduced, shipped.",
+          "Dates in a consistent format; no headers/footers carrying key info.",
+        ],
+      },
+      {
+        h2: "Content that gets interviews",
+        list: [
+          "Lead each bullet with the result: 'Cut report preparation time 40% by automating exports' beats 'Responsible for reports'.",
+          "Mirror the job posting's keywords where they're honestly true — ATS matching is largely keyword matching.",
+          "One page for under ~8 years of experience; recruiters skim in seconds.",
+        ],
+      },
+      {
+        h2: "Before you upload it",
+        paras: [
+          "Job portals often cap resume uploads at 500KB–1MB. A text-based PDF sails under that, but if you've added anything heavy, compress it. Sending to a specific company? Consider a quick personalised cover note — then PDF it the same way.",
+        ],
+        tools: ["compress-pdf", "word-to-pdf"],
+      },
+    ],
+    faq: [
+      {
+        q: "Is the resume builder really free?",
+        a: "Completely — no account, no watermark, unlimited downloads. The PDF is generated by your own browser.",
+      },
+      {
+        q: "Where is my resume data stored?",
+        a: "Only in your browser's local storage on your device, so you can come back and edit. It is never uploaded; clearing browser data removes it.",
+      },
+      {
+        q: "Should I add a photo?",
+        a: "For India, US and UK applications: no — ATS systems can't read it and many recruiters prefer no photo. (Photos are customary in some EU and Gulf markets; know your market.)",
+      },
+    ],
+    tools: ["resume-builder", "compress-pdf"],
+  },
+];
+
+export function getGuide(slug: string): Guide | undefined {
+  return GUIDES.find((g) => g.slug === slug);
+}
+
+export function relatedGuides(guide: Guide, n = 3): Guide[] {
+  return GUIDES.filter((g) => g.slug !== guide.slug).slice(0, n);
+}
