@@ -13,6 +13,7 @@ const REGISTRY: Record<string, ComponentType> = {
   "pdf-ocr": dynamic(() => import("./ai/OcrPdf"), { loading }),
   "background-remover": dynamic(() => import("./ai/BackgroundRemover"), { loading }),
   // PDF
+  "pdf-editor": dynamic(() => import("./pdf/PdfEditor"), { loading }),
   "compress-pdf": dynamic(() => import("./pdf/CompressPdf"), { loading }),
   "unlock-pdf": dynamic(() => import("./pdf/UnlockPdf"), { loading }),
   "protect-pdf": dynamic(() => import("./pdf/ProtectPdf"), { loading }),

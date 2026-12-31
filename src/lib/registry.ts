@@ -206,6 +206,34 @@ export const TOOLS: Tool[] = [
 
   // ---------------- PDF ----------------
   {
+    slug: "pdf-editor",
+    name: "PDF Editor",
+    short: "Reorder, rotate, delete pages; add text & signatures.",
+    description:
+      "Free visual PDF editor in your browser: reorder, rotate and delete pages, add text and draw your signature, then download — the document never leaves your device.",
+    category: "pdf",
+    keywords: ["pdf editor free", "edit pdf online", "sign pdf", "add text to pdf", "rearrange pdf pages", "delete pdf pages"],
+    steps: [
+      "Drop a PDF — every page appears as a thumbnail.",
+      "Reorder, rotate or delete pages; then switch to the annotate tab to place text or draw a signature anywhere.",
+      "Download the edited PDF.",
+    ],
+    faq: [
+      {
+        q: "Is this really private? I'm signing contracts.",
+        a: "Yes — this is exactly the use case we built it for. The PDF is rendered, edited and rebuilt by your own browser. Nothing (not the document, not your signature) is ever transmitted. You can disconnect from the internet after the page loads and it still works.",
+      },
+      {
+        q: "Can I edit the PDF's existing text?",
+        a: "Not yet — this editor adds new text, signatures and page operations on top of the original content, which covers filling forms, signing, and fixing page order. Rewriting existing text requires rebuilding the document's internals and is on our roadmap.",
+      },
+      {
+        q: "Is the drawn signature legally valid?",
+        a: "In many jurisdictions a drawn electronic signature is acceptable for everyday agreements, but requirements vary — for high-stakes documents check whether a certificate-based digital signature is required.",
+      },
+    ],
+  },
+  {
     slug: "compress-pdf",
     name: "Compress PDF",
     short: "Shrink a PDF's file size with quality presets.",

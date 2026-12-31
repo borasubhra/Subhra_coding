@@ -2,12 +2,12 @@
 
 **Every file tool you need. Nothing ever uploaded.**
 
-A free, privacy-first web toolbox (inspired by sites like jellykit.net): 48 utilities for PDFs, images, video, audio, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
+A free, privacy-first web toolbox (inspired by sites like jellykit.net): 49 utilities for PDFs, images, video, audio, developer tasks, text and data — all running **100% in the browser**. No uploads, no sign-up, no ads, no tracking.
 
 ## Features
 
 - **AI (3):** Image to Text (OCR, tesseract.js), PDF OCR for scanned documents, Background Remover (@imgly/background-removal) — models self-hosted and run on-device
-- **PDF (11):** Compress, Unlock, Protect, Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
+- **PDF (12):** Visual editor (reorder/rotate/delete pages, add text & signatures), Compress, Unlock, Protect, Merge, Split, Extract pages, Rotate, Images→PDF, PDF→Images, Watermark, Page numbers
 - **Image (7):** HEIC to JPG, Compress, Resize, Convert (PNG/JPG/WebP), Flip & rotate, Color picker, Favicon generator
 - **Developer (10):** JSON formatter, Base64, URL encode, UUID, Hash (MD5/SHA), JWT decoder, Regex tester, QR generator, Timestamp converter, Color converter
 - **Text (6):** Word counter, Case converter, Diff checker, Lorem ipsum, Slug generator, Markdown preview
@@ -48,5 +48,5 @@ The directory, search, sitemap, footer and SEO page are generated automatically.
 
 ## Roadmap
 
-- Phase 2: visual PDF editor, batch processing everywhere, 150+ tools, PWA/offline
+- Phase 2: batch processing everywhere, 150+ tools, PWA/offline
 - Phase 3: drag-and-drop pipeline builder, local AI tools (WebGPU: background removal, OCR, speech-to-text), command palette, i18n
