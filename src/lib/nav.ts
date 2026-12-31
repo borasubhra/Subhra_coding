@@ -256,6 +256,8 @@ export const TOOL_ICONS: Record<string, string> = {
   "password-generator": "🔑",
   "dpdp-sanitizer": "🛡️",
   "meeting-minutes": "🗣️",
+  "attendance-sheet": "🗓️",
+  "offer-letter": "📩",
 };
 
 export function toolIcon(tool: Tool, fallback: string): string {
@@ -322,6 +324,8 @@ export const WORKFLOWS: Record<string, string[]> = {
   "invoice-generator": ["gst-calculator", "sign-pdf", "compress-pdf"],
   "dpdp-sanitizer": ["protect-pdf", "hash-generator", "excel-to-csv"],
   "meeting-minutes": ["voice-recorder", "word-to-pdf", "dpdp-sanitizer"],
+  "attendance-sheet": ["meeting-minutes", "offer-letter", "compress-pdf"],
+  "offer-letter": ["sign-pdf", "resume-builder", "dpdp-sanitizer"],
   "password-generator": ["hash-generator", "protect-pdf"],
   "hash-generator": ["base64-encode-decode", "password-generator"],
   "base64-encode-decode": ["url-encode-decode", "hash-generator"],

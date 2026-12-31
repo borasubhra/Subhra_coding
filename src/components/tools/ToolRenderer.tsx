@@ -92,6 +92,8 @@ const REGISTRY: Record<string, ComponentType> = {
   // Security
   "password-generator": dynamic(() => import("./security/PasswordGenerator"), { loading }),
   "meeting-minutes": dynamic(() => import("./business/MeetingNotes"), { loading }),
+  "attendance-sheet": dynamic(() => import("./business/AttendanceSheet"), { loading }),
+  "offer-letter": dynamic(() => import("./business/OfferLetter"), { loading }),
   "dpdp-sanitizer": dynamic(() => import("./security/DpdpSanitizer"), { loading }),
 };
 

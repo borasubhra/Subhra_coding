@@ -1723,6 +1723,82 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "attendance-sheet",
+    name: "Attendance Sheet Maker",
+    short: "Monthly attendance register for any class, office or site team - printable PDF and Excel, made on your device.",
+    description:
+      "Free attendance sheet maker: pick a month, paste the names, and download a printable A4 register (PDF) or an Excel sheet with Present/Absent columns. Weekends are detected and shaded automatically, Sundays can be skipped, and nothing you type is uploaded anywhere.",
+    category: "office",
+    keywords: [
+      "attendance sheet maker",
+      "monthly attendance sheet pdf",
+      "attendance register format",
+      "attendance sheet excel download",
+      "class attendance sheet printable",
+    ],
+    steps: [
+      "Enter a title, pick the month, and paste the names - one per line, up to 200.",
+      "Choose whether to skip Sundays or Saturdays; weekends are shaded automatically.",
+      "Download the printable A4 PDF register or the Excel sheet with totals columns.",
+    ],
+    faq: [
+      {
+        q: "Are the names uploaded anywhere?",
+        a: "No. The sheet is generated entirely in your browser - the list of names never leaves your device and nothing is stored when you close the tab.",
+      },
+      {
+        q: "How many people and which months does it handle?",
+        a: "Up to 200 names per sheet, any month of any year. The PDF paginates automatically when the list is longer than one page.",
+      },
+      {
+        q: "Can I mark attendance digitally instead of printing?",
+        a: "Yes - download the Excel version. It has one column per working day plus Present and Absent total columns you can fill with formulas or by hand.",
+      },
+      {
+        q: "Does it know the correct weekdays?",
+        a: "Yes - every date is mapped to its real weekday for the chosen month, weekend columns are shaded, and you can exclude Sundays (and Saturdays) from the sheet entirely.",
+      },
+    ],
+  },
+  {
+    slug: "offer-letter",
+    name: "Offer Letter Builder",
+    short: "Fill a form, get a formal offer letter - CTC in words, probation and acceptance block - as PDF or Word.",
+    description:
+      "Free offer letter generator in the standard Indian format: position, CTC written out in words (lakh/crore), joining date, probation, document checklist and a signed acceptance block. Live preview, then download as PDF or editable Word - with candidate and salary details never leaving your device.",
+    category: "office",
+    keywords: [
+      "offer letter format",
+      "offer letter template india",
+      "free offer letter generator",
+      "job offer letter pdf download",
+      "appointment letter format word",
+    ],
+    steps: [
+      "Fill in the company, candidate, position, CTC and joining date - the letter composes itself as you type.",
+      "Review the live preview; the CTC is written out in words (lakh/crore) the way HR teams expect.",
+      "Download as PDF for sending or Word for further editing, or copy the plain text.",
+    ],
+    faq: [
+      {
+        q: "Is the candidate's data uploaded?",
+        a: "No - the letter is composed and exported entirely in your browser. Names, salary figures and dates never reach any server.",
+      },
+      {
+        q: "Is the format legally valid in India?",
+        a: "It follows the standard Indian private-sector format: designation, CTC, joining date, probation, document verification and acceptance signature. It is a solid template, not legal advice - have unusual terms (bonds, non-competes) reviewed professionally.",
+      },
+      {
+        q: "Does it write the salary in words?",
+        a: "Yes - the annual CTC is automatically written out in the Indian system (e.g. Rupees Six Lakh Fifty Thousand Only), which banks and HR records expect.",
+      },
+      {
+        q: "Can I edit the letter after downloading?",
+        a: "Download the Word (.docx) version - it opens in Word, Google Docs or LibreOffice for any wording changes. The PDF is best for sending as-is, and you can sign it with our Sign PDF tool.",
+      },
+    ],
+  },
+  {
     slug: "dpdp-sanitizer",
     name: "DPDP Compliance Checker & Data Sanitizer",
     short: "Find and remove personal data from files before you share them — DPDP Act ready.",
