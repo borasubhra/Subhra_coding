@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { TOOLS, getTool, toolsByCategory } from "@/lib/registry";
+import { TOOLS, getTool } from "@/lib/registry";
 import { NAV_GROUPS, POPULAR, toolsForGroup, accentForGroup } from "@/lib/nav";
+import { GUIDES } from "@/lib/guides";
 import { RecentTools } from "@/components/RecentTools";
 import { Reveal, StaggerGrid, StaggerItem } from "@/components/Motion";
 import { ToolCard } from "@/components/ToolCard";
@@ -8,12 +9,11 @@ import { ToolSearch } from "@/components/ToolSearch";
 
 export default function Home() {
   const popularTools = POPULAR.map((s) => getTool(s)!).filter(Boolean);
-  const aiTools = toolsByCategory("ai");
 
   return (
     <div className="mx-auto max-w-6xl px-4">
       {/* Hero */}
-      <section className="py-10 text-center sm:py-16">
+      <section className="py-8 text-center sm:py-12">
         <h1 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
           Every file tool you need.
           <span className="block bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
@@ -25,19 +25,23 @@ export default function Home() {
           <strong>100% in your browser</strong>. No sign-up. No ads. No
           tracking. Your files never leave your device.
         </p>
-        <div className="mx-auto mt-8 max-w-2xl">
+        <div className="mx-auto mt-6 max-w-2xl">
           <ToolSearch />
         </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs text-slate-500">
-          <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
-            ✈️ Works offline once loaded
-          </span>
-          <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
-            🔒 {TOOLS.length} tools, 0 uploads
-          </span>
-          <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
-            💸 Free forever, no watermark
-          </span>
+        {/* Category quick-jump */}
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {NAV_GROUPS.map((g) => {
+            const a = accentForGroup(g.slug);
+            return (
+              <a
+                key={g.slug}
+                href={`#${g.slug}`}
+                className={`press inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium ${a.badge}`}
+              >
+                {g.icon} {g.name}
+              </a>
+            );
+          })}
         </div>
       </section>
 
@@ -55,58 +59,71 @@ export default function Home() {
         </StaggerGrid>
       </section>
 
-      {/* Category tiles */}
-      <section className="py-8">
-        <h2 className="text-2xl font-bold">Browse by category</h2>
-        <StaggerGrid className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {NAV_GROUPS.map((g) => {
-            const tools = toolsForGroup(g);
-            const a = accentForGroup(g.slug);
-            return (
-              <StaggerItem key={g.slug}>
-              <Link
-                href={`/${g.slug}/`}
-                className={`group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${a.hoverBorder}`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-2xl ${a.chip}`}>{g.icon}</div>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${a.badge}`}>
-                    {tools.length} tools
+      {/* Full directory: every tool, grouped — find anything without leaving the page */}
+      {NAV_GROUPS.map((g) => {
+        const tools = toolsForGroup(g);
+        const a = accentForGroup(g.slug);
+        return (
+          <Reveal key={g.slug}>
+            <section id={g.slug} className="scroll-mt-20 py-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2.5 text-xl font-bold sm:text-2xl">
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl text-xl ${a.chip}`}
+                  >
+                    {g.icon}
                   </span>
-                </div>
-                <div className={`mt-2 text-lg font-bold text-slate-900 dark:text-white ${a.hoverText}`}>
                   {g.name} Tools
-                </div>
-                <p className="mt-1 text-sm text-slate-500">{g.blurb}</p>
-                <p className="mt-3 text-sm font-medium text-indigo-600 dark:text-indigo-400">
-                  View all {tools.length} →
-                </p>
-              </Link>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGrid>
-      </section>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${a.badge}`}>
+                    {tools.length}
+                  </span>
+                </h2>
+                <Link
+                  href={`/${g.slug}/`}
+                  className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                >
+                  {g.name} guide &amp; FAQs →
+                </Link>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {tools.map((t) => (
+                  <ToolCard key={t.slug} tool={t} compact />
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        );
+      })}
 
-      {/* AI featured row */}
-      {aiTools.length > 0 && (
+      {/* Guides strip */}
+      <Reveal>
         <section className="py-8">
-          <div className="mb-4">
-            <h2 className="text-2xl font-bold">✨ AI — on your device</h2>
-            <p className="text-sm text-slate-500">
-              Real AI models running in your browser. Even these never upload
-              anything.
-            </p>
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-bold">📚 Guides</h2>
+            <Link
+              href="/guides/"
+              className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              All guides →
+            </Link>
           </div>
-          <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {aiTools.map((t) => (
-              <StaggerItem key={t.slug}>
-                <ToolCard tool={t} />
-              </StaggerItem>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {GUIDES.slice(0, 3).map((g) => (
+              <Link
+                key={g.slug}
+                href={`/guides/${g.slug}/`}
+                className="press group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-700"
+              >
+                <div className="text-2xl">{g.icon}</div>
+                <div className="mt-2 font-semibold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                  {g.title}
+                </div>
+                <div className="mt-1 text-xs text-slate-400">{g.minutes} min read</div>
+              </Link>
             ))}
-          </StaggerGrid>
+          </div>
         </section>
-      )}
+      </Reveal>
 
       {/* Trust section */}
       <Reveal>

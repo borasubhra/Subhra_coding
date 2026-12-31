@@ -62,7 +62,7 @@ export function StaggerItem({
 }) {
   return (
     <motion.div
-      className={className}
+      className={`min-w-0 ${className ?? ""}`}
       variants={{
         hidden: { opacity: 0, y: 18, scale: 0.98 },
         show: {
