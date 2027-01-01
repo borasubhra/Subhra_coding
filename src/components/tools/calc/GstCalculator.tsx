@@ -4,7 +4,10 @@ import { useState } from "react";
 import { Insights, NumField, Stat } from "./shared";
 import { gstInsights } from "@/lib/smart";
 
-const RATES = [0.25, 3, 5, 12, 18, 28];
+// Slabs since 22 Sep 2025 (56th GST Council): 5/18 core, 40 luxury & sin goods;
+// 0.25 and 3 are the special rates for precious stones/metals.
+const RATES = [0.25, 3, 5, 18, 40];
+const OLD_RATES = [12, 28]; // for bills dated before 22 Sep 2025
 const fmt = (v: number) =>
   "₹" + v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -56,6 +59,17 @@ export default function GstCalculator() {
                 key={r}
                 onClick={() => setRate(r)}
                 className={`rounded-lg px-3 py-2 text-sm font-medium ${rate === r ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}
+              >
+                {r}%
+              </button>
+            ))}
+            <span className="ml-2 self-center text-xs text-slate-400">older rates (pre&#8209;22&nbsp;Sep&nbsp;2025):</span>
+            {OLD_RATES.map((r) => (
+              <button
+                key={r}
+                onClick={() => setRate(r)}
+                title="Slab abolished on 22 Sep 2025 — use only for older bills"
+                className={`rounded-lg px-3 py-2 text-sm font-medium ${rate === r ? "bg-indigo-600 text-white" : "bg-slate-50 text-slate-400 dark:bg-slate-800/50 dark:text-slate-500"}`}
               >
                 {r}%
               </button>

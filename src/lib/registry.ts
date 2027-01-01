@@ -1597,7 +1597,7 @@ export const TOOLS: Tool[] = [
     name: "GST Calculator",
     short: "Add or remove GST at any rate, with CGST/SGST split.",
     description:
-      "Free GST calculator: add GST to a base price or extract GST from an inclusive price at 0.25%, 3%, 5%, 12%, 18% or 28%, with the CGST/SGST split shown.",
+      "Free GST calculator: add GST to a base price or extract GST from an inclusive price at the current slabs - 5%, 18% or 40%, plus the special 0.25% and 3% rates - with the CGST/SGST split shown. The pre-September-2025 rates (12%, 28%) are kept for older bills.",
     category: "calculators",
     keywords: ["gst calculator", "gst calculator india", "reverse gst calculator", "remove gst from total", "18 percent gst"],
     steps: [
