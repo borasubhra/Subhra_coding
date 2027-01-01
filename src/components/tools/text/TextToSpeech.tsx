@@ -94,6 +94,7 @@ export default function TextToSpeech() {
                 {vs.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
                     {v.name}
+                    {v.localService ? "" : " (online)"}
                   </option>
                 ))}
               </optgroup>
@@ -130,9 +131,10 @@ export default function TextToSpeech() {
         </p>
       )}
       <p className="text-xs text-slate-400">
-        Uses the voices built into your device and browser, so nothing is sent to any server. The
-        voices on offer (and their quality) vary by operating system — most have natural-sounding
-        options for many languages, including Hindi and Bengali.
+        Your text stays in this page. Voices installed on your device speak fully offline; voices
+        marked (online) — such as Chrome&apos;s &quot;Google&quot; voices — are synthesized by your
+        browser&apos;s own speech service. The voices on offer vary by operating system, with
+        natural-sounding options for many languages, including Hindi and Bengali.
       </p>
     </div>
   );

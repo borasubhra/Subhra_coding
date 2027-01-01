@@ -6,6 +6,17 @@ import { NumField, Stat } from "./shared";
 const fmt = (v: number) =>
   Number.isFinite(v) ? v.toLocaleString("en-US", { maximumFractionDigits: 4 }) : "—";
 
+// Defined at module scope: an inline component would remount on every
+// render and make the inputs drop focus after each keystroke.
+const Row = ({ children, result, label }: { children: React.ReactNode; result: number; label: string }) => (
+  <div className="flex flex-wrap items-end gap-4 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+    {children}
+    <div className="ml-auto">
+      <Stat label={label} value={fmt(result)} highlight />
+    </div>
+  </div>
+);
+
 export default function PercentageCalculator() {
   const [a1, setA1] = useState<number | "">(25);
   const [b1, setB1] = useState<number | "">(200);
@@ -17,15 +28,6 @@ export default function PercentageCalculator() {
   const r1 = ((Number(a1) || 0) / 100) * (Number(b1) || 0);
   const r2 = Number(b2) ? ((Number(a2) || 0) / Number(b2)) * 100 : NaN;
   const r3 = Number(a3) ? (((Number(b3) || 0) - Number(a3)) / Number(a3)) * 100 : NaN;
-
-  const Row = ({ children, result, label }: { children: React.ReactNode; result: number; label: string }) => (
-    <div className="flex flex-wrap items-end gap-4 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-      {children}
-      <div className="ml-auto">
-        <Stat label={label} value={fmt(result)} highlight />
-      </div>
-    </div>
-  );
 
   return (
     <div className="space-y-4">

@@ -1427,7 +1427,7 @@ export const TOOLS: Tool[] = [
     name: "Text to Speech",
     short: "Read any text aloud with your device's natural voices.",
     description:
-      "Free text to speech: have any text read aloud using the natural voices built into your device, with speed and pitch control — many languages supported, nothing sent to a server.",
+      "Free text to speech: have any text read aloud with natural voices, with speed and pitch control — many languages supported. Your text stays in the browser; voices marked (online) are synthesized by your browser\u2019s own speech service.",
     category: "text",
     keywords: ["text to speech", "read text aloud", "tts online free", "text reader", "speech synthesis"],
     steps: [
@@ -1438,7 +1438,7 @@ export const TOOLS: Tool[] = [
     faq: [
       {
         q: "Is my text sent to a server?",
-        a: "No — it uses the speech engine built into your own device and browser, so the text never leaves your machine.",
+        a: "Your text stays in the browser page. Voices installed on your device speak fully offline; some browser voices (the ones marked (online), like Chrome\u2019s Google voices) are synthesized by the browser\u2019s own speech service. Pick an unmarked voice for a fully offline read-aloud.",
       },
       {
         q: "Which languages and voices are available?",
@@ -1745,7 +1745,7 @@ export const TOOLS: Tool[] = [
     name: "Meeting Notes - Voice to Minutes (MoM)",
     short: "One button records your meeting; press Stop and the minutes are ready - decisions, actions, owners.",
     description:
-      "Turn a meeting into professional Minutes of Meeting in your browser. Capture speech live in Indian English, Hindi or Bengali (or paste any transcript), and the on-device engine extracts key discussion points, decisions, action items with owners and next steps - then downloads a clean MoM PDF. Nothing is stored or sent to any server.",
+      "Turn a meeting into professional Minutes of Meeting in your browser. Capture speech live in Indian English, Hindi or Bengali (or paste any transcript), and the on-device engine extracts key discussion points, decisions, action items with owners and next steps - then downloads a clean MoM PDF. The recording and the minutes stay on your device; live transcription uses your browser's speech engine (in Chrome, Google may process the audio for that step) - paste a transcript instead for a fully offline flow.",
     category: "office",
     keywords: [
       "meeting minutes generator free",

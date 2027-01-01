@@ -343,7 +343,7 @@ export default function MeetingNotes() {
           )}
           <Button onClick={start}>⏺ Start meeting recording</Button>
           <span className="text-xs text-slate-400">
-            {pro ? "Pro: up to 60 minutes" : "free up to 15 minutes (Pro: 60)"} — nothing leaves this device
+            {pro ? "Pro: up to 60 minutes" : "free up to 15 minutes (Pro: 60)"} — the recording stays on this device
           </span>
           {audio && (
             <Button variant="secondary" onClick={downloadAudio}>⬇ Download recording ({fmt(seconds)})</Button>

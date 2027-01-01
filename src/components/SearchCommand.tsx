@@ -124,7 +124,7 @@ export function SearchCommand() {
                   go(results[active]);
                 }
               }}
-              placeholder="Search 74 tools… (e.g. compress pdf)"
+              placeholder={`Search ${TOOLS.length} tools… (e.g. compress pdf)`}
               className="w-full min-w-0 flex-1 bg-transparent px-5 py-4 text-base outline-none placeholder:text-slate-400 dark:text-white"
             />
             <button

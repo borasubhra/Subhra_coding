@@ -32,6 +32,13 @@ export async function generateMetadata({
   };
 }
 
+const PRIVACY_PILL: Record<string, string> = {
+  "meeting-minutes":
+    "Recording & minutes stay on your device — live transcription uses your browser\u2019s speech engine",
+  "text-to-speech":
+    "Your text stays in this page — pick a non-(online) voice for fully offline speech",
+};
+
 export default async function ToolPage({
   params,
 }: {
@@ -123,7 +130,7 @@ export default async function ToolPage({
         </h1>
         <p className="mt-2 max-w-2xl text-slate-500">{tool.description}</p>
         <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
-          🔒 Runs locally in your browser — files are never uploaded
+          🔒 {PRIVACY_PILL[tool.slug] ?? "Runs locally in your browser — files are never uploaded"}
         </div>
       </header>
 
